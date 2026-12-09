@@ -308,8 +308,9 @@
 .hyst-home .filter-clear:hover { background: var(--brand); color: #fff; }
 
 /* Restaurants Grid 3 */
-.hyst-home .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.hyst-home .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .hyst-home .rc {
+    min-width: 0;
     background: var(--white);
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -454,8 +455,9 @@
 }
 
 /* Popular Near You Grid 4 */
-.hyst-home .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.hyst-home .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .hyst-home .nc {
+    min-width: 0;
     display: flex;
     gap: 12px;
     align-items: center;
@@ -669,7 +671,8 @@
 /* Tablet */
 @media(max-width: 1100px) {
     .hyst-home .cats { grid-auto-columns: calc((100% - 48px) / 5); }
-    .hyst-home .grid4 { grid-template-columns: repeat(2, 1fr); }
+    .hyst-home .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hyst-home .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hyst-home .diff { grid-template-columns: 1fr 1fr 1fr; }
     .hyst-home .diff > div:first-child { grid-column: 1 / -1; }
     .hyst-home .pa { grid-template-columns: 1fr; }
@@ -697,8 +700,8 @@
     }
     .hyst-home .cat { flex: 0 0 96px; scroll-snap-align: start; }
     .hyst-home .arrows { display: none; }
-    .hyst-home .grid3 { grid-template-columns: 1fr; }
-    .hyst-home .grid4 { grid-template-columns: 1fr; }
+    .hyst-home .grid3 { grid-template-columns: minmax(0, 1fr); }
+    .hyst-home .grid4 { grid-template-columns: minmax(0, 1fr); }
     .hyst-home .diff { grid-template-columns: 1fr; }
     .hyst-home .circle .w { grid-template-columns: 1fr; gap: 28px; }
     .hyst-home .circle h2 { font-size: 30px; }
@@ -817,7 +820,7 @@
                         $isFav = in_array($restaurant->id, $favoriteIds ?? []);
                         $restImg = $restaurant->image
                             ? asset('storage/' . $restaurant->image)
-                            : asset('images/home/rest-1.jpg');
+                            : asset('images/home/hero-food.jpg');
                         $dietaryList = is_array($restaurant->dietary_categories) ? $restaurant->dietary_categories : [];
                         $catIds = is_array($restaurant->category_ids) ? $restaurant->category_ids : [];
                         $metaParts = array_filter([
@@ -905,14 +908,14 @@
             <div id="homeLoadMoreContainer" style="{{ $totalRestCount > 9 ? '' : 'display:none;' }} text-align:center; margin-top:32px;">
                 <button id="homeLoadMoreBtn" type="button" class="btn-load-more">
                     <span>View All Restaurants ({{ max(0, $totalRestCount - 9) }} more)</span>
-                    <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 9 6 6 6-6"/></svg>
+                    <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;transition:transform .2s ease"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
             </div>
         </div>
     </section>
 
     {{-- POPULAR NEAR YOU --}}
-    <section>
+    <section id="homePopularSection">
         <div class="w">
             <div class="sh">
                 <h2>Popular Near You</h2>
@@ -923,7 +926,7 @@
                         $popRating = $popRest->reviews ? ($popRest->reviews->avg('rating') ?? 0) : 0;
                         $popImg = $popRest->image
                             ? asset('storage/' . $popRest->image)
-                            : asset('images/home/rest-2.jpg');
+                            : asset('images/home/hero-food.jpg');
                         $popMeta = !empty($popRest->dietary_categories)
                             ? implode(' · ', array_map('ucfirst', array_slice($popRest->dietary_categories, 0, 3)))
                             : ($popRest->location ?? 'Local Kitchen');
@@ -950,7 +953,7 @@
             <div id="popLoadMoreContainer" style="{{ $totalRestCount > 4 ? '' : 'display:none;' }} text-align:center; margin-top:32px;">
                 <button id="popLoadMoreBtn" type="button" class="btn-load-more">
                     <span>View All Restaurants ({{ max(0, $totalRestCount - 4) }} more)</span>
-                    <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 9 6 6 6-6"/></svg>
+                    <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;transition:transform .2s ease"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
             </div>
         </div>
@@ -1164,10 +1167,16 @@
         }
 
         if (homeLoadMoreContainer) {
-            if (!hasFilter && !showAll && matched > 9) {
+            if (!hasFilter && matched > 9) {
                 homeLoadMoreContainer.style.display = 'block';
                 const span = homeLoadMoreBtn?.querySelector('span');
-                if (span) span.textContent = `View All Restaurants (${matched - 9} more)`;
+                const icon = homeLoadMoreBtn?.querySelector('svg');
+                if (span) {
+                    span.textContent = showAll ? 'Show Less' : `View All Restaurants (${matched - 9} more)`;
+                }
+                if (icon) {
+                    icon.style.transform = showAll ? 'rotate(180deg)' : '';
+                }
             } else {
                 homeLoadMoreContainer.style.display = 'none';
             }
@@ -1315,15 +1324,32 @@
 
     if (homeLoadMoreBtn) {
         homeLoadMoreBtn.addEventListener('click', () => {
-            showAll = true;
+            showAll = !showAll;
             applyHomeFilters();
+            if (!showAll) {
+                document.getElementById('restaurants')?.scrollIntoView({ behavior: 'smooth' });
+            }
         });
     }
 
+    let popShowAll = false;
     if (popLoadMoreBtn) {
         popLoadMoreBtn.addEventListener('click', () => {
-            popCards.forEach(c => { c.style.display = ''; });
-            if (popLoadMoreContainer) popLoadMoreContainer.style.display = 'none';
+            popShowAll = !popShowAll;
+            popCards.forEach((c, idx) => {
+                c.style.display = (!popShowAll && idx >= 4) ? 'none' : '';
+            });
+            const span = popLoadMoreBtn.querySelector('span');
+            const icon = popLoadMoreBtn.querySelector('svg');
+            if (span) {
+                span.textContent = popShowAll ? 'Show Less' : `View All Restaurants (${Math.max(0, popCards.length - 4)} more)`;
+            }
+            if (icon) {
+                icon.style.transform = popShowAll ? 'rotate(180deg)' : '';
+            }
+            if (!popShowAll) {
+                document.getElementById('homePopularSection')?.scrollIntoView({ behavior: 'smooth' });
+            }
         });
     }
 
