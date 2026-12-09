@@ -326,14 +326,6 @@
 
             </a>
 
-            <a href="{{ route('admin.activity-logs.index') }}"
-                class="sidebar-item {{ str_contains($current,'admin/activity-logs') ? 'active' : '' }}">
-                <div class="sidebar-icon">
-                    <i data-lucide="alert-triangle"></i>
-                </div>
-                <span>Error & Activity Logs</span>
-            </a>
-
             <a href="/admin/complaint"
             class="sidebar-item {{ str_contains($current,'admin/complaint') ? 'active' : '' }}">
                 <div class="sidebar-icon">
