@@ -430,6 +430,29 @@
     margin-top: 2px;
 }
 
+/* Load More Restaurants Button */
+.hyst-home .btn-load-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--brand);
+    color: var(--white);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 14px 32px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+    box-shadow: 0 4px 14px rgba(217, 88, 43, .25);
+}
+.hyst-home .btn-load-more:hover {
+    background: var(--brand-d);
+    transform: translateY(-1px);
+}
+
 /* Popular Near You Grid 4 */
 .hyst-home .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .hyst-home .nc {
@@ -780,7 +803,6 @@
                     <h2>Restaurants You'll Love</h2>
                     <p class="sub">Discover the best food from restaurants around you.</p>
                 </div>
-                <a class="eyebrow" id="viewAllRestaurantsBtn" style="letter-spacing:0;text-transform:none;font-size:14px;cursor:pointer;" href="{{ route('front.restaurants') }}">View all →</a>
             </div>
 
             <div id="activeFilterBar" class="filter-bar">
@@ -878,6 +900,14 @@
                     <p class="sub">Try a different postcode, restaurant name, or cuisine.</p>
                 </div>
             </div>
+
+            @php $totalRestCount = $restaurants->count(); @endphp
+            <div id="homeLoadMoreContainer" style="{{ $totalRestCount > 9 ? '' : 'display:none;' }} text-align:center; margin-top:32px;">
+                <button id="homeLoadMoreBtn" type="button" class="btn-load-more">
+                    <span>View All Restaurants ({{ max(0, $totalRestCount - 9) }} more)</span>
+                    <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+            </div>
         </div>
     </section>
 
@@ -886,10 +916,9 @@
         <div class="w">
             <div class="sh">
                 <h2>Popular Near You</h2>
-                <a style="color:var(--brand);font-weight:700;font-size:14px" href="{{ route('front.restaurants') }}">View All</a>
             </div>
-            <div class="grid4">
-                @foreach($restaurants->take(4) as $popRest)
+            <div class="grid4" id="homePopularGrid">
+                @foreach($restaurants as $pIdx => $popRest)
                     @php
                         $popRating = $popRest->reviews ? ($popRest->reviews->avg('rating') ?? 0) : 0;
                         $popImg = $popRest->image
@@ -899,7 +928,7 @@
                             ? implode(' · ', array_map('ucfirst', array_slice($popRest->dietary_categories, 0, 3)))
                             : ($popRest->location ?? 'Local Kitchen');
                     @endphp
-                    <a class="nc" href="{{ url('/restaurant/' . $popRest->slug) }}">
+                    <a class="nc home-pop-card" style="{{ $pIdx >= 4 ? 'display:none;' : '' }}" href="{{ url('/restaurant/' . $popRest->slug) }}">
                         <img src="{{ $popImg }}" alt="{{ $popRest->name }}" loading="lazy">
                         <div>
                             <div class="r1">
@@ -916,6 +945,13 @@
                         </div>
                     </a>
                 @endforeach
+            </div>
+
+            <div id="popLoadMoreContainer" style="{{ $totalRestCount > 4 ? '' : 'display:none;' }} text-align:center; margin-top:32px;">
+                <button id="popLoadMoreBtn" type="button" class="btn-load-more">
+                    <span>View All Restaurants ({{ max(0, $totalRestCount - 4) }} more)</span>
+                    <svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
             </div>
         </div>
     </section>
@@ -1055,7 +1091,11 @@
     const filterBar = document.getElementById('activeFilterBar');
     const filterText = document.getElementById('activeFilterText');
     const clearFilterBtn = document.getElementById('clearFilterBtn');
-    const viewAllBtn = document.getElementById('viewAllRestaurantsBtn');
+    const homeLoadMoreContainer = document.getElementById('homeLoadMoreContainer');
+    const homeLoadMoreBtn = document.getElementById('homeLoadMoreBtn');
+    const popLoadMoreContainer = document.getElementById('popLoadMoreContainer');
+    const popLoadMoreBtn = document.getElementById('popLoadMoreBtn');
+    const popCards = Array.from(document.querySelectorAll('.home-pop-card'));
 
     let activeCatId = 'all';
     let activeCatName = '';
@@ -1121,6 +1161,16 @@
 
         if (noMatch) {
             noMatch.style.display = matched === 0 ? 'block' : 'none';
+        }
+
+        if (homeLoadMoreContainer) {
+            if (!hasFilter && !showAll && matched > 9) {
+                homeLoadMoreContainer.style.display = 'block';
+                const span = homeLoadMoreBtn?.querySelector('span');
+                if (span) span.textContent = `View All Restaurants (${matched - 9} more)`;
+            } else {
+                homeLoadMoreContainer.style.display = 'none';
+            }
         }
 
         if (filterBar && filterText) {
@@ -1260,6 +1310,20 @@
             activeCatName = '';
             catBtns.forEach(b => b.classList.remove('active'));
             applyHomeFilters();
+        });
+    }
+
+    if (homeLoadMoreBtn) {
+        homeLoadMoreBtn.addEventListener('click', () => {
+            showAll = true;
+            applyHomeFilters();
+        });
+    }
+
+    if (popLoadMoreBtn) {
+        popLoadMoreBtn.addEventListener('click', () => {
+            popCards.forEach(c => { c.style.display = ''; });
+            if (popLoadMoreContainer) popLoadMoreContainer.style.display = 'none';
         });
     }
 
