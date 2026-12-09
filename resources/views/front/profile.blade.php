@@ -3,10 +3,10 @@
 @section('content')
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
 
     .profile-page {
-        background: #FAF7F2;
+        background: #FAF6EF;
         min-height: 100vh;
         padding: 40px 16px 100px;
     }
@@ -23,7 +23,7 @@
     .profile-card {
         background: #fff;
         border-radius: 22px;
-        border: 1px solid #F0F0EC;
+        border: 1px solid #E8DFD2;
         box-shadow: 0 2px 10px rgba(13,13,13,0.03);
         padding: 36px 32px;
     }
@@ -35,20 +35,20 @@
         gap: 18px;
         margin-bottom: 32px;
         padding-bottom: 28px;
-        border-bottom: 1px solid #F0F0EC;
+        border-bottom: 1px solid #E8DFD2;
     }
     .profile-avatar {
         width: 64px; height: 64px;
         border-radius: 16px;
-        background: #FAF7F2;
+        background: #FAF6EF;
         border: 1.5px solid #F0E4D8;
         display: flex; align-items: center; justify-content: center;
         flex-shrink: 0;
     }
-    .profile-avatar svg { width: 30px; height: 30px; color: #C25A2A; }
+    .profile-avatar svg { width: 30px; height: 30px; color: #D9582B; }
 
     .profile-eyebrow {
-        color: #C25A2A;
+        color: #D9582B;
         font-weight: 700;
         font-size: 11px;
         letter-spacing: .1em;
@@ -56,15 +56,15 @@
         margin-bottom: 4px;
     }
     .profile-title {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 26px;
         font-weight: 800;
         letter-spacing: -.4px;
-        color: #0D0D0D;
+        color: #1A1411;
         margin: 0 0 2px;
     }
     .profile-subtitle {
-        color: #6B7280;
+        color: #8A7F77;
         font-size: 13.5px;
     }
 
@@ -89,19 +89,19 @@
     }
     .p-input {
         width: 100%;
-        border: 1.5px solid #F0F0EC;
+        border: 1.5px solid #E8DFD2;
         border-radius: 14px;
         padding: 14px 16px 14px 44px;
         font-size: 14.5px;
         font-family: 'DM Sans', sans-serif;
-        color: #0D0D0D;
-        background: #FAFAF8;
+        color: #1A1411;
+        background: #FAF6EF;
         outline: none;
         transition: border-color .2s, background .2s, box-shadow .2s;
         box-sizing: border-box;
     }
     .p-input:focus {
-        border-color: #C25A2A;
+        border-color: #D9582B;
         background: #fff;
         box-shadow: 0 0 0 3px rgba(194,90,42,.10);
     }
@@ -126,12 +126,12 @@
         display: inline-flex;
         align-items: center;
         gap: 9px;
-        background: #C25A2A;
+        background: #D9582B;
         color: #fff;
         border: none;
         border-radius: 14px;
         padding: 15px 32px;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 14.5px;
         font-weight: 700;
         cursor: pointer;
@@ -154,14 +154,14 @@
         align-items: center;
         gap: 10px;
     }
-    .p-success svg { width: 18px; height: 18px; flex-shrink: 0; color: #16A34A; }
+    .p-success svg { width: 18px; height: 18px; flex-shrink: 0; color: #1F7A4D; }
 
     .mob-page-title {
         display: none;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 24px;
         font-weight: 800;
-        color: #0D0D0D;
+        color: #1A1411;
         margin-bottom: 18px;
         letter-spacing: -.3px;
     }
@@ -341,7 +341,7 @@
                             data-landmark="{{ $addr->landmark }}">
 
                             <span class="addr-row-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C25A2A" stroke-width="1.6">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9582B" stroke-width="1.6">
                                     <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/>
                                     <circle cx="12" cy="10" r="2.4"/>
                                 </svg>
@@ -438,7 +438,7 @@
                     <div class="map-wrapper">
                         <div id="addressMap"></div>
                         <div class="map-center-pin">
-                            <svg width="30" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="#C25A2A"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
+                            <svg width="30" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="#D9582B"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
                         </div>
                         <div class="map-adjust-pin-label">Adjust pin</div>
                     </div>
@@ -507,7 +507,7 @@
 
                 <div class="addr-list">
                     @forelse($loyaltyRewards ?? [] as $reward)
-                        <div class="addr-row" style="border-color: {{ $reward->status === 'active' && $reward->expires_at && $reward->expires_at->isFuture() ? '#A7F3D0' : '#F0F0EC' }}; background: {{ $reward->status === 'active' && $reward->expires_at && $reward->expires_at->isFuture() ? '#ECFDF5' : '#FAFAF8' }};">
+                        <div class="addr-row" style="border-color: {{ $reward->status === 'active' && $reward->expires_at && $reward->expires_at->isFuture() ? '#A7F3D0' : '#E8DFD2' }}; background: {{ $reward->status === 'active' && $reward->expires_at && $reward->expires_at->isFuture() ? '#ECFDF5' : '#FAF6EF' }};">
                             <span class="addr-row-icon">
                                 <span style="font-size:20px;">🎁</span>
                             </span>
@@ -564,35 +564,35 @@
 
     .addr-row {
         display:flex; align-items:flex-start; gap:12px;
-        padding:14px 16px; border:1.5px solid #F0F0EC; border-radius:14px;
-        background:#FAFAF8; transition:border-color .15s ease, background .15s ease;
+        padding:14px 16px; border:1.5px solid #E8DFD2; border-radius:14px;
+        background:#FAF6EF; transition:border-color .15s ease, background .15s ease;
     }
     .addr-row.is-default { border-color:#F0E4D8; background:#FDF6F0; }
     .addr-row-icon { flex:0 0 auto; margin-top:1px; }
     .addr-row-body { flex:1 1 auto; min-width:0; }
     .addr-row-title {
-        font-family:'Poppins',sans-serif; font-weight:700; font-size:13.5px; color:#0D0D0D;
+        font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13.5px; color:#1A1411;
         display:flex; align-items:center; gap:8px; flex-wrap:wrap;
     }
     .addr-default-badge {
-        font-size:10px; font-weight:700; color:#C25A2A; background:#F5E3D6;
+        font-size:10px; font-weight:700; color:#D9582B; background:#F5E3D6;
         padding:2px 8px; border-radius:10px; letter-spacing:.03em; text-transform:uppercase;
     }
-    .addr-row-line { font-size:13px; color:#6B7280; margin-top:3px; display:block; }
+    .addr-row-line { font-size:13px; color:#8A7F77; margin-top:3px; display:block; }
 
     .addr-row-actions { flex:0 0 auto; display:flex; gap:6px; }
     .addr-action-btn {
-        width:32px; height:32px; border-radius:9px; border:1px solid #F0F0EC; background:#fff;
-        display:flex; align-items:center; justify-content:center; color:#6B7280; cursor:pointer;
+        width:32px; height:32px; border-radius:9px; border:1px solid #E8DFD2; background:#fff;
+        display:flex; align-items:center; justify-content:center; color:#8A7F77; cursor:pointer;
         transition:background .15s ease, color .15s ease, border-color .15s ease;
     }
-    .addr-action-btn:hover { background:#FAF7F2; border-color:#F0E4D8; color:#C25A2A; }
+    .addr-action-btn:hover { background:#FAF6EF; border-color:#F0E4D8; color:#D9582B; }
     .addr-action-btn.addr-delete:hover { color:#DC2626; border-color:#FCA5A5; background:#FEF2F2; }
 
     .addr-add-btn {
         display:flex; align-items:center; gap:8px; width:100%; justify-content:center;
         padding:14px 16px; border:1.5px dashed #F0E4D8; border-radius:14px;
-        background:#FDF6F0; color:#C25A2A; font-family:'Poppins',sans-serif; font-weight:700; font-size:13.5px;
+        background:#FDF6F0; color:#D9582B; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:13.5px;
         cursor:pointer; transition:background .15s ease;
     }
     .addr-add-btn:hover { background:#F5E3D6; }
@@ -617,15 +617,15 @@
         position:absolute;top:16px;right:16px;background:none;border:none;
         font-size:22px;line-height:1;cursor:pointer;color:#333;
     }
-    .co-modal-title{font-family:'Poppins',sans-serif;font-size:21px;font-weight:800;margin:0 0 4px;color:#0D0D0D;}
-    .co-modal-subtitle{font-size:13px;color:#6B7280;margin:0 0 18px;}
+    .co-modal-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;margin:0 0 4px;color:#1A1411;}
+    .co-modal-subtitle{font-size:13px;color:#8A7F77;margin:0 0 18px;}
     .co-modal-footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px; margin-bottom:100px}
     .co-btn-secondary{
-        padding:12px 18px;border-radius:10px;border:1px solid #F0F0EC;background:#fff;
+        padding:12px 18px;border-radius:10px;border:1px solid #E8DFD2;background:#fff;
         font-weight:600;font-size:13.5px;cursor:pointer;color:#374151;
     }
     .co-btn-primary{
-        padding:12px 22px;border-radius:10px;border:none;background:#C25A2A;color:#fff;
+        padding:12px 22px;border-radius:10px;border:none;background:#D9582B;color:#fff;
         font-weight:700;font-size:13.5px;cursor:pointer;
     }
     .co-btn-primary:hover { background:#a94a20; }
@@ -634,12 +634,12 @@
     .building-type-list{display:flex;flex-direction:column;gap:10px;}
     .building-type-row{
         display:flex;align-items:center;gap:14px;width:100%;
-        padding:14px 16px;border:1.5px solid #F0F0EC;border-radius:14px;background:#fff;
-        cursor:pointer;text-align:left;font-size:14.5px;font-weight:600;color:#0D0D0D;
+        padding:14px 16px;border:1.5px solid #E8DFD2;border-radius:14px;background:#fff;
+        cursor:pointer;text-align:left;font-size:14.5px;font-weight:600;color:#1A1411;
         transition:border-color .15s ease,background .15s ease;
     }
-    .building-type-row:hover,.building-type-row.selected{border-color:#C25A2A;background:#FDF6F0;}
-    .building-type-icon{flex:0 0 auto;display:flex;color:#C25A2A;}
+    .building-type-row:hover,.building-type-row.selected{border-color:#D9582B;background:#FDF6F0;}
+    .building-type-icon{flex:0 0 auto;display:flex;color:#D9582B;}
     .building-type-label{flex:1 1 auto;}
     .building-type-chevron{color:#D1D5DB;font-size:20px;}
 
@@ -647,23 +647,23 @@
     .co-input-group{margin-bottom:14px;position:relative;}
     .co-input-group label{display:block;font-size:11.5px;font-weight:700;color:#374151;margin-bottom:6px;letter-spacing:.03em;text-transform:uppercase;}
     .co-input{
-        width:100%;padding:12px 14px;border:1.5px solid #F0F0EC;border-radius:10px;
-        font-size:14px;box-sizing:border-box;font-family:'DM Sans',sans-serif;background:#FAFAF8;
+        width:100%;padding:12px 14px;border:1.5px solid #E8DFD2;border-radius:10px;
+        font-size:14px;box-sizing:border-box;font-family:'DM Sans',sans-serif;background:#FAF6EF;
     }
-    .co-input:focus{outline:none;border-color:#C25A2A;background:#fff;}
-    select.co-input{background:#FAFAF8;}
+    .co-input:focus{outline:none;border-color:#D9582B;background:#fff;}
+    select.co-input{background:#FAF6EF;}
 
     .map-search-results{
-        position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #F0F0EC;
+        position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #E8DFD2;
         border-radius:10px;margin-top:4px;max-height:220px;overflow-y:auto;z-index:999;
         box-shadow:0 6px 18px rgba(0,0,0,.12);display:none;
     }
     .map-search-results.open{display:block;}
-    .map-search-result-item{padding:10px 14px;font-size:13px;cursor:pointer;border-bottom:1px solid #F5F5F0;}
+    .map-search-result-item{padding:10px 14px;font-size:13px;cursor:pointer;border-bottom:1px solid #FAF6EF;}
     .map-search-result-item:last-child{border-bottom:none;}
-    .map-search-result-item:hover{background:#FAF7F2;}
+    .map-search-result-item:hover{background:#FAF6EF;}
 
-    .map-wrapper{position:relative;width:100%;height:220px;border-radius:12px;overflow:hidden;margin-bottom:10px;border:1px solid #F0F0EC;}
+    .map-wrapper{position:relative;width:100%;height:220px;border-radius:12px;overflow:hidden;margin-bottom:10px;border:1px solid #E8DFD2;}
     #addressMap{width:100%;height:100%;}
     .map-center-pin{
         position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);
@@ -678,10 +678,10 @@
 
     .label-chip-row{display:flex;gap:8px;}
     .label-chip{
-        padding:8px 16px;border:1.5px solid #F0F0EC;border-radius:20px;background:#fff;
+        padding:8px 16px;border:1.5px solid #E8DFD2;border-radius:20px;background:#fff;
         font-size:13px;font-weight:600;cursor:pointer;color:#374151;
     }
-    .label-chip.selected{background:#C25A2A;color:#fff;border-color:#C25A2A;}
+    .label-chip.selected{background:#D9582B;color:#fff;border-color:#D9582B;}
 </style>
 
 <script>
@@ -1070,7 +1070,7 @@
         function buildRowHTML(addr) {
             return `
                 <span class="addr-row-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C25A2A" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9582B" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
                 </span>
                 <span class="addr-row-body">
                     <span class="addr-row-title">${addr.label || addr.building_type || 'Address'}${addr.is_default ? '<span class="addr-default-badge">Default</span>' : ''}</span>

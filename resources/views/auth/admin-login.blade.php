@@ -84,7 +84,7 @@
                 </div>
 
                 <button
-                    class="w-full bg-[#c25a2a] hover:scale-[1.02] transition-all text-white font-bold py-4 rounded-2xl shadow-xl">
+                    class="w-full bg-[#D9582B] hover:scale-[1.02] transition-all text-white font-bold py-4 rounded-2xl shadow-xl">
 
                     Login Admin
 

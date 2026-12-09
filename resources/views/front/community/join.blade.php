@@ -3,16 +3,16 @@
 @section('title', 'Join ' . ($circle->name ?? 'Foodie Circle') . ' | HYST Community')
 
 @section('content')
-<div class="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8" style="background: #F5F5F0;">
-    <div class="max-w-md w-full bg-[#0D0B09] rounded-3xl shadow-2xl border border-white/10 overflow-hidden text-white relative">
+<div class="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8" style="background: #FAF6EF;">
+    <div class="max-w-md w-full bg-[#1A1411] rounded-3xl shadow-2xl border border-white/10 overflow-hidden text-white relative">
         
         <!-- Top Gradient Strip -->
-        <div class="h-2.5 w-full bg-gradient-to-r from-[#C25A2A] via-[#D97040] to-[#FBBF24]"></div>
+        <div class="h-2.5 w-full bg-gradient-to-r from-[#D9582B] via-[#D97040] to-[#FBBF24]"></div>
 
         <div class="p-7 sm:p-9 text-center">
             
             <!-- Avatar / Icon -->
-            <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-[#C25A2A] to-[#8C3D1A] flex items-center justify-center text-4xl shadow-xl shadow-[#C25A2A]/40 mb-6 border border-white/15">
+            <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-[#D9582B] to-[#8C3D1A] flex items-center justify-center text-4xl shadow-xl shadow-[#D9582B]/40 mb-6 border border-white/15">
                 🍕
             </div>
 
@@ -50,7 +50,7 @@
             @if($requiresAuth)
                 <!-- Guest State: Prompt Login -->
                 <div class="space-y-3">
-                    <a href="/login" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#C25A2A] to-[#D97040] hover:from-[#B04E20] hover:to-[#C25A2A] text-white font-bold text-sm shadow-lg shadow-[#C25A2A]/40 hover:shadow-xl transition-all">
+                    <a href="/login" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#D9582B] to-[#D97040] hover:from-[#B04E20] hover:to-[#D9582B] text-white font-bold text-sm shadow-lg shadow-[#D9582B]/40 hover:shadow-xl transition-all">
                         <span>Sign In / Register to Join</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -66,7 +66,7 @@
                     @csrf
                     <input type="hidden" name="code" value="{{ $circle->invite_code }}">
 
-                    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#C25A2A] to-[#D97040] hover:from-[#B04E20] hover:to-[#C25A2A] text-white font-bold text-sm shadow-lg shadow-[#C25A2A]/40 hover:shadow-xl transition-all cursor-pointer">
+                    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#D9582B] to-[#D97040] hover:from-[#B04E20] hover:to-[#D9582B] text-white font-bold text-sm shadow-lg shadow-[#D9582B]/40 hover:shadow-xl transition-all cursor-pointer">
                         <span>Accept & Join Circle 🎉</span>
                     </button>
 

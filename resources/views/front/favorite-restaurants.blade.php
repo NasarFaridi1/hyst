@@ -3,10 +3,10 @@
 @section('content')
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 .favorites-page {
-    background: #FAF7F2;
+    background: #FAF6EF;
     min-height: 100vh;
     padding: 40px 16px 100px;
 }
@@ -23,7 +23,7 @@
 .favorites-card {
     background: #fff;
     border-radius: 22px;
-    border: 1px solid #F0F0EC;
+    border: 1px solid #E8DFD2;
     box-shadow: 0 2px 10px rgba(13,13,13,0.03);
     overflow: hidden;
 }
@@ -31,7 +31,7 @@
 /* ── Header ── */
 .favorites-header {
     padding: 28px 32px;
-    border-bottom: 1px solid #F0F0EC;
+    border-bottom: 1px solid #E8DFD2;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -39,7 +39,7 @@
     gap: 12px;
 }
 .favorites-eyebrow {
-    color: #C25A2A;
+    color: #D9582B;
     font-weight: 700;
     font-size: 11px;
     letter-spacing: .1em;
@@ -51,12 +51,12 @@
 }
 .favorites-eyebrow svg { width: 13px; height: 13px; }
 .favorites-header h1 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     margin: 0 0 2px;
     font-size: 26px;
     font-weight: 800;
     letter-spacing: -.4px;
-    color: #0D0D0D;
+    color: #1A1411;
 }
 .favorites-header p {
     margin: 0;
@@ -64,10 +64,10 @@
     color: #9CA3AF;
 }
 .favorites-count {
-    background: #FAF7F2;
+    background: #FAF6EF;
     border: 1px solid #F0E4D8;
-    color: #C25A2A;
-    font-family: 'Poppins', sans-serif;
+    color: #D9582B;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13px;
     font-weight: 700;
     padding: 8px 16px;
@@ -87,7 +87,7 @@
     transition: background .2s, border-color .2s, transform .2s, box-shadow .2s;
 }
 .restaurant-item:hover {
-    background: #FAF7F2;
+    background: #FAF6EF;
     border-color: #F0E4D8;
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(13,13,13,0.05);
@@ -103,7 +103,7 @@
     height: 96px;
     border-radius: 16px;
     object-fit: cover;
-    border: 1px solid #F0F0EC;
+    border: 1px solid #E8DFD2;
 }
 .fav-heart-pin {
     position: absolute;
@@ -111,7 +111,7 @@
     right: -7px;
     width: 26px; height: 26px;
     border-radius: 50%;
-    background: #C25A2A;
+    background: #D9582B;
     border: 2px solid #fff;
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 2px 6px rgba(194,90,42,.4);
@@ -121,10 +121,10 @@
 .restaurant-content { flex: 1; min-width: 0; }
 
 .restaurant-name {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 17px;
     font-weight: 700;
-    color: #0D0D0D;
+    color: #1A1411;
     margin-bottom: 6px;
     letter-spacing: -.2px;
 }
@@ -132,7 +132,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #6B7280;
+    color: #8A7F77;
     font-size: 13px;
     margin-bottom: 8px;
 }
@@ -169,12 +169,12 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    background: #0D0D0D;
+    background: #1A1411;
     color: #fff;
     text-decoration: none;
     padding: 11px 20px;
     border-radius: 12px;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13.5px;
     font-weight: 700;
     white-space: nowrap;
@@ -195,7 +195,7 @@
     border: 1.5px solid #FCE4E1;
     padding: 10px 20px;
     border-radius: 12px;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -217,13 +217,13 @@
     display: flex; align-items: center; justify-content: center;
     margin: 0 auto 20px;
 }
-.empty-state-icon-wrap svg { width: 38px; height: 38px; color: #C25A2A; }
+.empty-state-icon-wrap svg { width: 38px; height: 38px; color: #D9582B; }
 .empty-state h3 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     margin: 0 0 8px;
     font-size: 19px;
     font-weight: 700;
-    color: #0D0D0D;
+    color: #1A1411;
 }
 .empty-state p {
     color: #9CA3AF;
@@ -234,12 +234,12 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #C25A2A;
+    background: #D9582B;
     color: #fff;
     text-decoration: none;
     padding: 13px 28px;
     border-radius: 14px;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 14px;
     font-weight: 700;
     transition: background .2s, transform .15s;

@@ -9,14 +9,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        body { font-family: 'Poppins', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
         .card-top-bar {
             height: 6px;
-            background: #C25A2A;
+            background: #D9582B;
             border-radius: 24px 24px 0 0;
         }
 
@@ -27,7 +27,7 @@
             left: 14px;
             top: 50%;
             transform: translateY(-50%);
-            color: #C25A2A;
+            color: #D9582B;
             pointer-events: none;
             display: flex;
             align-items: center;
@@ -35,19 +35,19 @@
 
         .field-input {
             width: 100%;
-            border: 1.5px solid #EBE5DE;
+            border: 1.5px solid #E8DFD2;
             padding: 13px 14px 13px 42px;
             border-radius: 12px;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 14px;
-            color: #0D0D0D;
-            background: #FDFAF7;
+            color: #1A1411;
+            background: #FAF6EF;
             outline: none;
             box-sizing: border-box;
             transition: border-color 0.18s, background 0.18s;
         }
         .field-input::placeholder { color: #BFBAB3; }
-        .field-input:focus { border-color: #C25A2A; background: #fff; }
+        .field-input:focus { border-color: #D9582B; background: #fff; }
 
         .pw-toggle {
             position: absolute;
@@ -63,22 +63,22 @@
             align-items: center;
             transition: color 0.15s;
         }
-        .pw-toggle:hover { color: #C25A2A; }
+        .pw-toggle:hover { color: #D9582B; }
 
         .pw-strength-bar { display: flex; gap: 5px; margin-top: 7px; }
         .pw-strength-bar span {
             flex: 1;
             height: 4px;
             border-radius: 4px;
-            background: #EBE5DE;
+            background: #E8DFD2;
             transition: background 0.2s;
         }
 
         .btn-primary {
             width: 100%;
-            background: #C25A2A;
+            background: #D9582B;
             color: #fff;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 15px;
             font-weight: 700;
             border: none;
@@ -100,7 +100,7 @@
             gap: 10px;
             margin: 1.25rem 0;
         }
-        .divider-line { flex: 1; height: 1px; background: #EBE5DE; }
+        .divider-line { flex: 1; height: 1px; background: #E8DFD2; }
         .divider-text { font-size: 12px; color: #BBB; font-weight: 500; }
 
         .field-label {
@@ -123,17 +123,17 @@
             padding: 3px 10px;
             font-size: 11px;
             font-weight: 600;
-            color: #C25A2A;
+            color: #D9582B;
             letter-spacing: 0.04em;
             margin-bottom: 1rem;
         }
 
         .btn-social {
-            border: 1.5px solid #EBE5DE;
+            border: 1.5px solid #E8DFD2;
             border-radius: 10px;
             background: #fff;
             padding: 10px 0;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 13px;
             font-weight: 600;
             color: #444;
@@ -144,7 +144,7 @@
             gap: 7px;
             transition: border-color 0.16s, background 0.16s, color 0.16s;
         }
-        .btn-social:hover { border-color: #C25A2A; background: #FDF5F0; color: #C25A2A; }
+        .btn-social:hover { border-color: #D9582B; background: #FDF5F0; color: #D9582B; }
     </style>
 </head>
 
@@ -160,10 +160,10 @@
 
                 {{-- Logo --}}
                 <a href="/" style="display:flex; align-items:center; gap:9px; text-decoration:none; margin-bottom:1.5rem;">
-                    <div style="width:36px; height:36px; background:#C25A2A; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <div style="width:36px; height:36px; background:#D9582B; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                         <i data-lucide="utensils" style="color:#fff; width:18px; height:18px;"></i>
                     </div>
-                    <span style="font-weight:800; font-size:19px; color:#0D0D0D; letter-spacing:-0.4px;">HYST</span>
+                    <span style="font-weight:800; font-size:19px; color:#1A1411; letter-spacing:-0.4px;">HYST</span>
                 </a>
 
                 {{-- Ambassador Badge --}}
@@ -173,7 +173,7 @@
                 </div>
 
                 {{-- Heading --}}
-                <h1 style="font-size:22px; font-weight:700; color:#0D0D0D; margin:0 0 4px; line-height:1.25;">
+                <h1 style="font-size:22px; font-weight:700; color:#1A1411; margin:0 0 4px; line-height:1.25;">
                     Become an Ambassador
                 </h1>
                 <p style="font-size:13px; color:#888; margin:0 0 1.75rem;">
@@ -296,13 +296,13 @@
 
                 {{-- Login link --}}
                 <div class="text-center">
-                    <a href="{{ route('login') }}" style="color:#C25A2A; font-weight:600; font-size:13px; text-decoration:none;">
+                    <a href="{{ route('login') }}" style="color:#D9582B; font-weight:600; font-size:13px; text-decoration:none;">
                         Already have an account? <span style="text-decoration:underline;">Log in</span>
                     </a>
                 </div>
 
                 <div class="text-center mt-3">
-                    <a href="/register" style="color:#C25A2A; font-weight:600; font-size:13px; text-decoration:none;">
+                    <a href="/register" style="color:#D9582B; font-weight:600; font-size:13px; text-decoration:none;">
                         Not an ambassador? <span style="text-decoration:underline;">User register</span>
                     </a>
                 </div>
@@ -311,8 +311,8 @@
 
                 <p style="text-align:center; font-size:11.5px; color:#BBB; margin-top:1rem; line-height:1.6;">
                     By registering you agree to our
-                    <a href="#" style="color:#C25A2A; text-decoration:none;">Terms</a> and
-                    <a href="#" style="color:#C25A2A; text-decoration:none;">Privacy Policy</a>.
+                    <a href="#" style="color:#D9582B; text-decoration:none;">Terms</a> and
+                    <a href="#" style="color:#D9582B; text-decoration:none;">Privacy Policy</a>.
                 </p>
 
             </div>
@@ -327,7 +327,7 @@
             icon: @json(session('type', 'success')),
             title: @json(ucfirst(session('type', 'success'))),
             text: @json(session('message')),
-            confirmButtonColor: '#C25A2A'
+            confirmButtonColor: '#D9582B'
         });
     });
     </script>
@@ -357,11 +357,11 @@
             if (/[0-9]/.test(v)) score++;
             if (/[^A-Za-z0-9]/.test(v)) score++;
 
-            var colors = ['#E24B4A', '#F09527', '#2E9E6B', '#C25A2A'];
-            var active = v.length > 0 ? colors[score - 1] || '#EBE5DE' : '#EBE5DE';
+            var colors = ['#E24B4A', '#F09527', '#2E9E6B', '#D9582B'];
+            var active = v.length > 0 ? colors[score - 1] || '#E8DFD2' : '#E8DFD2';
 
             for (var i = 1; i <= 4; i++) {
-                document.getElementById('bar' + i).style.background = i <= score ? active : '#EBE5DE';
+                document.getElementById('bar' + i).style.background = i <= score ? active : '#E8DFD2';
             }
         });
     </script>

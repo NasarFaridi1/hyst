@@ -11,7 +11,7 @@
         overflow:hidden;
         box-shadow:0 2px 10px rgba(13,13,13,0.05);
         transition:transform .2s, box-shadow .2s;
-        border:1px solid #F0F0EC;
+        border:1px solid #E8DFD2;
         cursor:pointer;
         display:flex;
         flex-direction:column;
@@ -50,7 +50,7 @@
         border-radius:20px;
         font-size:11px;
         font-weight:600;
-        font-family:'Poppins',sans-serif;
+        font-family:'Plus Jakarta Sans',sans-serif;
         display:flex;
         align-items:center;
         gap:5px;
@@ -68,7 +68,7 @@
         padding:22px 12px 8px;
         font-size:12px;
         font-weight:700;
-        font-family:'Poppins',sans-serif;
+        font-family:'Plus Jakarta Sans',sans-serif;
         letter-spacing:.2px;
     }
 
@@ -91,8 +91,8 @@
         margin:0;
         font-size:16px;
         font-weight:700;
-        color:#0D0D0D;
-        font-family:'Poppins',sans-serif;
+        color:#1A1411;
+        font-family:'Plus Jakarta Sans',sans-serif;
         line-height:1.3;
         overflow:hidden;
         text-overflow:ellipsis;
@@ -104,13 +104,13 @@
         display:flex;
         align-items:center;
         gap:3px;
-        background:#0D7D3C;
+        background:#1F7A4D;
         color:#fff;
         padding:3px 7px;
         border-radius:6px;
         font-size:12px;
         font-weight:700;
-        font-family:'Poppins',sans-serif;
+        font-family:'Plus Jakarta Sans',sans-serif;
     }
 
     .rating-pill.no-rating{
@@ -119,8 +119,8 @@
 
     .restaurant-meta-line{
         font-size:12.5px;
-        color:#6B7280;
-        font-family:'Poppins',sans-serif;
+        color:#8A7F77;
+        font-family:'Plus Jakarta Sans',sans-serif;
         margin:0 0 6px;
         overflow:hidden;
         text-overflow:ellipsis;
@@ -138,7 +138,7 @@
         justify-content:space-between;
         margin-top:auto;
         padding-top:8px;
-        border-top:1px dashed #EFEAE0;
+        border-top:1px dashed #E8DFD2;
     }
 
     .hygiene-tag{
@@ -153,7 +153,7 @@
     .delivery-tag{
         font-size:11px;
         font-weight:700;
-        color:#16A34A;
+        color:#1F7A4D;
         display:flex;
         align-items:center;
         gap:4px;
@@ -177,11 +177,11 @@
         padding:10px 24px;
         border-radius:999px;
         background:#fff;
-        border:1px solid #E9E4D8;
+        border:1px solid #E8DFD2;
         color:#374151;
         font-size:14px;
         font-weight:600;
-        font-family:'Poppins',sans-serif;
+        font-family:'Plus Jakarta Sans',sans-serif;
         cursor:pointer;
         transition:all .2s ease;
         box-shadow:0 2px 8px rgba(13,13,13,0.04);
@@ -189,13 +189,13 @@
     }
 
     .main-tab-btn:hover{
-        border-color:#0D0D0D;
-        color:#0D0D0D;
+        border-color:#1A1411;
+        color:#1A1411;
     }
 
     .main-tab-btn.active-main-tab{
-        background:#0D0D0D;
-        border-color:#0D0D0D;
+        background:#1A1411;
+        border-color:#1A1411;
         color:#fff;
         box-shadow:0 4px 14px rgba(13,13,13,0.25);
     }
@@ -208,7 +208,7 @@
         max-width:560px;
         margin:0 auto 28px;
         background:#fff;
-        border:1px solid #E9E4D8;
+        border:1px solid #E8DFD2;
         border-radius:14px;
         padding:6px 6px 6px 18px;
         box-shadow:0 4px 16px rgba(13,13,13,0.05);
@@ -221,7 +221,7 @@
         padding:10px 0;
         font-size:14px;
         font-family:inherit;
-        color:#0D0D0D;
+        color:#1A1411;
         background:transparent;
     }
 
@@ -229,7 +229,7 @@
         width:40px;
         height:40px;
         border-radius:10px;
-        background:#C25A2A;
+        background:#D9582B;
         display:flex;
         align-items:center;
         justify-content:center;
@@ -252,23 +252,23 @@
         padding:9px 16px;
         border-radius:999px;
         background:#fff;
-        border:1px solid #E9E4D8;
+        border:1px solid #E8DFD2;
         color:#374151;
         font-size:13px;
         font-weight:600;
-        font-family:'Poppins',sans-serif;
+        font-family:'Plus Jakarta Sans',sans-serif;
         cursor:pointer;
         transition:.2s;
         user-select:none;
     }
 
     .filter-chip:hover{
-        border-color:#C25A2A;
+        border-color:#D9582B;
     }
 
     .filter-chip.active-chip{
-        background:#0D0D0D;
-        border-color:#0D0D0D;
+        background:#1A1411;
+        border-color:#1A1411;
         color:#fff;
     }
 
@@ -287,7 +287,7 @@
         margin:auto;
         border-radius:50%;
         overflow:hidden;
-        border:2px solid #EFE9DF;
+        border:2px solid #F2EADD;
         background:#fff;
         display:flex;
         align-items:center;
@@ -308,16 +308,16 @@
         font-weight:600;
         font-size:12.5px;
         color:#374151;
-        font-family:'Poppins',sans-serif;
+        font-family:'Plus Jakarta Sans',sans-serif;
     }
 
     .active-category .category-image{
-        border-color:#C25A2A;
+        border-color:#D9582B;
         box-shadow:0 0 0 3px rgba(194,90,42,0.15);
     }
 
     .active-category span{
-        color:#C25A2A;
+        color:#D9582B;
     }
 
     .category-scroll{
@@ -417,7 +417,7 @@
     }
 </style>
 
-<section id="restaurants" style="background:#FAF7F2; padding:20px 0;">
+<section id="restaurants" style="background:#FAF6EF; padding:20px 0;">
 
     <div style="max-width:1300px; margin:auto; padding:0 24px;" class="restaurants-container">
 
@@ -435,10 +435,10 @@
         </div>
 
         <div style="text-align:center; margin-bottom:15px;">
-            <h1 class="page-title" style="font-size:26px; font-weight:800; margin:0 0 6px; color:#0D0D0D; font-family:'Poppins',sans-serif; letter-spacing:-.4px;">
+            <h1 class="page-title" style="font-size:26px; font-weight:800; margin:0 0 6px; color:#1A1411; font-family:'Plus Jakarta Sans',sans-serif; letter-spacing:-.4px;">
                 Discover Restaurants in Hounslow, London
             </h1>
-            <p style="color:#4B5563; font-size:15px; margin:0; line-height:1.5;">
+            <p style="color:#4A403A; font-size:15px; margin:0; line-height:1.5;">
                 Discover local restaurants in Hounslow, TW3 & surrounding West London areas. Order directly at true menu prices with zero hidden markups.
             </p>
         </div>
@@ -619,11 +619,11 @@
                     <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
                         @foreach($restaurant->dietary_categories as $dCat)
                             @if($dCat === 'halal')
-                                <span style="background:#FEF3C7; color:#92400E; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Poppins',sans-serif;">🌙 Halal</span>
+                                <span style="background:#FEF3C7; color:#92400E; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Plus Jakarta Sans',sans-serif;">🌙 Halal</span>
                             @elseif($dCat === 'vegan')
-                                <span style="background:#DCFCE7; color:#166534; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Poppins',sans-serif;">🌱 Vegan</span>
+                                <span style="background:#E3F3EA; color:#166534; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Plus Jakarta Sans',sans-serif;">🌱 Vegan</span>
                             @elseif($dCat === 'vegetable' || $dCat === 'vegetarian')
-                                <span style="background:#E0E7FF; color:#3730A3; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Poppins',sans-serif;">🥗 Vegetarian</span>
+                                <span style="background:#E0E7FF; color:#3730A3; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Plus Jakarta Sans',sans-serif;">🥗 Vegetarian</span>
                             @endif
                         @endforeach
                     </div>
@@ -679,21 +679,21 @@
             style="grid-column:1/-1;text-align:center;background:#fff;padding:80px 20px;border-radius:24px;box-shadow:0 5px 20px rgba(0,0,0,0.06);">
 
             <div
-                style="width:88px;height:88px;background:#FFF2EE;border-radius:22px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;">
+                style="width:88px;height:88px;background:#FBE9E1;border-radius:22px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;">
 
                 <i data-lucide="search-x"
-                    style="width:40px;height:40px;color:#C25A2A;"></i>
+                    style="width:40px;height:40px;color:#D9582B;"></i>
 
             </div>
 
             <h2
-                style="font-size:28px;margin-bottom:10px;color:#0D0D0D;font-family:'Poppins',sans-serif;font-weight:800;">
+                style="font-size:28px;margin-bottom:10px;color:#1A1411;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;">
 
                 No Restaurants Found
 
             </h2>
 
-            <p style="color:#6B7280;font-size:15px;margin:0;">
+            <p style="color:#8A7F77;font-size:15px;margin:0;">
 
                 Restaurants will appear here soon.
 
@@ -707,15 +707,15 @@
 
         <!-- LOAD MORE BUTTON -->
         <div id="loadMoreContainer" style="display:none; text-align:center; margin-top:36px; margin-bottom:16px;">
-            <button id="loadMoreBtn" type="button" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#C25A2A; color:#ffffff; font-family:'Poppins',sans-serif; font-weight:700; font-size:15px; padding:14px 32px; border-radius:14px; border:none; cursor:pointer; transition:all 0.2s ease; box-shadow:0 4px 14px rgba(194,90,42,0.25);">
+            <button id="loadMoreBtn" type="button" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#D9582B; color:#ffffff; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15px; padding:14px 32px; border-radius:14px; border:none; cursor:pointer; transition:all 0.2s ease; box-shadow:0 4px 14px rgba(194,90,42,0.25);">
                 <span>View All Restaurants</span>
                 <i data-lucide="chevron-down" style="width:18px; height:18px;"></i>
             </button>
         </div>
 
         <div id="noFilterResults" style="display:none; grid-column:1/-1; text-align:center; background:#fff; padding:60px 20px; border-radius:24px; box-shadow:0 5px 20px rgba(0,0,0,0.06); margin-top:28px;">
-            <h3 style="font-size:20px; margin-bottom:8px; color:#0D0D0D; font-family:'Poppins',sans-serif; font-weight:700;">No matches for that filter</h3>
-            <p style="color:#6B7280; font-size:14px; margin:0;">Try a different category or clear your search.</p>
+            <h3 style="font-size:20px; margin-bottom:8px; color:#1A1411; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700;">No matches for that filter</h3>
+            <p style="color:#8A7F77; font-size:14px; margin:0;">Try a different category or clear your search.</p>
         </div>
 
     </div>

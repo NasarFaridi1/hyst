@@ -22,7 +22,7 @@
             </h1>
 
             <p style="
-                color:#6B7280;
+                color:#8A7F77;
                 font-size:18px;
             ">
                 Effective Date: <strong>1st October 2025</strong>
@@ -47,8 +47,8 @@
             </p>
 
             <div style="
-                background:#FFF7ED;
-                border-left:5px solid #E63946;
+                background:#FBE9E1;
+                border-left:5px solid #D9582B;
                 padding:20px;
                 border-radius:12px;
                 margin:30px 0;
@@ -205,7 +205,7 @@
 }
 
 .policy-section p{
-    color:#4B5563;
+    color:#4A403A;
     line-height:1.9;
     margin-bottom:15px;
 }
@@ -216,7 +216,7 @@
 }
 
 .policy-section li{
-    color:#4B5563;
+    color:#4A403A;
     line-height:1.9;
     margin-bottom:10px;
 }

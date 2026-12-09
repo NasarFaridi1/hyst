@@ -4,7 +4,7 @@
 
 <style>
     body {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         background: #F5F0E8;
     }
 
@@ -23,7 +23,7 @@
         width: 100%;
         max-width: 580px;
         box-shadow: 0 12px 48px rgba(194, 90, 42, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
-        border: 1px solid #EBE5DE;
+        border: 1px solid #E8DFD2;
     }
 
     .card-top-bar {
@@ -47,7 +47,7 @@
     .hyst-logo-icon {
         width: 36px;
         height: 36px;
-        background: #C25A2A;
+        background: #D9582B;
         border-radius: 10px;
         display: flex;
         align-items: center;
@@ -58,7 +58,7 @@
     .hyst-logo-text {
         font-weight: 800;
         font-size: 19px;
-        color: #0D0D0D;
+        color: #1A1411;
         letter-spacing: -0.4px;
     }
 
@@ -130,7 +130,7 @@
     /* Divider */
     .hyst-divider {
         height: 1px;
-        background: #EBE5DE;
+        background: #E8DFD2;
         margin: 0 0 1.5rem;
     }
 
@@ -168,8 +168,8 @@
 
     /* Common Reasons Section */
     .reasons-box {
-        background: #FDFAF7;
-        border: 1.5px solid #EBE5DE;
+        background: #FAF6EF;
+        border: 1.5px solid #E8DFD2;
         border-radius: 16px;
         padding: 18px 20px;
         margin-bottom: 1.75rem;
@@ -221,7 +221,7 @@
     }
 
     .btn-try-again {
-        background: linear-gradient(135deg, #C25A2A 0%, #A84B22 100%);
+        background: linear-gradient(135deg, #D9582B 0%, #A84B22 100%);
         color: #ffffff;
         font-weight: 700;
         font-size: 15px;
