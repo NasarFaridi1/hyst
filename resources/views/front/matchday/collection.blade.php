@@ -4,10 +4,10 @@
 
 @section('content')
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
 
     .f-page {
-        background: #FAF6EF;
+        background: #FAF7F2;
         min-height: 100vh;
         padding: 30px 16px 80px;
         font-family: 'DM Sans', sans-serif;
@@ -33,7 +33,7 @@
         gap: 16px;
     }
     .f-head-banner h1 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 24px;
         font-weight: 800;
         margin: 0 0 4px;
@@ -58,16 +58,16 @@
         border-radius: 999px;
         background: #fff;
         border: 1px solid #E5E7EB;
-        color: #4A403A;
+        color: #4B5563;
         font-weight: 700;
         font-size: 13px;
         text-decoration: none;
         transition: all .15s;
     }
     .f-tab.active {
-        background: #1A1411;
+        background: #0D0D0D;
         color: #fff;
-        border-color: #1A1411;
+        border-color: #0D0D0D;
     }
 
     /* CARDS */
@@ -147,13 +147,13 @@
         width: 44px;
         height: 44px;
         border-radius: 12px;
-        background: #1A1411;
+        background: #0D0D0D;
         color: #fff;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-weight: 800;
         font-size: 16px;
         line-height: 1;
@@ -167,7 +167,7 @@
         margin-top: 2px;
     }
     .f-player-info h3 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 15px;
         font-weight: 700;
         margin: 0 0 2px;
@@ -176,13 +176,13 @@
     }
     .f-player-info span {
         font-size: 12px;
-        color: #8A7F77;
+        color: #6B7280;
     }
 
     .f-stats-row {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        background: #FAF6EF;
+        background: #FAF7F2;
         border-radius: 14px;
         padding: 10px 8px;
         margin-bottom: 18px;
@@ -195,7 +195,7 @@
         text-transform: uppercase;
     }
     .f-stat-item div:last-child {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 15px;
         font-weight: 700;
         color: #111;
@@ -242,7 +242,7 @@
         box-shadow: 0 20px 40px rgba(0,0,0,0.2);
     }
     .f-modal-content h3 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 18px;
         font-weight: 700;
         margin: 0 0 8px;
@@ -294,7 +294,7 @@
                     <p>Manage your unlocked England footballers. Gift copies to friends or share temporary access.</p>
                 </div>
                 <div>
-                    <a href="{{ route('matchday.unlock') }}" style="background: #D9582B; color: #fff; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 13px; text-decoration: none;">
+                    <a href="{{ route('matchday.unlock') }}" style="background: #C25A2A; color: #fff; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 13px; text-decoration: none;">
                         + Unlock More Players
                     </a>
                 </div>
@@ -322,9 +322,9 @@
             @if($collection['all']->isEmpty())
                 <div style="background: #fff; border-radius: 20px; border: 1px solid #EFECE6; padding: 50px 20px; text-align: center;">
                     <div style="font-size: 40px; margin-bottom: 12px;">🎴</div>
-                    <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; margin: 0 0 8px; color: #111;">No cards in this view</h3>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 18px; margin: 0 0 8px; color: #111;">No cards in this view</h3>
                     <p style="color: #666; font-size: 14px; margin: 0 0 18px;">Unlock England players with your Hyst food delivery orders!</p>
-                    <a href="{{ route('matchday.unlock') }}" style="background: #D9582B; color: #fff; padding: 10px 24px; border-radius: 12px; font-weight: 700; font-size: 13px; text-decoration: none;">
+                    <a href="{{ route('matchday.unlock') }}" style="background: #C25A2A; color: #fff; padding: 10px 24px; border-radius: 12px; font-weight: 700; font-size: 13px; text-decoration: none;">
                         Browse England Catalogue
                     </a>
                 </div>
@@ -432,7 +432,7 @@
 
             <div style="display: flex; gap: 10px; margin-top: 10px;">
                 <button type="button" onclick="closeModal('giftModal')" class="f-btn-secondary" style="padding: 10px;">Cancel</button>
-                <button type="submit" style="flex: 1; background: #D9582B; color: #fff; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">Send Gift</button>
+                <button type="submit" style="flex: 1; background: #C25A2A; color: #fff; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">Send Gift</button>
             </div>
         </form>
     </div>

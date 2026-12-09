@@ -31,7 +31,7 @@
 
         <button
             type="submit"
-            class="w-full bg-[#D9582B] text-white p-4 rounded-xl font-bold hover:bg-[#D9582B]/90 transition">
+            class="w-full bg-[#c25a2a] text-white p-4 rounded-xl font-bold hover:bg-[#c25a2a]/90 transition">
 
             Send Reset Link
 

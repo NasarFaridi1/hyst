@@ -43,7 +43,7 @@
 
         /* ---- RESTAURANT WELCOME MARQUEE ---- */
         .res-welcome-marquee-wrapper {
-            background: linear-gradient(90deg, #FBE9E1 0%, #FFFDF7 50%, #FBE9E1 100%);
+            background: linear-gradient(90deg, #FFF7ED 0%, #FFFDF7 50%, #FFF7ED 100%);
             border-top: 1px solid #FFE7D6;
             border-bottom: 1.5px solid #FED7AA;
             padding: 10px 16px;
@@ -59,7 +59,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: linear-gradient(135deg, #D9582B 0%, #EA580C 100%);
+            background: linear-gradient(135deg, #C25A2A 0%, #EA580C 100%);
             color: #ffffff;
             font-size: 11px;
             font-weight: 800;
@@ -96,7 +96,7 @@
         .res-welcome-marquee-item {
             display: inline-flex;
             align-items: center;
-            font-family: 'DM Sans', 'Plus Jakarta Sans', sans-serif;
+            font-family: 'DM Sans', 'Poppins', sans-serif;
             font-size: 13.5px;
             font-weight: 600;
             color: #7C2D12;
@@ -157,7 +157,7 @@
         }
 
         .res-offer-card.type-offer {
-            background: #FBE9E1;
+            background: #FFF7ED;
             border: 1.5px solid #FED7AA;
         }
 
@@ -181,7 +181,7 @@
         }
 
         .type-discount .res-offer-icon {
-            background: #E3F3EA;
+            background: #DCFCE7;
         }
 
         .res-slide-btn {
@@ -198,8 +198,8 @@
         }
 
         .res-slide-btn:hover {
-            background: #D9582B;
-            border-color: #D9582B;
+            background: #C25A2A;
+            border-color: #C25A2A;
             color: #fff;
         }
 
@@ -221,7 +221,7 @@
         }
 
         .res-dot.active {
-            background: #D9582B;
+            background: #C25A2A;
             width: 20px;
             border-radius: 4px;
         }
@@ -234,7 +234,7 @@
         }
 
         .badge-primary {
-            background: #D9582B;
+            background: #C25A2A;
             color: #fff;
             padding: 4px 10px;
             border-radius: 20px;
@@ -244,7 +244,7 @@
 
         .btn-black {
             display: block;
-            background: #1A1411;
+            background: #0D0D0D;
             color: #fff;
             padding: 10px;
             border-radius: 12px;
@@ -272,9 +272,9 @@
             background: #fff;
         }
 
-        .product-type-badge.veg { border-color: #1F7A4D; }
+        .product-type-badge.veg { border-color: #16A34A; }
         .product-type-badge.non-veg { border-color: #C0392B; }
-        .product-type-badge.bev { border-color: #D9582B; }
+        .product-type-badge.bev { border-color: #C25A2A; }
 
         .product-type-badge span {
             width: 9px;
@@ -282,9 +282,9 @@
             border-radius: 50%;
         }
 
-        .product-type-badge.veg span { background: #1F7A4D; }
+        .product-type-badge.veg span { background: #16A34A; }
         .product-type-badge.non-veg span { background: #C0392B; }
-        .product-type-badge.bev span { background: #D9582B; }
+        .product-type-badge.bev span { background: #C25A2A; }
 
         /* ---- STICKY CATEGORY NAV ---- */
         .res-category-bar {
@@ -305,7 +305,7 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            background: #D9582B;
+            background: #C25A2A;
             color: #fff;
             padding: 10px;
             border-radius: 12px;
@@ -350,9 +350,9 @@
 
         .details-link {
             font-size: 12px;
-            color: #D9582B;
+            color: #C25A2A;
             font-weight: 600;
-            border-bottom: 1px dotted #D9582B;
+            border-bottom: 1px dotted #C25A2A;
             line-height: 1;
             white-space: nowrap;
         }
@@ -397,7 +397,7 @@
         .tooltip-content p {
             margin: 0 0 8px;
             font-size: 12px;
-            color: #8A7F77;
+            color: #6B7280;
             line-height: 1.4;
         }
 
@@ -450,7 +450,7 @@
     @include('front.partials.restaurant-celebration')
 
     {{-- ======== RESTAURANT HEADER ======== --}}
-    <section style="position:relative;  border-bottom:3px solid #D9582B; overflow:hidden;">
+    <section style="position:relative;  border-bottom:3px solid #C25A2A; overflow:hidden;">
        
         <style>
             .hero-slider{
@@ -496,7 +496,7 @@
             }
 
             .default-bg{
-                background:linear-gradient(135deg,#1A1411,#222);
+                background:linear-gradient(135deg,#0D0D0D,#222);
             }
         </style>
 
@@ -517,7 +517,7 @@
                             style="width:100%; height:100%; object-fit:cover; opacity:1;">
                     </picture>
 
-                    <div style="position:absolute; inset:0; background:linear-gradient(135deg,#1A1411 10%,rgba(13, 13, 13, 0.26) 100%);"></div>
+                    <div style="position:absolute; inset:0; background:linear-gradient(135deg,#0D0D0D 10%,rgba(13, 13, 13, 0.26) 100%);"></div>
                 </div>
 
             @endforeach
@@ -530,11 +530,11 @@
                 src="{{ asset('storage/'.$restaurant->image) }}"
                 style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.28;">
 
-            <div style="position:absolute; inset:0; background:linear-gradient(135deg,#1A1411 10%,rgba(13,13,13,.55) 100%);"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(135deg,#0D0D0D 10%,rgba(13,13,13,.55) 100%);"></div>
 
         @else
 
-            <div style="position:absolute; inset:0; background:linear-gradient(135deg,#1A1411 0%,#1a1a1a 100%);"></div>
+            <div style="position:absolute; inset:0; background:linear-gradient(135deg,#0D0D0D 0%,#1a1a1a 100%);"></div>
 
         @endif
 
@@ -571,7 +571,7 @@
 
                 <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
                     <div
-                        style="width:68px; height:68px; background:#D9582B; border-radius:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 8px 24px rgba(194,90,42,.4);">
+                        style="width:68px; height:68px; background:#C25A2A; border-radius:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 8px 24px rgba(194,90,42,.4);">
                         <svg width="32" height="32" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24">
                             <path
                                 d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2M7 2v20M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7" />
@@ -579,10 +579,10 @@
                     </div>
                     <div>
                         <p
-                            style="color:#D9582B; font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase; margin:0 0 4px;">
+                            style="color:#C25A2A; font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase; margin:0 0 4px;">
                             Restaurant</p>
                         <h1
-                            style="font-size:30px; font-weight:800; color:#fff; margin:0; letter-spacing:-.4px; font-family:'Plus Jakarta Sans',sans-serif;">
+                            style="font-size:30px; font-weight:800; color:#fff; margin:0; letter-spacing:-.4px; font-family:'Poppins',sans-serif;">
                             {{ $restaurant->name }}
                         </h1>
                         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px;">
@@ -606,7 +606,7 @@
 
                 @auth
                     <button onclick="saveFavorite()" id="favoriteToggleBtn"
-                        style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.25); color:#fff; padding:11px 20px; border-radius:14px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:13px; cursor:pointer; flex-shrink:0;">
+                        style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.25); color:#fff; padding:11px 20px; border-radius:14px; font-family:'Poppins',sans-serif; font-weight:600; font-size:13px; cursor:pointer; flex-shrink:0;">
                         <span id="favoriteToggleIcon">{{ (auth()->check() && \App\Models\RestaurantFavorite::where('restaurant_id', $restaurant->id)->where('user_id', auth()->id())->exists()) ? '★' : '☆' }}</span>
                         <span id="favoriteToggleLabel">{{ (auth()->check() && \App\Models\RestaurantFavorite::where('restaurant_id', $restaurant->id)->where('user_id', auth()->id())->exists()) ? 'Saved' : 'Save' }}</span>
                     </button>
@@ -645,15 +645,15 @@
 
     {{-- ======== OFFER & DISCOUNT SLIDER SECTION ======== --}}
     {{-- @if(isset($offers) && $offers->count())
-        <section style="background:#fff; padding:30px 0; border-bottom:1px solid #E8DFD2;">
+        <section style="background:#fff; padding:30px 0; border-bottom:1px solid #F0F0EC;">
             <div style="max-width:1280px; margin:0 auto; padding:0 24px;">
 
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
                     <div>
                         <p
-                            style="color:#D9582B; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin:0 0 3px;">
+                            style="color:#C25A2A; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin:0 0 3px;">
                             Deals for You</p>
-                        <h2 style="font-size:20px; font-weight:800; color:#1A1411; margin:0; font-family:'Plus Jakarta Sans',sans-serif;">
+                        <h2 style="font-size:20px; font-weight:800; color:#0D0D0D; margin:0; font-family:'Poppins',sans-serif;">
                             Offers &amp; Discounts
                         </h2>
                     </div>
@@ -686,7 +686,7 @@
                                     @else
                                         <div class="res-offer-icon">
                                             @if($offer->type === 'discount')
-                                                <svg width="26" height="26" fill="none" stroke="#1F7A4D" stroke-width="2"
+                                                <svg width="26" height="26" fill="none" stroke="#16A34A" stroke-width="2"
                                                     viewBox="0 0 24 24">
                                                     <circle cx="9" cy="9" r="2" />
                                                     <circle cx="15" cy="15" r="2" />
@@ -709,7 +709,7 @@
                                         <div style="display:flex; align-items:center; gap:6px; margin-bottom:5px;">
                                             <span
                                                 style="font-size:10px; font-weight:700; padding:3px 8px; border-radius:10px;
-                                                                                                {{ $offer->type === 'discount' ? 'background:#E3F3EA; color:#15803D;' : 'background:#FFEDD5; color:#C2410C;' }}">
+                                                                                                {{ $offer->type === 'discount' ? 'background:#DCFCE7; color:#15803D;' : 'background:#FFEDD5; color:#C2410C;' }}">
                                                 {{ strtoupper($offer->type) }}
                                             </span>
                                         </div>
@@ -719,13 +719,13 @@
                                         </h3>
                                         @if($offer->description)
                                             <p
-                                                style="font-size:12px; color:#8A7F77; margin:0 0 7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                                style="font-size:12px; color:#6B7280; margin:0 0 7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                                                 {{ $offer->description }}
                                             </p>
                                         @endif
                                         <span
                                             style="font-size:14px; font-weight:800;
-                                                                                            {{ $offer->type === 'discount' ? 'color:#1F7A4D;' : 'color:#D9582B;' }}">
+                                                                                            {{ $offer->type === 'discount' ? 'color:#16A34A;' : 'color:#C25A2A;' }}">
                                             @if($offer->value_type === 'percent')
                                                 {{ $offer->value }}% OFF
                                             @else
@@ -758,17 +758,17 @@
                 @php $activeCat = request()->segment(3); @endphp
 
                 <a href="{{ url('/restaurant/' . $restaurant->slug) }}"
-                    style="padding:10px 22px; border-radius:40px; text-decoration:none; white-space:nowrap; font-weight:600; font-size:13px; font-family:'Plus Jakarta Sans',sans-serif; transition:all .2s; flex-shrink:0;
-                                        {{ !$activeCat ? 'background:#D9582B; color:#fff; box-shadow:0 4px 14px rgba(232,55,14,.35);' : 'background:#fff; color:#374151; border:1.5px solid #E5E7EB;' }}">
+                    style="padding:10px 22px; border-radius:40px; text-decoration:none; white-space:nowrap; font-weight:600; font-size:13px; font-family:'Poppins',sans-serif; transition:all .2s; flex-shrink:0;
+                                        {{ !$activeCat ? 'background:#C25A2A; color:#fff; box-shadow:0 4px 14px rgba(232,55,14,.35);' : 'background:#fff; color:#374151; border:1.5px solid #E5E7EB;' }}">
                     All
                 </a>
 
                 @foreach($categories as $cat)
                     <a href="{{ url('/restaurant/' . $restaurant->slug . '/' . $cat->slug) }}"
-                        style="padding:10px 22px; border-radius:40px; text-decoration:none; white-space:nowrap; font-weight:600; font-size:13px; font-family:'Plus Jakarta Sans',sans-serif; transition:all .2s; flex-shrink:0;
-                                                            {{ $activeCat === $cat->slug ? 'background:#D9582B; color:#fff; box-shadow:0 4px 14px rgba(232,55,14,.35);' : 'background:#fff; color:#374151; border:1.5px solid #E5E7EB;' }}"
+                        style="padding:10px 22px; border-radius:40px; text-decoration:none; white-space:nowrap; font-weight:600; font-size:13px; font-family:'Poppins',sans-serif; transition:all .2s; flex-shrink:0;
+                                                            {{ $activeCat === $cat->slug ? 'background:#C25A2A; color:#fff; box-shadow:0 4px 14px rgba(232,55,14,.35);' : 'background:#fff; color:#374151; border:1.5px solid #E5E7EB;' }}"
                         @if($activeCat !== $cat->slug)
-                            onmouseover="this.style.background='#FBE9E1'; this.style.borderColor='#D9582B'; this.style.color='#D9582B';"
+                            onmouseover="this.style.background='#FFF0EC'; this.style.borderColor='#C25A2A'; this.style.color='#C25A2A';"
                             onmouseout="this.style.background='#fff'; this.style.borderColor='#E5E7EB'; this.style.color='#374151';"
                         @endif>
                         {{ $cat->name }}
@@ -782,14 +782,14 @@
                 style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:10px;">
                 <div>
                     <p
-                        style="color:#D9582B; font-weight:700; font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin:0 0 5px;">
+                        style="color:#C25A2A; font-weight:700; font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin:0 0 5px;">
                         Today's Pick</p>
-                    <h2 style="font-size:26px; font-weight:800; margin:0; color:#1A1411; font-family:'Plus Jakarta Sans',sans-serif;">
+                    <h2 style="font-size:26px; font-weight:800; margin:0; color:#0D0D0D; font-family:'Poppins',sans-serif;">
                         {{ $activeCat ? ($categories->firstWhere('slug', $activeCat)->name ?? 'Menu') : 'All Items' }}
                     </h2>
                 </div>
                 <span
-                    style="background:#E8DFD2; padding:6px 16px; border-radius:999px; font-size:13px; font-weight:600; color:#8A7F77;">
+                    style="background:#F0F0EC; padding:6px 16px; border-radius:999px; font-size:13px; font-weight:600; color:#6B7280;">
                     {{ $products->count() }} {{ Str::plural('item', $products->count()) }}
                 </span>
             </div> --}}
@@ -798,7 +798,7 @@
 
             <div>
                 <p style="
-                    color:#D9582B;
+                    color:#C25A2A;
                     font-weight:700;
                     font-size:11px;
                     letter-spacing:.1em;
@@ -812,8 +812,8 @@
                     font-size:26px;
                     font-weight:800;
                     margin:0;
-                    color:#1A1411;
-                    font-family:'Plus Jakarta Sans',sans-serif;
+                    color:#0D0D0D;
+                    font-family:'Poppins',sans-serif;
                 ">
                     {{ $activeCat ? ($categories->firstWhere('slug', $activeCat)->name ?? 'Menu') : 'All Items' }}
                 </h2>
@@ -822,12 +822,12 @@
             <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
 
                     <span style="
-                        background:#E8DFD2;
+                        background:#F0F0EC;
                         padding:6px 16px;
                         border-radius:999px;
                         font-size:13px;
                         font-weight:600;
-                        color:#8A7F77;
+                        color:#6B7280;
                     ">
                         {{ $products->count() }} {{ Str::plural('item', $products->count()) }}
                     </span>
@@ -850,7 +850,7 @@
 
                                 <div style="
                                     font-size:11px;
-                                    color:#1F7A4D;
+                                    color:#16A34A;
                                     font-weight:700;
                                     text-transform:uppercase;
                                 ">
@@ -873,7 +873,7 @@
                                 rel="noopener noreferrer"
                                 style="
                                         text-decoration:none;
-                                        color:#D9582B;
+                                        color:#C25A2A;
                                         font-size:12px;
                                         font-weight:700;
                                 ">
@@ -893,8 +893,8 @@
 
                 <div style="
                     background:#fff;
-                    border:1px solid #E8DFD2;
-                    border-left:5px solid #D9582B;
+                    border:1px solid #F0F0EC;
+                    border-left:5px solid #C25A2A;
                     border-radius:20px;
                     padding:22px;
                     margin-bottom:28px;
@@ -912,7 +912,7 @@
                         <div>
 
                             <p style="
-                                color:#D9582B;
+                                color:#C25A2A;
                                 font-size:11px;
                                 font-weight:700;
                                 letter-spacing:.12em;
@@ -925,16 +925,16 @@
                             <h3 style="
                                 font-size:22px;
                                 font-weight:800;
-                                color:#1A1411;
+                                color:#0D0D0D;
                                 margin:0;
-                                font-family:'Plus Jakarta Sans',sans-serif;
+                                font-family:'Poppins',sans-serif;
                             ">
                                 🎉 {{ $eligibleOffer->title }}
                             </h3>
 
                             @if($eligibleOffer->description)
                                 <p style="
-                                    color:#8A7F77;
+                                    color:#6B7280;
                                     margin:8px 0 0;
                                     font-size:14px;
                                     line-height:1.6;
@@ -951,8 +951,8 @@
                             ">
 
                                 <span style="
-                                    background:#FBE9E1;
-                                    color:#D9582B;
+                                    background:#FFF0EC;
+                                    color:#C25A2A;
                                     padding:6px 12px;
                                     border-radius:999px;
                                     font-size:12px;
@@ -978,7 +978,7 @@
                         </div>
 
                         <div style="
-                            background:#D9582B;
+                            background:#C25A2A;
                             color:#fff;
                             border-radius:18px;
                             padding:18px 24px;
@@ -1069,7 +1069,7 @@
             <div class="res-products-grid">
 
                 @forelse($products as $product)
-                    <div style="background:#fff; border-radius:20px; overflow:visible; box-shadow:0 2px 16px rgba(0,0,0,.07); border:1px solid #E8DFD2; transition:all .22s;"
+                    <div style="background:#fff; border-radius:20px; overflow:visible; box-shadow:0 2px 16px rgba(0,0,0,.07); border:1px solid #F0F0EC; transition:all .22s;"
                         onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 16px 40px rgba(0,0,0,.12)'"
                         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 16px rgba(0,0,0,.07)'">
 
@@ -1092,13 +1092,13 @@
 
                             <div
                                 style="position:absolute; top:12px; right:12px; background:rgba(255,255,255,0.95); border-radius:999px; padding:4px 12px;">
-                                <span style="font-size:14px; font-weight:800; color:#D9582B;">£{{ $product->price }}</span>
+                                <span style="font-size:14px; font-weight:800; color:#C25A2A;">£{{ $product->price }}</span>
                             </div>
 
                             {{-- If product has an active offer/discount --}}
                             {{-- @if(isset($product->activeOffer) && $product->activeOffer)
                                 <div
-                                    style="position:absolute; bottom:12px; left:12px; background:{{ $product->activeOffer->type === 'discount' ? '#1F7A4D' : '#D9582B' }}; color:#fff; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:700;">
+                                    style="position:absolute; bottom:12px; left:12px; background:{{ $product->activeOffer->type === 'discount' ? '#16A34A' : '#E63946' }}; color:#fff; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:700;">
                                     {{ $product->activeOffer->type === 'discount' ? '🏷️' : '🎁' }}
                                     @if($product->activeOffer->value_type === 'percent')
                                         {{ $product->activeOffer->value }}% OFF
@@ -1112,7 +1112,7 @@
 
                         <div style="padding:16px;">
                             <h3
-                                style="font-weight:700; font-size:15px; margin:0 0 6px; line-height:1.3; color:#1A1411; font-family:'Plus Jakarta Sans',sans-serif; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                                style="font-weight:700; font-size:15px; margin:0 0 6px; line-height:1.3; color:#0D0D0D; font-family:'Poppins',sans-serif; display:flex; align-items:center; justify-content:space-between; gap:8px;">
                                 <span>{{ $product->name }}</span>
                                 @if(($product->product_type ?? 'veg') === 'veg')
                                     <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:6px; font-size:10.5px; font-weight:700; background:#ECFDF5; color:#047857; border:1px solid #A7F3D0; flex-shrink:0;">
@@ -1125,7 +1125,7 @@
                                 @endif
                             </h3>
                             
-                            <p style="color:#8A7F77; font-size:13px; line-height:1.55; margin:0 0 14px;">
+                            <p style="color:#6B7280; font-size:13px; line-height:1.55; margin:0 0 14px;">
                                 <!-- {{ Str::limit($product->description, 70) }} -->
                                 {{ Str::limit(strip_tags($product->description), 80) }}
 
@@ -1272,7 +1272,7 @@
                                                     width:42px;
                                                     height:42px;
                                                     border:none;
-                                                    background:#FAF6EF;
+                                                    background:#F5F5F0;
                                                     font-size:22px;
                                                     font-weight:700;
                                                     cursor:pointer;
@@ -1297,7 +1297,7 @@
                                                     width:42px;
                                                     height:42px;
                                                     border:none;
-                                                    background:#D9582B;
+                                                    background:#C25A2A;
                                                     color:#fff;
                                                     font-size:22px;
                                                     font-weight:700;
@@ -1337,17 +1337,17 @@
 
                 @empty
                     <div
-                        style="grid-column:1/-1; text-align:center; padding:80px 20px; background:#fff; border-radius:20px; border:1px solid #E8DFD2;">
+                        style="grid-column:1/-1; text-align:center; padding:80px 20px; background:#fff; border-radius:20px; border:1px solid #F0F0EC;">
                         <div
-                            style="width:80px; height:80px; background:#FBE9E1; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
-                            <svg width="36" height="36" fill="none" stroke="#D9582B" stroke-width="2" viewBox="0 0 24 24">
+                            style="width:80px; height:80px; background:#FFF0EC; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+                            <svg width="36" height="36" fill="none" stroke="#C25A2A" stroke-width="2" viewBox="0 0 24 24">
                                 <path
                                     d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
                                 <path d="M12 22V12M3.27 6.96L12 12.01l8.73-5.05" />
                             </svg>
                         </div>
-                        <h3 style="font-size:20px; font-weight:700; margin-bottom:8px; color:#1A1411;">No Products Found</h3>
-                        <p style="color:#8A7F77; font-size:14px; margin:0 0 20px;">This category has no products right now.</p>
+                        <h3 style="font-size:20px; font-weight:700; margin-bottom:8px; color:#0D0D0D;">No Products Found</h3>
+                        <p style="color:#6B7280; font-size:14px; margin:0 0 20px;">This category has no products right now.</p>
                         <a href="{{ url('/restaurant/' . $restaurant->slug) }}" class="btn-primary"
                             style="display:inline-flex; width:auto; padding:12px 24px; text-decoration:none;">
                             ← View All Items
@@ -1420,13 +1420,13 @@
     <div id="favoriteModal"
         class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50">
 
-        <div class="bg-white rounded-3xl p-8 max-w-md w-full" style="font-family:'Plus Jakarta Sans',sans-serif;">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full" style="font-family:'Poppins',sans-serif;">
 
-            <h2 style="font-size:22px; font-weight:800; margin-bottom:10px; color:#1A1411;">
+            <h2 style="font-size:22px; font-weight:800; margin-bottom:10px; color:#0D0D0D;">
                 ⭐ Add Restaurant To Favorites
             </h2>
 
-            <p style="color:#8A7F77; margin-bottom:24px; font-size:14px;">
+            <p style="color:#6B7280; margin-bottom:24px; font-size:14px;">
                 Do you want to add this restaurant to your favorites?
             </p>
 
@@ -1434,7 +1434,7 @@
 
                 <button
                     onclick="saveFavorite()"
-                    style="flex:1; background:#D9582B; color:#fff; padding:13px; border-radius:14px; font-weight:700; border:none; cursor:pointer;">
+                    style="flex:1; background:#C25A2A; color:#fff; padding:13px; border-radius:14px; font-weight:700; border:none; cursor:pointer;">
                     Yes
                 </button>
 
@@ -1882,8 +1882,8 @@
 
                 //         });
 
-                //         this.style.borderColor='#D9582B';
-                //         this.style.background='#FBE9E1';
+                //         this.style.borderColor='#C25A2A';
+                //         this.style.background='#FFF5F0';
 
                 //         // selectedVariant=this.dataset.id;
                 //         window.selectedVariant=this.dataset.id;
@@ -1922,8 +1922,8 @@
 
                             this.classList.add('selected');
 
-                            this.style.borderColor='#D9582B';
-                            this.style.background='#FBE9E1';
+                            this.style.borderColor='#C25A2A';
+                            this.style.background='#FFF5F0';
 
                             // selectedAddons.push(id);
                             window.selectedAddons.push(id);

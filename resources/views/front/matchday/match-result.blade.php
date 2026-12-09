@@ -4,10 +4,10 @@
 
 @section('content')
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
 
     .f-page {
-        background: #FAF6EF;
+        background: #FAF7F2;
         min-height: 100vh;
         padding: 30px 16px 80px;
         font-family: 'DM Sans', sans-serif;
@@ -33,7 +33,7 @@
         text-align: center;
     }
     .team-name {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 20px;
         font-weight: 800;
         margin: 0 0 6px;
@@ -43,7 +43,7 @@
         color: #94A3B8;
     }
     .score-badge {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 52px;
         font-weight: 900;
         color: #F59E0B;
@@ -59,7 +59,7 @@
         margin-bottom: 24px;
     }
     .f-stats-card h3 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 18px;
         font-weight: 700;
         margin: 0 0 18px;
@@ -95,10 +95,10 @@
         align-items: flex-start;
     }
     .timeline-minute {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 13px;
         font-weight: 800;
-        color: #D9582B;
+        color: #C25A2A;
         width: 36px;
         flex-shrink: 0;
     }
@@ -116,7 +116,7 @@
     <div class="f-container">
 
         <div style="margin-bottom: 16px;">
-            <a href="{{ route('matchday.challenges') }}" style="color: #8A7F77; font-weight: 600; font-size: 13px; text-decoration: none;">
+            <a href="{{ route('matchday.challenges') }}" style="color: #6B7280; font-weight: 600; font-size: 13px; text-decoration: none;">
                 &larr; Back to Challenges
             </a>
         </div>
@@ -164,7 +164,7 @@
             <div class="stat-comparison-row">
                 <strong style="width: 40px; text-align: left;">{{ $cStats['att'] }}</strong>
                 <div class="stat-bar-container">
-                    <div style="width: {{ ($cStats['att'] / ($cStats['att'] + $dStats['att'])) * 100 }}%; background: #D9582B;"></div>
+                    <div style="width: {{ ($cStats['att'] / ($cStats['att'] + $dStats['att'])) * 100 }}%; background: #C25A2A;"></div>
                     <div style="width: {{ ($dStats['att'] / ($cStats['att'] + $dStats['att'])) * 100 }}%; background: #2563EB;"></div>
                 </div>
                 <strong style="width: 40px; text-align: right;">{{ $dStats['att'] }}</strong>
@@ -174,7 +174,7 @@
             <div class="stat-comparison-row">
                 <strong style="width: 40px; text-align: left;">{{ $cStats['mid'] }}</strong>
                 <div class="stat-bar-container">
-                    <div style="width: {{ ($cStats['mid'] / ($cStats['mid'] + $dStats['mid'])) * 100 }}%; background: #D9582B;"></div>
+                    <div style="width: {{ ($cStats['mid'] / ($cStats['mid'] + $dStats['mid'])) * 100 }}%; background: #C25A2A;"></div>
                     <div style="width: {{ ($dStats['mid'] / ($cStats['mid'] + $dStats['mid'])) * 100 }}%; background: #2563EB;"></div>
                 </div>
                 <strong style="width: 40px; text-align: right;">{{ $dStats['mid'] }}</strong>
@@ -184,7 +184,7 @@
             <div class="stat-comparison-row">
                 <strong style="width: 40px; text-align: left;">{{ $cStats['def'] }}</strong>
                 <div class="stat-bar-container">
-                    <div style="width: {{ ($cStats['def'] / ($cStats['def'] + $dStats['def'])) * 100 }}%; background: #D9582B;"></div>
+                    <div style="width: {{ ($cStats['def'] / ($cStats['def'] + $dStats['def'])) * 100 }}%; background: #C25A2A;"></div>
                     <div style="width: {{ ($dStats['def'] / ($cStats['def'] + $dStats['def'])) * 100 }}%; background: #2563EB;"></div>
                 </div>
                 <strong style="width: 40px; text-align: right;">{{ $dStats['def'] }}</strong>
@@ -194,7 +194,7 @@
 
         {{-- MATCH COMMENTARY TIMELINE --}}
         <div class="f-timeline">
-            <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; margin: 0 0 16px;">
+            <h3 style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; margin: 0 0 16px;">
                 Minute-by-Minute Highlights
             </h3>
 

@@ -12,12 +12,12 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
 
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
     </style>
 
@@ -34,7 +34,7 @@
 
                 <a href="/" class="flex items-center justify-center gap-3 no-underline">
                     <div
-                        class="w-10 h-10 bg-[#D9582B] rounded-xl flex items-center justify-center flex-shrink-0">
+                        class="w-10 h-10 bg-[#C25A2A] rounded-xl flex items-center justify-center flex-shrink-0">
                         <i data-lucide="utensils" class="text-white w-5 h-5"></i>
                     </div>
 
@@ -72,7 +72,7 @@
                             maxlength="6"
                             autocomplete="one-time-code"
                             placeholder="Enter 6-digit OTP"
-                            class="w-full border border-gray-200 p-4 rounded-2xl outline-none focus:border-[#D9582B] text-center text-2xl tracking-[10px] font-semibold">
+                            class="w-full border border-gray-200 p-4 rounded-2xl outline-none focus:border-[#c25a2a] text-center text-2xl tracking-[10px] font-semibold">
 
                         <i data-lucide="shield-check"
                             class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"></i>
@@ -85,7 +85,7 @@
 
                 <button
                     type="submit"
-                    class="w-full bg-[#D9582B] hover:bg-[#ab4e23] hover:scale-[1.02] transition-all text-white font-bold py-4 rounded-2xl shadow-lg">
+                    class="w-full bg-[#c25a2a] hover:bg-[#ab4e23] hover:scale-[1.02] transition-all text-white font-bold py-4 rounded-2xl shadow-lg">
 
                     Verify Email
 
@@ -100,12 +100,12 @@
                 </p>
 
                 {{-- <a href="/resend-otp"
-                    class="inline-block mt-2 text-[#D9582B] font-semibold hover:underline">
+                    class="inline-block mt-2 text-[#c25a2a] font-semibold hover:underline">
                     Resend OTP
                 </a> --}}
 
                 <a href="{{ route('resend.otp', ['token' => request('token')]) }}"
-                    class="inline-block mt-2 text-[#D9582B] font-semibold hover:underline">
+                    class="inline-block mt-2 text-[#c25a2a] font-semibold hover:underline">
                     Resend OTP
                 </a>
 
@@ -114,7 +114,7 @@
             <div class="text-center mt-4">
 
                 <a href="/login"
-                    class="text-sm text-gray-500 hover:text-[#D9582B]">
+                    class="text-sm text-gray-500 hover:text-[#c25a2a]">
                     ← Back to Login
                 </a>
 
@@ -131,7 +131,7 @@
                 icon: @json(session('type', 'success')),
                 title: @json(ucfirst(session('type', 'success'))),
                 text: @json(session('message')),
-                confirmButtonColor: '#D9582B'
+                confirmButtonColor: '#C25A2A'
             });
         });
     </script>

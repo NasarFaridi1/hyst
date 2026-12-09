@@ -20,7 +20,7 @@
             </h1>
 
             <p style="
-                color:#8A7F77;
+                color:#6B7280;
                 font-size:18px;
                 max-width:700px;
                 margin:auto;
@@ -62,7 +62,7 @@
 
     div p {
         line-height: 1.9;
-        color: #4A403A;
+        color: #4B5563;
     }
 
     div ul,

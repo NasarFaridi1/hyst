@@ -13,7 +13,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --gold: #D97706; --gold-light: #F59E0B; --gold-dim: rgba(217,119,6,0.15);
-      --bg: #1A1411; --bg2: #111111; --bg3: #161616;
+      --bg: #0D0D0D; --bg2: #111111; --bg3: #161616;
       --glass: rgba(255,255,255,0.04); --glass-border: rgba(255,255,255,0.08);
       --text: #F5F5F5; --muted: #888; --danger: #EF4444; --success: #22C55E;
     }

@@ -10,14 +10,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { font-family: 'Poppins', sans-serif; }
 
         .card-top-bar {
             height: 6px;
-            background: #D9582B;
+            background: #C25A2A;
             border-radius: 24px 24px 0 0;
         }
 
@@ -28,7 +28,7 @@
             left: 14px;
             top: 50%;
             transform: translateY(-50%);
-            color: #D9582B;
+            color: #C25A2A;
             pointer-events: none;
             display: flex;
             align-items: center;
@@ -36,19 +36,19 @@
 
         .field-input {
             width: 100%;
-            border: 1.5px solid #E8DFD2;
+            border: 1.5px solid #EBE5DE;
             padding: 13px 14px 13px 42px;
             border-radius: 12px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 14px;
-            color: #1A1411;
-            background: #FAF6EF;
+            color: #0D0D0D;
+            background: #FDFAF7;
             outline: none;
             box-sizing: border-box;
             transition: border-color 0.18s, background 0.18s;
         }
         .field-input::placeholder { color: #BFBAB3; }
-        .field-input:focus { border-color: #D9582B; background: #fff; }
+        .field-input:focus { border-color: #C25A2A; background: #fff; }
         .field-input.field-error { border-color: #E24B4A; background: #FFF8F8; }
         .field-input.field-ok    { border-color: #2E9E6B; background: #F6FDF9; }
 
@@ -66,22 +66,22 @@
             align-items: center;
             transition: color 0.15s;
         }
-        .pw-toggle:hover { color: #D9582B; }
+        .pw-toggle:hover { color: #C25A2A; }
 
         .pw-strength-bar { display: flex; gap: 5px; margin-top: 7px; }
         .pw-strength-bar span {
             flex: 1;
             height: 4px;
             border-radius: 4px;
-            background: #E8DFD2;
+            background: #EBE5DE;
             transition: background 0.2s;
         }
 
         .btn-primary {
             width: 100%;
-            background: #D9582B;
+            background: #C25A2A;
             color: #fff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
             border: none;
@@ -109,15 +109,15 @@
             gap: 10px;
             margin: 1.25rem 0;
         }
-        .divider-line { flex: 1; height: 1px; background: #E8DFD2; }
+        .divider-line { flex: 1; height: 1px; background: #EBE5DE; }
         .divider-text { font-size: 12px; color: #BBB; font-weight: 500; }
 
         .btn-social {
-            border: 1.5px solid #E8DFD2;
+            border: 1.5px solid #EBE5DE;
             border-radius: 10px;
             background: #fff;
             padding: 10px 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 13px;
             font-weight: 600;
             color: #444;
@@ -128,7 +128,7 @@
             gap: 7px;
             transition: border-color 0.16s, background 0.16s, color 0.16s;
         }
-        .btn-social:hover { border-color: #D9582B; background: #FDF5F0; color: #D9582B; }
+        .btn-social:hover { border-color: #C25A2A; background: #FDF5F0; color: #C25A2A; }
 
         .field-label {
             display: block;
@@ -163,13 +163,13 @@
 
             <div class="p-9">
                 <a href="/" style="display:flex; align-items:center; gap:9px; text-decoration:none; margin-bottom:1.5rem;">
-                    <div style="width:36px; height:36px; background:#D9582B; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <div style="width:36px; height:36px; background:#C25A2A; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                         <i data-lucide="utensils" style="color:#fff; width:18px; height:18px;"></i>
                     </div>
-                    <span style="font-weight:800; font-size:19px; color:#1A1411; letter-spacing:-0.4px;">HYST</span>
+                    <span style="font-weight:800; font-size:19px; color:#0D0D0D; letter-spacing:-0.4px;">HYST</span>
                 </a>
 
-                <h1 style="font-size:22px; font-weight:700; color:#1A1411; margin:0 0 4px; line-height:1.25;">
+                <h1 style="font-size:22px; font-weight:700; color:#0D0D0D; margin:0 0 4px; line-height:1.25;">
                     Create your account
                 </h1>
                 <p style="font-size:13px; color:#888; margin:0 0 1.75rem;">
@@ -286,20 +286,20 @@
                 </div>
 
                 <div class="text-center mt-5">
-                    <a href="/login" style="color:#D9582B; font-weight:600; font-size:13px; text-decoration:none;">
+                    <a href="/login" style="color:#C25A2A; font-weight:600; font-size:13px; text-decoration:none;">
                         Already have an account? <span style="text-decoration:underline;">Log in</span>
                     </a>
                 </div>
                 <div class="text-center mt-5">
-                    <a href="/ambassador/register" style="color:#D9582B; font-weight:600; font-size:13px; text-decoration:none;">
+                    <a href="/ambassador/register" style="color:#C25A2A; font-weight:600; font-size:13px; text-decoration:none;">
                         Are you an ambassador? <span style="text-decoration:underline;">Ambassador Sign up</span>
                     </a>
                 </div>
 
                 <p style="text-align:center; font-size:11.5px; color:#BBB; margin-top:1rem; line-height:1.6;">
                     By creating an account you agree to our
-                    <a href="#" style="color:#D9582B; text-decoration:none;">Terms</a> and
-                    <a href="#" style="color:#D9582B; text-decoration:none;">Privacy Policy</a>.
+                    <a href="#" style="color:#C25A2A; text-decoration:none;">Terms</a> and
+                    <a href="#" style="color:#C25A2A; text-decoration:none;">Privacy Policy</a>.
                 </p>
 
             </div>
@@ -313,7 +313,7 @@
             icon: @json(session('type', 'success')),
             title: @json(ucfirst(session('type', 'success'))),
             text: @json(session('message')),
-            confirmButtonColor: '#D9582B'
+            confirmButtonColor: '#C25A2A'
         });
     });
     </script>
@@ -516,7 +516,7 @@
         });
 
         /* ─── Password validation (single handler) ─── */
-        const strengthColors = ['#E8DFD2', '#E24B4A', '#F09527', '#4CAF50', '#2E9E6B'];
+        const strengthColors = ['#EBE5DE', '#E24B4A', '#F09527', '#4CAF50', '#2E9E6B'];
 
         pwField.addEventListener('input', function () {
             const v = this.value;
@@ -544,9 +544,9 @@
             const barScore = [checks.length, checks.upper || checks.lower, checks.number, checks.special]
                              .filter(Boolean).length;
 
-            const activeColor = v.length ? strengthColors[barScore] : '#E8DFD2';
+            const activeColor = v.length ? strengthColors[barScore] : '#EBE5DE';
             bars.forEach((bar, i) => {
-                bar.style.background = i < barScore ? activeColor : '#E8DFD2';
+                bar.style.background = i < barScore ? activeColor : '#EBE5DE';
             });
 
             // Password input border state

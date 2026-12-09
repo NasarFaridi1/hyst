@@ -3,12 +3,12 @@
 @section('title', 'Foodie Community & Circles | HYST')
 
 @section('content')
-<main style="background: #FAF6EF; min-height: 85vh; padding: 36px 0 60px;">
+<main style="background: #F5F5F0; min-height: 85vh; padding: 36px 0 60px;">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
 
         <!-- Top Header & WhatsApp Invite Banner -->
-        <div class="rounded-3xl bg-[#1A1411] border border-white/10 p-6 sm:p-8 text-white relative overflow-hidden shadow-2xl mb-8">
-            <div class="absolute -right-16 -top-16 w-60 h-60 bg-[#D9582B]/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="rounded-3xl bg-[#0D0B09] border border-white/10 p-6 sm:p-8 text-white relative overflow-hidden shadow-2xl mb-8">
+            <div class="absolute -right-16 -top-16 w-60 h-60 bg-[#C25A2A]/20 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div>
@@ -55,12 +55,12 @@
                 @auth
                 <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-stone-200">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-full bg-[#D9582B] text-white flex items-center justify-center font-bold text-sm">
+                        <div class="w-10 h-10 rounded-full bg-[#C25A2A] text-white flex items-center justify-center font-bold text-sm">
                             {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}
                         </div>
                         <div>
-                            <div class="font-bold text-sm text-[#1A1411]">Share a Food Thought or Review</div>
-                            <div class="text-xs text-stone-500">Posting to: <span class="font-semibold text-[#D9582B]">{{ $userCircle->name ?? 'HYST Community' }}</span></div>
+                            <div class="font-bold text-sm text-[#0D0B09]">Share a Food Thought or Review</div>
+                            <div class="text-xs text-stone-500">Posting to: <span class="font-semibold text-[#C25A2A]">{{ $userCircle->name ?? 'HYST Community' }}</span></div>
                         </div>
                     </div>
 
@@ -68,13 +68,13 @@
                         @csrf
                         <input type="hidden" name="community_id" value="{{ $userCircle->id ?? '' }}">
 
-                        <textarea name="content" rows="3" required placeholder="What was your latest favorite dish on Hyst? Share your thoughts, flavor notes, or recommendations with your circle..." class="w-full rounded-2xl border border-stone-200 p-4 text-xs sm:text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 resize-none"></textarea>
+                        <textarea name="content" rows="3" required placeholder="What was your latest favorite dish on Hyst? Share your thoughts, flavor notes, or recommendations with your circle..." class="w-full rounded-2xl border border-stone-200 p-4 text-xs sm:text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 resize-none"></textarea>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <!-- Restaurant Tag -->
                             <div>
                                 <label class="block text-[11px] font-bold text-stone-600 uppercase mb-1">Tag Restaurant</label>
-                                <select name="restaurant_id" id="communityRestaurantSelect" onchange="onCommunityRestaurantChange(this.value)" class="w-full rounded-xl border border-stone-200 p-2.5 text-xs text-stone-700 focus:outline-none focus:ring-1 focus:ring-[#D9582B]">
+                                <select name="restaurant_id" id="communityRestaurantSelect" onchange="onCommunityRestaurantChange(this.value)" class="w-full rounded-xl border border-stone-200 p-2.5 text-xs text-stone-700 focus:outline-none focus:ring-1 focus:ring-[#C25A2A]">
                                     <option value="">-- None / General --</option>
                                     @foreach($restaurants as $r)
                                         <option value="{{ $r->id }}">{{ $r->name }}</option>
@@ -85,7 +85,7 @@
                             <!-- Tag / Category -->
                             <div>
                                 <label class="block text-[11px] font-bold text-stone-600 uppercase mb-1">Foodie Vibe</label>
-                                <select name="tag" class="w-full rounded-xl border border-stone-200 p-2.5 text-xs text-stone-700 focus:outline-none focus:ring-1 focus:ring-[#D9582B]">
+                                <select name="tag" class="w-full rounded-xl border border-stone-200 p-2.5 text-xs text-stone-700 focus:outline-none focus:ring-1 focus:ring-[#C25A2A]">
                                     <option value="🔥 Must Try">🔥 Must Try</option>
                                     <option value="⭐ Hidden Gem">⭐ Hidden Gem</option>
                                     <option value="🍕 Late Night Craving">🍕 Late Night</option>
@@ -97,7 +97,7 @@
                             <!-- Rating -->
                             <div>
                                 <label class="block text-[11px] font-bold text-stone-600 uppercase mb-1">Your Rating</label>
-                                <select name="rating" class="w-full rounded-xl border border-stone-200 p-2.5 text-xs text-stone-700 focus:outline-none focus:ring-1 focus:ring-[#D9582B]">
+                                <select name="rating" class="w-full rounded-xl border border-stone-200 p-2.5 text-xs text-stone-700 focus:outline-none focus:ring-1 focus:ring-[#C25A2A]">
                                     <option value="5">★★★★★ (5/5 Outstanding)</option>
                                     <option value="4">★★★★☆ (4/5 Great)</option>
                                     <option value="3">★★★☆☆ (3/5 Good)</option>
@@ -126,7 +126,7 @@
                                 <img id="selectedDishImg" src="" alt="Selected Dish" class="w-11 h-11 rounded-lg object-cover border border-amber-300 shadow-2xs flex-shrink-0">
                                 <div class="min-w-0">
                                     <div class="text-xs font-extrabold text-stone-900 truncate" id="selectedDishName"></div>
-                                    <div class="text-[11px] font-bold text-[#D9582B]" id="selectedDishPrice"></div>
+                                    <div class="text-[11px] font-bold text-[#C25A2A]" id="selectedDishPrice"></div>
                                 </div>
                             </div>
                             <button type="button" onclick="clearSelectedDish()" class="text-xs text-stone-400 hover:text-red-600 font-bold px-2 py-1 transition-colors">
@@ -139,8 +139,8 @@
 
                         <div class="flex items-center justify-between pt-2 border-t border-stone-100">
                             <div class="flex items-center gap-2.5 flex-wrap">
-                                <label class="cursor-pointer inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-[#D9582B] font-medium transition-colors">
-                                    <svg class="w-4 h-4 text-[#D9582B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-[#C25A2A] font-medium transition-colors">
+                                    <svg class="w-4 h-4 text-[#C25A2A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                                     </svg>
                                     <span id="photoUploadLabel">Upload Custom Photo</span>
@@ -149,7 +149,7 @@
                                 <span id="customPhotoBadge" class="hidden text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-semibold"></span>
                             </div>
 
-                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#D9582B] hover:bg-[#A94A1F] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#D9582B]/30 transition-all cursor-pointer">
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#C25A2A] hover:bg-[#A94A1F] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#C25A2A]/30 transition-all cursor-pointer">
                                 Post to Circle
                             </button>
                         </div>
@@ -157,14 +157,14 @@
                 </div>
                 @else
                 <div class="bg-white rounded-3xl p-6 sm:p-8 text-center border border-stone-200 shadow-sm">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-[#D9582B] flex items-center justify-center mx-auto text-2xl mb-3">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-[#C25A2A] flex items-center justify-center mx-auto text-2xl mb-3">
                         💬
                     </div>
                     <h3 class="font-extrabold text-base sm:text-lg text-stone-900 mb-1">Join the Foodie Conversation</h3>
                     <p class="text-xs sm:text-sm text-stone-500 mb-4 max-w-md mx-auto">
                         Sign in to share your favorite dishes, post honest restaurant thoughts, and invite your friends to your private Foodie Circle.
                     </p>
-                    <a href="/login" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#D9582B] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#D9582B]/30">
+                    <a href="/login" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#C25A2A] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#C25A2A]/30">
                         Sign In to Join
                     </a>
                 </div>
@@ -182,7 +182,7 @@
                         <!-- Post Author Header -->
                         <div class="flex items-start justify-between gap-3 mb-4">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#D9582B] to-[#D97040] text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#C25A2A] to-[#D97040] text-white flex items-center justify-center font-bold text-xs shadow-sm">
                                     {{ strtoupper(substr($post->user->name ?? 'F', 0, 1)) }}
                                 </div>
                                 <div>
@@ -240,7 +240,7 @@
                                 <span>🍲</span>
                                 <span>{{ $post->product->name }}</span>
                                 @if($post->product->price)
-                                    <span class="text-[#D9582B]">£{{ number_format((float)$post->product->price, 2) }}</span>
+                                    <span class="text-[#C25A2A]">£{{ number_format((float)$post->product->price, 2) }}</span>
                                 @endif
                             </div>
                         @endif
@@ -249,7 +249,7 @@
                         @if($post->restaurant)
                             <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200/80 flex items-center justify-between gap-3 mb-4">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-8 h-8 rounded-lg bg-[#D9582B]/15 text-[#D9582B] flex items-center justify-center text-sm font-bold flex-shrink-0">
+                                    <div class="w-8 h-8 rounded-lg bg-[#C25A2A]/15 text-[#C25A2A] flex items-center justify-center text-sm font-bold flex-shrink-0">
                                         🍴
                                     </div>
                                     <div class="min-w-0">
@@ -257,7 +257,7 @@
                                         <div class="text-[10.5px] text-stone-500">Order direct on HYST</div>
                                     </div>
                                 </div>
-                                <a href="{{ route('front.restaurants.show', $post->restaurant->slug ?? $post->restaurant->id) }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#D9582B] hover:underline flex-shrink-0">
+                                <a href="{{ route('front.restaurants.show', $post->restaurant->slug ?? $post->restaurant->id) }}" class="inline-flex items-center gap-1 text-xs font-bold text-[#C25A2A] hover:underline flex-shrink-0">
                                     <span>View Menu</span>
                                     <span>→</span>
                                 </a>
@@ -266,7 +266,7 @@
 
                         <!-- Post Footer: Likes & Share -->
                         <div class="flex items-center justify-between pt-3 border-t border-stone-100 text-xs text-stone-500">
-                            <button type="button" onclick="togglePostLike({{ $post->id }}, this)" class="inline-flex items-center gap-1.5 font-semibold hover:text-[#D9582B] transition-colors">
+                            <button type="button" onclick="togglePostLike({{ $post->id }}, this)" class="inline-flex items-center gap-1.5 font-semibold hover:text-[#C25A2A] transition-colors">
                                 <span class="like-icon text-sm">❤️</span>
                                 <span class="like-count">{{ $post->likes_count ?? 0 }}</span>
                                 <span>Likes</span>
@@ -304,7 +304,7 @@
 
                     <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/60 mb-4">
                         <div class="font-bold text-xs text-stone-900 mb-0.5">{{ $userCircle->name ?? 'My Circle' }}</div>
-                        <div class="text-[11px] text-stone-500 mb-3">Invite code: <span class="font-mono font-bold text-[#D9582B]">{{ $userCircle->invite_code ?? 'HYST' }}</span></div>
+                        <div class="text-[11px] text-stone-500 mb-3">Invite code: <span class="font-mono font-bold text-[#C25A2A]">{{ $userCircle->invite_code ?? 'HYST' }}</span></div>
                         
                         <a href="{{ $whatsappShareUrl }}" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-bold shadow-sm hover:bg-[#20BD5A] transition-all text-center">
                             <span>Invite on WhatsApp</span>
@@ -326,7 +326,7 @@
                 @endauth
 
                 <!-- Community Ethos Card -->
-                <div class="bg-[#1A1411] rounded-3xl p-6 text-white border border-white/10 shadow-lg">
+                <div class="bg-[#0D0B09] rounded-3xl p-6 text-white border border-white/10 shadow-lg">
                     <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">Circle Principles</div>
                     <h4 class="text-base font-extrabold text-white mb-2">Honest Food, Zero Noise</h4>
                     <p class="text-xs text-stone-300 leading-relaxed mb-4">
@@ -393,9 +393,9 @@ function togglePostLike(postId, button) {
         if (data && data.success) {
             button.querySelector('.like-count').textContent = data.count;
             if (data.liked) {
-                button.classList.add('text-[#D9582B]');
+                button.classList.add('text-[#C25A2A]');
             } else {
-                button.classList.remove('text-[#D9582B]');
+                button.classList.remove('text-[#C25A2A]');
             }
         }
     })
@@ -439,16 +439,16 @@ function onCommunityRestaurantChange(restaurantId) {
             data.products.forEach(p => {
                 const card = document.createElement('div');
                 card.id = 'dish-card-' + p.id;
-                card.className = 'dish-select-card flex-shrink-0 w-28 bg-white border border-stone-200 rounded-xl p-2 cursor-pointer hover:border-[#D9582B] hover:shadow-xs transition-all text-center group';
+                card.className = 'dish-select-card flex-shrink-0 w-28 bg-white border border-stone-200 rounded-xl p-2 cursor-pointer hover:border-[#C25A2A] hover:shadow-xs transition-all text-center group';
                 card.onclick = () => selectDish(p.id, p.name, p.price, p.image, p.image_url);
 
                 card.innerHTML = `
                     <div class="relative w-full h-16 rounded-lg overflow-hidden mb-1.5 bg-stone-100">
                         <img src="${p.image_url}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
-                        <div class="dish-check-badge hidden absolute top-1 right-1 w-4 h-4 bg-[#D9582B] text-white rounded-full flex items-center justify-center text-[10px] font-bold">✓</div>
+                        <div class="dish-check-badge hidden absolute top-1 right-1 w-4 h-4 bg-[#C25A2A] text-white rounded-full flex items-center justify-center text-[10px] font-bold">✓</div>
                     </div>
-                    <div class="text-[11px] font-bold text-stone-800 line-clamp-1 group-hover:text-[#D9582B]">${p.name}</div>
-                    <div class="text-[10px] font-extrabold text-[#D9582B]">£${p.price}</div>
+                    <div class="text-[11px] font-bold text-stone-800 line-clamp-1 group-hover:text-[#C25A2A]">${p.name}</div>
+                    <div class="text-[10px] font-extrabold text-[#C25A2A]">£${p.price}</div>
                 `;
                 list.appendChild(card);
             });
@@ -487,14 +487,14 @@ function selectDish(productId, dishName, dishPrice, dishImage, dishImageUrl) {
 
     // Highlight card
     document.querySelectorAll('.dish-select-card').forEach(c => {
-        c.classList.remove('border-[#D9582B]', 'ring-2', 'ring-[#D9582B]/40', 'bg-amber-50/50');
+        c.classList.remove('border-[#C25A2A]', 'ring-2', 'ring-[#C25A2A]/40', 'bg-amber-50/50');
         const badge = c.querySelector('.dish-check-badge');
         if (badge) badge.classList.add('hidden');
     });
 
     const activeCard = document.getElementById('dish-card-' + productId);
     if (activeCard) {
-        activeCard.classList.add('border-[#D9582B]', 'ring-2', 'ring-[#D9582B]/40', 'bg-amber-50/50');
+        activeCard.classList.add('border-[#C25A2A]', 'ring-2', 'ring-[#C25A2A]/40', 'bg-amber-50/50');
         const badge = activeCard.querySelector('.dish-check-badge');
         if (badge) badge.classList.remove('hidden');
     }
@@ -516,7 +516,7 @@ function clearSelectedDish() {
     if (preview) preview.classList.add('hidden');
 
     document.querySelectorAll('.dish-select-card').forEach(c => {
-        c.classList.remove('border-[#D9582B]', 'ring-2', 'ring-[#D9582B]/40', 'bg-amber-50/50');
+        c.classList.remove('border-[#C25A2A]', 'ring-2', 'ring-[#C25A2A]/40', 'bg-amber-50/50');
         const badge = c.querySelector('.dish-check-badge');
         if (badge) badge.classList.add('hidden');
     });

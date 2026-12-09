@@ -33,22 +33,22 @@
     <div style="max-width:1100px; margin:0 auto;">
         
         <!-- BREADCRUMB -->
-        <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:#8A7F77; margin-bottom:24px;">
-            <a href="/" style="color:#8A7F77; text-decoration:none;">Home</a>
+        <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:#6B7280; margin-bottom:24px;">
+            <a href="/" style="color:#6B7280; text-decoration:none;">Home</a>
             <span>&rsaquo;</span>
-            <a href="{{ route('front.blogs.index') }}" style="color:#8A7F77; text-decoration:none;">Blogs</a>
+            <a href="{{ route('front.blogs.index') }}" style="color:#6B7280; text-decoration:none;">Blogs</a>
             <span>&rsaquo;</span>
-            <span style="color:#D9582B; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:300px;">{{ $blog->title }}</span>
+            <span style="color:#C25A2A; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:300px;">{{ $blog->title }}</span>
         </div>
 
         <div style="display:grid; grid-template-columns: 1fr 340px; gap:40px;">
             
             <!-- MAIN ARTICLE COLUMN -->
             <div>
-                <article style="background:#ffffff; border-radius:24px; padding:36px; border:1px solid #E8DFD2; box-shadow:0 6px 30px rgba(0,0,0,0.04);">
+                <article style="background:#ffffff; border-radius:24px; padding:36px; border:1px solid #E8E6E0; box-shadow:0 6px 30px rgba(0,0,0,0.04);">
                     
                     <!-- TITLE & METADATA -->
-                    <span style="display:inline-block; background:#FBE9E1; color:#D9582B; font-size:12px; font-weight:700; padding:4px 14px; border-radius:30px; margin-bottom:14px;">
+                    <span style="display:inline-block; background:#FFF5F3; color:#C25A2A; font-size:12px; font-weight:700; padding:4px 14px; border-radius:30px; margin-bottom:14px;">
                         Article
                     </span>
 
@@ -103,7 +103,7 @@
 
                     <!-- BACK LINK -->
                     <div style="margin-top:40px; padding-top:24px; border-top:1px solid #F3F4F6; display:flex; justify-content:space-between; align-items:center;">
-                        <a href="{{ route('front.blogs.index') }}" style="display:inline-flex; align-items:center; gap:8px; color:#D9582B; font-weight:700; text-decoration:none; font-size:14px;">
+                        <a href="{{ route('front.blogs.index') }}" style="display:inline-flex; align-items:center; gap:8px; color:#C25A2A; font-weight:700; text-decoration:none; font-size:14px;">
                             &larr; Back to all blogs
                         </a>
                     </div>
@@ -112,7 +112,7 @@
 
             <!-- SIDEBAR -->
             <div>
-                <div style="background:#ffffff; border-radius:24px; padding:28px; border:1px solid #E8DFD2; box-shadow:0 4px 20px rgba(0,0,0,0.04); position:sticky; top:100px;">
+                <div style="background:#ffffff; border-radius:24px; padding:28px; border:1px solid #E8E6E0; box-shadow:0 4px 20px rgba(0,0,0,0.04); position:sticky; top:100px;">
                     <h3 style="font-family:'Syne', sans-serif; font-size:18px; font-weight:700; color:#111; margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid #F3F4F6;">
                         Recent Articles
                     </h3>
@@ -121,7 +121,7 @@
                         <div style="display:flex; flex-direction:column; gap:20px;">
                             @foreach($recentBlogs as $recent)
                                 <a href="{{ route('front.blogs.show', $recent->slug) }}" style="display:flex; gap:14px; text-decoration:none; color:inherit; group;"
-                                   onmouseover="this.querySelector('.rec-title').style.color='#D9582B'"
+                                   onmouseover="this.querySelector('.rec-title').style.color='#C25A2A'"
                                    onmouseout="this.querySelector('.rec-title').style.color='#111827'">
                                     @if($recent->image)
                                         <img src="{{ asset($recent->image) }}" alt="{{ $recent->title }}" style="width:70px; height:70px; object-fit:cover; border-radius:12px; flex-shrink:0;">
@@ -144,7 +144,7 @@
                     @endif
 
                     <div style="margin-top:30px; padding-top:20px; border-top:1px solid #F3F4F6;">
-                        <a href="{{ route('front.blogs.index') }}" style="display:block; text-align:center; background:#FBE9E1; color:#D9582B; font-weight:700; font-size:13px; padding:12px; border-radius:12px; text-decoration:none;">
+                        <a href="{{ route('front.blogs.index') }}" style="display:block; text-align:center; background:#FFF5F3; color:#C25A2A; font-weight:700; font-size:13px; padding:12px; border-radius:12px; text-decoration:none;">
                             Explore All Blogs &rarr;
                         </a>
                     </div>
@@ -166,9 +166,9 @@
     .blog-content-body ol { list-style-type: decimal !important; padding-left: 1.75rem !important; margin-bottom: 1.25rem !important; }
     .blog-content-body li { margin-bottom: 0.5rem; line-height: 1.75; color: #374151; }
     .blog-content-body strong, .blog-content-body b { font-weight: 700; color: #111827; }
-    .blog-content-body a { color: #D9582B; text-decoration: underline; font-weight: 600; }
+    .blog-content-body a { color: #C25A2A; text-decoration: underline; font-weight: 600; }
     .blog-content-body a:hover { color: #a64b20; }
-    .blog-content-body blockquote { border-left: 4px solid #D9582B; background: #FBE9E1; color: #4A403A; font-style: italic; padding: 14px 20px; margin: 24px 0; border-radius: 0 12px 12px 0; }
+    .blog-content-body blockquote { border-left: 4px solid #C25A2A; background: #FFF5F3; color: #4B5563; font-style: italic; padding: 14px 20px; margin: 24px 0; border-radius: 0 12px 12px 0; }
     .blog-content-body img, .blog-content-body figure img { max-width: 100%; height: auto; border-radius: 14px; margin: 24px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
     .blog-content-body table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
     .blog-content-body th, .blog-content-body td { border: 1px solid #E5E7EB; padding: 12px 16px; text-align: left; }

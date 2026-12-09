@@ -31,7 +31,7 @@
 
 .reset-card{
     background:#fff;
-    border:1px solid #E8DFD2;
+    border:1px solid #E8E6E0;
     border-radius:24px;
     padding:40px;
 }
@@ -74,7 +74,7 @@
 }
 
 .form-control:focus{
-    border-color:#D9582B;
+    border-color:#E63946;
     box-shadow:0 0 0 4px rgba(230,57,70,.12);
 }
 
@@ -83,7 +83,7 @@
     height:56px;
     border:none;
     border-radius:14px;
-    background:#D9582B;
+    background:#E63946;
     color:#fff;
     font-size:17px;
     font-weight:700;

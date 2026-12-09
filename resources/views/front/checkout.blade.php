@@ -3,14 +3,14 @@
 @section('content')
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-        --primary: #D9582B;
+        --primary: #C25A2A;
         --primary-hover: #a84b20;
-        --primary-light: #FBE9E1;
+        --primary-light: #FFF5F0;
         --primary-border: #FAD7C8;
         --green: #10B981;
         --green-light: #F0FDF4;
@@ -19,8 +19,8 @@
         --white: #ffffff;
         --border: #E5E7EB;
         --border-soft: #F3F4F6;
-        --text: #1A1411;
-        --muted: #8A7F77;
+        --text: #0D0D0D;
+        --muted: #6B7280;
         --label: #374151;
         --input-bg: #F9FAFB;
         --card-radius: 20px;
@@ -28,7 +28,7 @@
     }
 
     body {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         background-color: var(--bg);
         color: var(--text);
     }
@@ -304,7 +304,7 @@
         border-radius: 12px;
         padding: 12px 16px;
         font-size: 14px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         color: var(--text);
         background: var(--input-bg);
         outline: none;
@@ -341,9 +341,9 @@
         margin-bottom: 6px;
         font-size: 13px;
     }
-    .summary-row .sr-label { color: #4A403A; font-weight: 500; }
+    .summary-row .sr-label { color: #4B5563; font-weight: 500; }
     .summary-row .sr-value { font-weight: 700; color: var(--text); }
-    .summary-row .sr-value.green { color: #1F7A4D; }
+    .summary-row .sr-value.green { color: #16A34A; }
 
     .summary-divider {
         border: none;
@@ -375,7 +375,7 @@
         border: none;
         border-radius: 10px;
         padding: 13px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 15px;
         font-weight: 700;
         cursor: pointer;
@@ -432,7 +432,7 @@
         border: none;
         border-radius: 12px;
         padding: 14px 24px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 15px;
         font-weight: 700;
         cursor: pointer;
@@ -572,7 +572,7 @@
         border: none;
         border-radius: 50%;
         background: #F3F4F6;
-        color: #4A403A;
+        color: #4B5563;
         font-size: 18px;
         cursor: pointer;
         display: flex;
@@ -588,9 +588,9 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #FBE9E1;
+        background: #FFF5F0;
         border: 1px solid #FAD7C8;
-        color: #D9582B;
+        color: #C25A2A;
         font-size: 12px;
         font-weight: 700;
         padding: 4px 12px;
@@ -606,7 +606,7 @@
     }
     .fq-subtitle {
         font-size: 13.5px;
-        color: #8A7F77;
+        color: #6B7280;
         margin-bottom: 18px;
         line-height: 1.4;
     }
@@ -644,13 +644,13 @@
         user-select: none;
     }
     .fq-checkbox-card:hover {
-        border-color: #D9582B;
-        background: #FBE9E1;
+        border-color: #C25A2A;
+        background: #FFF5F0;
     }
     .fq-checkbox-card input[type="checkbox"] {
         width: 20px;
         height: 20px;
-        accent-color: #D9582B;
+        accent-color: #C25A2A;
         cursor: pointer;
         margin-top: 2px;
         flex-shrink: 0;
@@ -673,7 +673,7 @@
         border: 1.5px solid #E5E7EB;
         border-radius: 14px;
         background: #ffffff;
-        color: #4A403A;
+        color: #4B5563;
         font-size: 14px;
         font-weight: 700;
         cursor: pointer;
@@ -700,7 +700,7 @@
         gap: 6px;
     }
     .fq-btn-continue.active {
-        background: #D9582B;
+        background: #C25A2A;
         color: #ffffff;
         cursor: pointer;
         box-shadow: 0 4px 14px rgba(194, 90, 42, 0.35);
@@ -760,16 +760,16 @@
                 <input type="hidden" name="restaurant_id" value="{{ $restaurant->id }}">
 
                 <!-- RESTAURANT ADDRESS & 10 MILES RADIUS BANNER -->
-                <div class="co-card" style="background:#FAF6EF; border:1px solid #F0E4D8; margin-bottom:4px;">
+                <div class="co-card" style="background:#FAF7F2; border:1px solid #F0E4D8; margin-bottom:4px;">
                     <div style="display:flex; align-items:flex-start; gap:14px;">
-                        <div style="width:42px; height:42px; border-radius:12px; background:#D9582B; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; box-shadow:0 2px 8px rgba(194,90,42,0.25);">
+                        <div style="width:42px; height:42px; border-radius:12px; background:#C25A2A; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; box-shadow:0 2px 8px rgba(194,90,42,0.25);">
                             🏪
                         </div>
                         <div style="flex:1; min-width:0;">
                             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                                <div style="font-weight:800; font-size:16px; color:#111827; font-family:'Plus Jakarta Sans',sans-serif;">{{ $restaurant->name }}</div>
+                                <div style="font-weight:800; font-size:16px; color:#111827; font-family:'Poppins',sans-serif;">{{ $restaurant->name }}</div>
                                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                                    <span style="background:#FBE9E1; border:1px solid #FAD7C8; color:#D9582B; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;">
+                                    <span style="background:#FFF5F0; border:1px solid #FAD7C8; color:#C25A2A; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;">
                                         📍 Max 10 Miles Radius Limit
                                     </span>
                                     @if($restaurant->self_delivery && $restaurant->deliveryCharges()->exists())
@@ -784,11 +784,11 @@
                                     @endif
                                 </div>
                             </div>
-                            <div style="font-size:13px; color:#4A403A; margin-top:4px; line-height:1.4;">
+                            <div style="font-size:13px; color:#4B5563; margin-top:4px; line-height:1.4;">
                                 📍 {{ $restaurant->address ?? 'Main Address' }}@if($restaurant->city), {{ $restaurant->city }}@endif @if($restaurant->postcode), {{ $restaurant->postcode }}@endif, United Kingdom
                             </div>
                             <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;">
-                                <div style="font-size:12px; color:#8A7F77; background:#fff; padding:6px 12px; border-radius:8px; border:1px solid #E5E7EB; display:inline-block;">
+                                <div style="font-size:12px; color:#6B7280; background:#fff; padding:6px 12px; border-radius:8px; border:1px solid #E5E7EB; display:inline-block;">
                                     🇬🇧 Orders in the United Kingdom can only be booked within a <strong>10 Miles radius</strong> of this restaurant.
                                 </div>
                                 @if($restaurant->self_delivery && $restaurant->deliveryCharges()->exists())
@@ -839,7 +839,7 @@
                                 <div>
                                     <div class="co-item-name" title="{{ $item['name'] }}">{{ $item['name'] }}</div>
                                     @if(!empty($item['variant_name']))
-                                        <div style="font-size:11px; color:#8A7F77; font-weight:500;">
+                                        <div style="font-size:11px; color:#6B7280; font-weight:500;">
                                             Variant: {{ $item['variant_name'] }}
                                         </div>
                                     @endif
@@ -856,9 +856,9 @@
                                         <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:2px;">
                                             @foreach($addons as $addon)
                                                 <div style="display:inline-flex; align-items:center; gap:4px; background:#F9FAFB; border:1px solid #E5E7EB; border-radius:10px; padding:2px 6px; font-size:10px;">
-                                                    <span style="width:4px; height:4px; border-radius:50%; background:#D9582B;"></span>
+                                                    <span style="width:4px; height:4px; border-radius:50%; background:#C25A2A;"></span>
                                                     <span>{{ $addon['addon_name'] }}</span>
-                                                    <span style="color:#D9582B; font-weight:700;">+£{{ number_format($addon['price'],2) }}</span>
+                                                    <span style="color:#C25A2A; font-weight:700;">+£{{ number_format($addon['price'],2) }}</span>
                                                 </div>
                                             @endforeach
                                         </div>
@@ -885,7 +885,7 @@
                     <div style="text-align:center; padding:40px 16px;">
                         <div style="font-size:40px; margin-bottom:10px;">🛒</div>
                         <h3 style="font-size:18px; font-weight:700; color:#111;">Your Cart is Empty</h3>
-                        <p style="color:#8A7F77; font-size:14px;">Add items to your cart to proceed with checkout.</p>
+                        <p style="color:#6B7280; font-size:14px;">Add items to your cart to proceed with checkout.</p>
                     </div>
                     @endforelse
                 </div>
@@ -1007,7 +1007,7 @@
                 <div class="co-card">
                     <div class="co-card-title" style="margin-bottom:16px;">
                         <span class="step-num">3</span>
-                        <span>Order Notes <span style="font-size:12px;color:#8A7F77;font-weight:500;">(Optional)</span></span>
+                        <span>Order Notes <span style="font-size:12px;color:#6B7280;font-weight:500;">(Optional)</span></span>
                     </div>
 
                     <label
@@ -1032,7 +1032,7 @@
                             background:#fff;">{{ old('description') }}</textarea>
 
                     <div style="display:flex;justify-content:space-between;margin-top:6px;">
-                        <small style="color:#8A7F77;">
+                        <small style="color:#6B7280;">
                             Add any notes for the restaurant or delivery partner.
                         </small>
 
@@ -1050,7 +1050,7 @@
 
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
                             <div>
-                                <label for="deliverable_action" style="display:block; font-size:12px; font-weight:600; color:#4A403A; margin-bottom:4px;">
+                                <label for="deliverable_action" style="display:block; font-size:12px; font-weight:600; color:#4B5563; margin-bottom:4px;">
                                     Dropoff Handover
                                 </label>
                                 <select id="deliverable_action" name="deliverable_action" style="width:100%; border:1px solid #E5E7EB; border-radius:8px; padding:8px 10px; font-size:13px; outline:none; background:#fff; cursor:pointer;">
@@ -1060,7 +1060,7 @@
                             </div>
 
                             <div>
-                                <label for="undeliverable_action" style="display:block; font-size:12px; font-weight:600; color:#4A403A; margin-bottom:4px;">
+                                <label for="undeliverable_action" style="display:block; font-size:12px; font-weight:600; color:#4B5563; margin-bottom:4px;">
                                     If Not Answered
                                 </label>
                                 <select id="undeliverable_action" name="undeliverable_action" style="width:100%; border:1px solid #E5E7EB; border-radius:8px; padding:8px 10px; font-size:13px; outline:none; background:#fff; cursor:pointer;">
@@ -1071,7 +1071,7 @@
                         </div>
 
                         <div>
-                            <label for="dropoff_notes" style="display:block; font-size:12px; font-weight:600; color:#4A403A; margin-bottom:4px;">
+                            <label for="dropoff_notes" style="display:block; font-size:12px; font-weight:600; color:#4B5563; margin-bottom:4px;">
                                 Courier Dropoff Instructions
                             </label>
                             <input type="text" id="dropoff_notes" name="dropoff_notes" placeholder="e.g. Ring bell, gate code 1234, 2nd floor black door" maxlength="255" style="width:100%; border:1px solid #E5E7EB; border-radius:8px; padding:8px 12px; font-size:13px; outline:none; background:#fff;">
@@ -1093,17 +1093,17 @@
                         </div>
                         <div class="pay-option-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
                             <label class="pay-option-card checked" id="payOptionSaved" style="display:flex !important; justify-content:flex-start !important; align-items:center !important; gap:12px !important; border:2px solid var(--primary); border-radius:12px; padding:12px 14px; cursor:pointer; background:linear-gradient(135deg, #FFF7F3 0%, #FFEFE6 100%); position:relative; width:100%;">
-                                <input type="radio" name="use_saved_card" value="1" checked style="accent-color:#D9582B; width:18px; height:18px; flex-shrink:0;">
+                                <input type="radio" name="use_saved_card" value="1" checked style="accent-color:#C25A2A; width:18px; height:18px; flex-shrink:0;">
                                 <div style="display:flex; flex-direction:column; gap:2px; text-align:left; flex:1;">
                                     <span style="font-size:13px; font-weight:700; color:#1F2937;">💳 Pay with Saved Card</span>
-                                    <span style="font-size:11px; color:#8A7F77;">Use your saved card details</span>
+                                    <span style="font-size:11px; color:#6B7280;">Use your saved card details</span>
                                 </div>
                             </label>
                             <label class="pay-option-card" id="payOptionNew" style="display:flex !important; justify-content:flex-start !important; align-items:center !important; gap:12px !important; border:2px solid #E5E7EB; border-radius:12px; padding:12px 14px; cursor:pointer; background:#fff; position:relative; width:100%;">
-                                <input type="radio" name="use_saved_card" value="0" style="accent-color:#D9582B; width:18px; height:18px; flex-shrink:0;">
+                                <input type="radio" name="use_saved_card" value="0" style="accent-color:#C25A2A; width:18px; height:18px; flex-shrink:0;">
                                 <div style="display:flex; flex-direction:column; gap:2px; text-align:left; flex:1;">
                                     <span style="font-size:13px; font-weight:700; color:#1F2937;">➕ Pay with New Card</span>
-                                    <span style="font-size:11px; color:#8A7F77;">Enter credit or debit card details</span>
+                                    <span style="font-size:11px; color:#6B7280;">Enter credit or debit card details</span>
                                 </div>
                             </label>
                         </div>
@@ -1181,13 +1181,13 @@
                         </div>
 
                         <!-- Dedicated Referral Code Input -->
-                        <div style="margin-bottom:12px; padding:10px; background:#FBE9E1; border:1px dashed #D9582B; border-radius:10px;">
-                            <label style="display:block; font-size:11px; font-weight:700; color:#D9582B; margin-bottom:4px; text-transform:uppercase;">
+                        <div style="margin-bottom:12px; padding:10px; background:#FFF5F0; border:1px dashed #C25A2A; border-radius:10px;">
+                            <label style="display:block; font-size:11px; font-weight:700; color:#C25A2A; margin-bottom:4px; text-transform:uppercase;">
                                 🎁 Referral Code from a Friend
                             </label>
                             <div style="display:flex; gap:8px;">
                                 <input type="text" id="referral_code_input" class="co-input" placeholder="Enter Referral Code (e.g. ALEX-9821)" style="text-transform:uppercase; padding:9px 12px; font-size:13px; background:#fff; border:1px solid #FAD7C8;">
-                                <button type="button" id="applyReferralCode" class="co-place-btn" style="width:90px; padding:9px 12px; font-size:12px; background:#D9582B; box-shadow:none;">
+                                <button type="button" id="applyReferralCode" class="co-place-btn" style="width:90px; padding:9px 12px; font-size:12px; background:#C25A2A; box-shadow:none;">
                                     Apply
                                 </button>
                             </div>
@@ -1240,7 +1240,7 @@
 
                     @if(isset($discount) && $discount > 0)
                         <div class="summary-row">
-                            <span class="sr-label" style="color:#D9582B;">
+                            <span class="sr-label" style="color:#C25A2A;">
                                 🎉 Offer Discount
                                 @if(isset($orderOffer) && $orderOffer)
                                     ({{ $orderOffer->title }})
@@ -1264,10 +1264,10 @@
                     @endif
 
                     <div class="summary-row" id="referralRow" style="display:none;">
-                        <span class="sr-label" style="color:#D9582B; font-weight:600;">
+                        <span class="sr-label" style="color:#C25A2A; font-weight:600;">
                             🎁 Referral Discount
                         </span>
-                        <span class="sr-value green" id="referralDiscountText" style="color:#D9582B; font-weight:700;">
+                        <span class="sr-value green" id="referralDiscountText" style="color:#C25A2A; font-weight:700;">
                             -£0.00
                         </span>
                     </div>
@@ -1779,7 +1779,7 @@
                     icon: 'warning',
                     title: 'Order Type Required',
                     text: 'Please select how you would like your order.',
-                    confirmButtonColor: '#D9582B'
+                    confirmButtonColor: '#C25A2A'
                 });
                 return;
             }
@@ -1804,7 +1804,7 @@
                         icon: 'warning',
                         title: swalTitle,
                         text: swalText,
-                        confirmButtonColor: '#D9582B'
+                        confirmButtonColor: '#C25A2A'
                     });
                     return;
                 }
@@ -1944,7 +1944,7 @@
             }
 
             referralDiscount = parseFloat(res.discount);
-            document.getElementById('referralMessage').innerHTML = "<span style='color:#1F7A4D;'>✓ Referral Code Applied! (£" + referralDiscount.toFixed(2) + " OFF)</span>";
+            document.getElementById('referralMessage').innerHTML = "<span style='color:#16A34A;'>✓ Referral Code Applied! (£" + referralDiscount.toFixed(2) + " OFF)</span>";
             document.getElementById("referralRow").style.display = "flex";
             document.getElementById("referralDiscountText").innerHTML = "-£" + referralDiscount.toFixed(2);
             document.getElementById("referralCodeHidden").value = res.referral_code;
@@ -1981,7 +1981,7 @@
             }
 
             couponDiscount = parseFloat(res.discount);
-            document.getElementById('couponMessage').innerHTML = "<span style='color:#1F7A4D;'>✓ Coupon Applied Successfully</span>";
+            document.getElementById('couponMessage').innerHTML = "<span style='color:#16A34A;'>✓ Coupon Applied Successfully</span>";
             document.getElementById("couponRow").style.display = "flex";
             document.getElementById("couponDiscountText").innerHTML = "-£" + couponDiscount.toFixed(2);
             document.getElementById("couponCodeHidden").value = res.coupon;
@@ -2031,7 +2031,7 @@
             }
 
             giftCardDiscount = parseFloat(res.discount);
-            document.getElementById("giftCardMessage").innerHTML = "<span style='color:#1F7A4D;'>✓ Gift Card Applied Successfully</span>";
+            document.getElementById("giftCardMessage").innerHTML = "<span style='color:#16A34A;'>✓ Gift Card Applied Successfully</span>";
             document.getElementById("giftCardRow").style.display="flex";
             document.getElementById("giftCardDiscountText").innerHTML = "-£"+giftCardDiscount.toFixed(2);
             document.getElementById("giftCardIdHidden").value = res.gift_card_id;

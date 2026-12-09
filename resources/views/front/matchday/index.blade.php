@@ -4,10 +4,10 @@
 
 @section('content')
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
 
     .f-page {
-        background: #FAF6EF;
+        background: #FAF7F2;
         min-height: 100vh;
         padding: 30px 16px 80px;
         font-family: 'DM Sans', sans-serif;
@@ -55,7 +55,7 @@
         margin-bottom: 14px;
     }
     .f-hero h1 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 30px;
         font-weight: 800;
         line-height: 1.2;
@@ -73,7 +73,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: #D9582B;
+        background: #C25A2A;
         color: #fff;
         padding: 12px 24px;
         border-radius: 12px;
@@ -83,7 +83,7 @@
         transition: transform .15s, background .15s;
     }
     .f-hero-cta:hover {
-        background: #B8431B;
+        background: #A6461D;
         transform: translateY(-2px);
     }
 
@@ -123,7 +123,7 @@
         margin-bottom: 4px;
     }
     .f-kpi-value {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 22px;
         font-weight: 800;
         color: #111;
@@ -152,7 +152,7 @@
     .f-action-card:hover {
         transform: translateY(-4px);
         box-shadow: 0 12px 24px rgba(0,0,0,0.06);
-        border-color: #D9582B;
+        border-color: #C25A2A;
     }
     .f-card-tag {
         align-self: flex-start;
@@ -163,7 +163,7 @@
         margin-bottom: 12px;
     }
     .f-action-card h3 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 18px;
         font-weight: 700;
         color: #111;
@@ -181,7 +181,7 @@
         gap: 6px;
         font-weight: 700;
         font-size: 13px;
-        color: #D9582B;
+        color: #C25A2A;
     }
 
     /* RECENT MATCHES TABLE */
@@ -199,7 +199,7 @@
         margin-bottom: 18px;
     }
     .f-table-head h2 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 18px;
         font-weight: 700;
         margin: 0;
@@ -339,13 +339,13 @@
             <div class="f-table-card">
                 <div class="f-table-head">
                     <h2>Recent 1v1 Matches & Challenges</h2>
-                    <a href="{{ route('matchday.challenges') }}" style="font-weight: 700; color: #D9582B; font-size: 13px; text-decoration: none;">View All Challenges &rarr;</a>
+                    <a href="{{ route('matchday.challenges') }}" style="font-weight: 700; color: #C25A2A; font-size: 13px; text-decoration: none;">View All Challenges &rarr;</a>
                 </div>
 
                 @if($recentGames->isEmpty())
                     <div style="text-align: center; padding: 30px; color: #9CA3AF;">
                         <p style="margin: 0 0 10px; font-size: 14px;">No matchday games played yet.</p>
-                        <a href="{{ route('matchday.challenges') }}" style="display: inline-block; background: #FAF6EF; border: 1px solid #E5E7EB; padding: 8px 18px; border-radius: 8px; color: #374151; font-weight: 600; font-size: 13px; text-decoration: none;">
+                        <a href="{{ route('matchday.challenges') }}" style="display: inline-block; background: #FAF7F2; border: 1px solid #E5E7EB; padding: 8px 18px; border-radius: 8px; color: #374151; font-weight: 600; font-size: 13px; text-decoration: none;">
                             Send a Challenge to a Friend
                         </a>
                     </div>
@@ -353,7 +353,7 @@
                     @foreach($recentGames as $game)
                         <div class="f-match-item">
                             <div>
-                                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; color: #111;">
+                                <span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #111;">
                                     {{ $game->challenger->name }} vs {{ $game->defender->name }}
                                 </span>
                                 <div style="font-size: 12px; color: #888;">
@@ -361,7 +361,7 @@
                                 </div>
                             </div>
                             <div style="text-align: right;">
-                                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; color: #D9582B;">
+                                <span style="font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 18px; color: #C25A2A;">
                                     {{ $game->challenger_score }} - {{ $game->defender_score }}
                                 </span>
                                 <div>
@@ -378,7 +378,7 @@
                 <div style="display: flex; align-items: center; gap: 14px;">
                     <div style="font-size: 28px;">🏆</div>
                     <div>
-                        <strong style="color: #92400E; font-size: 15px; font-family: 'Plus Jakarta Sans', sans-serif;">Season 2026 Manager Leaderboard</strong>
+                        <strong style="color: #92400E; font-size: 15px; font-family: 'Poppins', sans-serif;">Season 2026 Manager Leaderboard</strong>
                         <p style="margin: 2px 0 0; font-size: 13px; color: #78350F;">Climb to the top of the manager rankings by winning 1v1 challenges with your England XI squad. Free to play!</p>
                     </div>
                 </div>

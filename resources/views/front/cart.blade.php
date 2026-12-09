@@ -3,10 +3,10 @@
 @section('content')
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
 
     .cart-page {
-        background: #FAF6EF;
+        background: #FAF7F2;
         min-height: 100vh;
         padding: 40px 16px 100px;
     }
@@ -22,7 +22,7 @@
 
     /* ── Eyebrow + Title ── */
     .cart-eyebrow {
-        color: #D9582B;
+        color: #C25A2A;
         font-weight: 700;
         font-size: 12px;
         letter-spacing: .1em;
@@ -33,15 +33,15 @@
         gap: 8px;
     }
     .cart-title {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 28px;
         font-weight: 800;
         letter-spacing: -.4px;
-        color: #1A1411;
+        color: #0D0D0D;
         margin: 0 0 4px;
     }
     .cart-subtitle {
-        color: #8A7F77;
+        color: #6B7280;
         font-size: 14px;
         margin-bottom: 24px;
     }
@@ -50,7 +50,7 @@
     .cart-card {
         background: #fff;
         border-radius: 22px;
-        border: 1px solid #E8DFD2;
+        border: 1px solid #F0F0EC;
         box-shadow: 0 2px 10px rgba(13,13,13,0.03);
         padding: 8px 24px;
     }
@@ -62,7 +62,7 @@
         align-items: start;
         gap: 16px;
         padding: 20px 0;
-        border-bottom: 1px solid #E8DFD2;
+        border-bottom: 1px solid #F0F0EC;
         transition: background .15s;
     }
     .cart-item:last-of-type { border-bottom: none; }
@@ -75,7 +75,7 @@
         width: 84px; height: 84px;
         border-radius: 16px;
         object-fit: cover;
-        border: 1px solid #E8DFD2;
+        border: 1px solid #F0F0EC;
     }
 
     /* veg/non-veg indicator dot on image */
@@ -86,24 +86,24 @@
         width: 18px; height: 18px;
         border-radius: 4px;
         background: #fff;
-        border: 1.5px solid #1F7A4D;
+        border: 1.5px solid #16A34A;
         display: flex; align-items: center; justify-content: center;
     }
     .product-type-badge.nonveg { border-color: #C0392B; }
-    .product-type-badge.bev { border-color: #D9582B; }
+    .product-type-badge.bev { border-color: #C25A2A; }
     .product-type-badge .dot {
         width: 8px; height: 8px;
         border-radius: 50%;
-        background: #1F7A4D;
+        background: #16A34A;
     }
     .product-type-badge.nonveg .dot { background: #C0392B; }
-    .product-type-badge.bev .dot { background: #D9582B; }
+    .product-type-badge.bev .dot { background: #C25A2A; }
 
     .cart-item-name {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 16px;
         font-weight: 700;
-        color: #1A1411;
+        color: #0D0D0D;
         margin-bottom: 4px;
         letter-spacing: -.2px;
     }
@@ -119,7 +119,7 @@
         display: flex;
         align-items: center;
         gap: 0;
-        border: 1.5px solid #E8DFD2;
+        border: 1.5px solid #F0F0EC;
         border-radius: 12px;
         overflow: hidden;
         width: fit-content;
@@ -132,24 +132,24 @@
         font-size: 17px; font-weight: 700;
         transition: background .15s, color .15s;
     }
-    .qty-btn.minus { background: #FAF6EF; color: #1A1411; }
+    .qty-btn.minus { background: #F5F5F0; color: #0D0D0D; }
     .qty-btn.minus:hover { background: #ECEAE3; }
-    .qty-btn.plus  { background: #D9582B; color: #fff; }
+    .qty-btn.plus  { background: #C25A2A; color: #fff; }
     .qty-btn.plus:hover  { background: #c42d0b; }
     .qty-num {
         min-width: 38px;
         text-align: center;
         font-size: 14px; font-weight: 700;
-        color: #1A1411;
+        color: #0D0D0D;
         height: 32px; line-height: 32px;
         background: #fff;
     }
 
     .cart-item-price {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 17px;
         font-weight: 700;
-        color: #D9582B;
+        color: #C25A2A;
         white-space: nowrap;
         text-align: right;
     }
@@ -176,17 +176,17 @@
     .summary-card {
         background: #fff;
         border-radius: 22px;
-        border: 1px solid #E8DFD2;
+        border: 1px solid #F0F0EC;
         box-shadow: 0 2px 10px rgba(13,13,13,0.03);
         padding: 28px;
         position: sticky;
         top: 90px;
     }
     .summary-title {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 18px;
         font-weight: 700;
-        color: #1A1411;
+        color: #0D0D0D;
         margin-bottom: 18px;
         letter-spacing: -.2px;
     }
@@ -196,13 +196,13 @@
         align-items: center;
         padding: 9px 0;
         font-size: 14px;
-        color: #8A7F77;
+        color: #6B7280;
     }
     .summary-row span:last-child {
         font-weight: 600;
-        color: #1A1411;
+        color: #0D0D0D;
     }
-    .summary-row.discount span:last-child { color: #1F7A4D; }
+    .summary-row.discount span:last-child { color: #16A34A; }
 
     .summary-divider {
         border-top: 1px dashed #E5E7EB;
@@ -216,16 +216,16 @@
         padding-top: 4px;
     }
     .summary-total-label {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 16px;
         font-weight: 700;
-        color: #1A1411;
+        color: #0D0D0D;
     }
     .summary-total-value {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 24px;
         font-weight: 800;
-        color: #D9582B;
+        color: #C25A2A;
         letter-spacing: -.3px;
     }
 
@@ -233,31 +233,31 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        background: #FAF6EF;
+        background: #FAF7F2;
         border: 1px solid #F0E4D8;
         border-radius: 14px;
         padding: 12px 14px;
         margin: 18px 0;
     }
-    .zero-commission-strip svg { flex-shrink: 0; color: #D9582B; width: 20px; height: 20px; }
+    .zero-commission-strip svg { flex-shrink: 0; color: #C25A2A; width: 20px; height: 20px; }
     .zero-commission-strip p {
         font-size: 12px;
-        color: #8A7F77;
+        color: #6B7280;
         line-height: 1.4;
         margin: 0;
     }
-    .zero-commission-strip strong { color: #1A1411; }
+    .zero-commission-strip strong { color: #0D0D0D; }
 
     .btn-primary {
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 10px;
-        background: #D9582B;
+        background: #C25A2A;
         color: #fff;
         border-radius: 14px;
         padding: 16px 20px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 15px;
         font-weight: 700;
         text-decoration: none;
@@ -289,25 +289,25 @@
     .cart-empty-icon-wrap {
         width: 80px; height: 80px;
         border-radius: 50%;
-        background: #FAF6EF;
+        background: #FAF7F2;
         display: flex; align-items: center; justify-content: center;
         margin: 0 auto 20px;
     }
-    .cart-empty-icon-wrap svg { width: 36px; height: 36px; color: #D9582B; }
+    .cart-empty-icon-wrap svg { width: 36px; height: 36px; color: #C25A2A; }
     .cart-empty h3 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 20px; font-weight: 700; color: #1A1411; margin-bottom: 6px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 20px; font-weight: 700; color: #0D0D0D; margin-bottom: 6px;
     }
     .cart-empty p { color: #9CA3AF; font-size: 14px; margin-bottom: 22px; }
     .cart-empty .btn-black {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: #1A1411;
+        background: #0D0D0D;
         color: #fff;
         border-radius: 12px;
         padding: 13px 26px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 14px;
         font-weight: 700;
         text-decoration: none;
@@ -317,10 +317,10 @@
 
     .mob-page-title {
         display: none;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 24px;
         font-weight: 800;
-        color: #1A1411;
+        color: #0D0D0D;
         margin-bottom: 18px;
         letter-spacing: -.3px;
     }
@@ -413,7 +413,7 @@
                                     <span style="
                                         display:block;
                                         font-size:13px;
-                                        color:#8A7F77;
+                                        color:#6B7280;
                                         margin-top:3px;
                                         font-weight:500;
                                     ">
@@ -470,7 +470,7 @@
                                                                 width:8px;
                                                                 height:8px;
                                                                 border-radius:50%;
-                                                                background:#D9582B;
+                                                                background:#C25A2A;
                                                                 display:inline-block;
                                                             "></span>
 
@@ -484,7 +484,7 @@
 
                                                             <span style="
                                                                 font-size:12px;
-                                                                color:#D9582B;
+                                                                color:#C25A2A;
                                                                 font-weight:700;
                                                             ">
                                                                 +£{{ number_format($addon['price'],2) }}
@@ -652,7 +652,7 @@
                     border:none;
                     border-radius:50%;
                     background:#F3F4F6;
-                    color:#4A403A;
+                    color:#4B5563;
                     cursor:pointer;
                     font-size:18px;
                     display:flex;
@@ -662,11 +662,11 @@
             ✕
         </button>
 
-        <div style="font-size:24px;font-weight:800;color:#111827;font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:6px;">
+        <div style="font-size:24px;font-weight:800;color:#111827;font-family:'Poppins',sans-serif;margin-bottom:6px;">
             Quick Checkout
         </div>
 
-        <p style="margin:0 0 24px;color:#8A7F77;font-size:14px;line-height:1.4;">
+        <p style="margin:0 0 24px;color:#6B7280;font-size:14px;line-height:1.4;">
             Please enter your details below to continue with your order.
         </p>
 
@@ -705,7 +705,7 @@
                 <div id="quickCheckoutPasswordField" style="{{ session('quick_checkout_email_exists') ? 'display:block;' : 'display:none;' }}">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                         <label style="font-size:13px;font-weight:600;color:#374151;margin:0;">Password *</label>
-                        <a href="{{ url('/forgot-password') }}" target="_blank" style="font-size:12px;color:#D9582B;text-decoration:none;font-weight:500;">Forgot Password?</a>
+                        <a href="{{ url('/forgot-password') }}" target="_blank" style="font-size:12px;color:#C25A2A;text-decoration:none;font-weight:500;">Forgot Password?</a>
                     </div>
                     <input type="password"
                            id="quickCheckoutPassword"
@@ -713,7 +713,7 @@
                            placeholder="Enter your password"
                            class="guest-input"
                            autocomplete="current-password">
-                    <p style="margin:4px 0 0;font-size:12px;color:#8A7F77;">
+                    <p style="margin:4px 0 0;font-size:12px;color:#6B7280;">
                         An account exists with this email. Enter password to log in, or change email to use fresh details.
                     </p>
                 </div>
@@ -739,11 +739,11 @@
                             height:52px;
                             border:none;
                             border-radius:14px;
-                            background:#D9582B;
+                            background:#C25A2A;
                             color:#fff;
                             font-size:15px;
                             font-weight:700;
-                            font-family:'Plus Jakarta Sans',sans-serif;
+                            font-family:'Poppins',sans-serif;
                             cursor:pointer;
                             display:flex;
                             align-items:center;
@@ -758,7 +758,7 @@
         </form>
 
         <div style="margin-top:24px;padding-top:20px;border-top:1px solid #E5E7EB;text-align:center;">
-            <p style="font-size:13.5px;color:#8A7F77;margin:0 0 10px;">
+            <p style="font-size:13.5px;color:#6B7280;margin:0 0 10px;">
                 Already have an account?
             </p>
             <a href="{{ url('/login?redirect=/checkout') }}"
@@ -772,7 +772,7 @@
                    color:#111827;
                    font-weight:700;
                    font-size:14px;
-                   font-family:'Plus Jakarta Sans',sans-serif;
+                   font-family:'Poppins',sans-serif;
                    text-decoration:none;
                    transition:background 0.2s;">
                 Log In To Your Account
@@ -798,7 +798,7 @@
     }
 
     .guest-input:focus{
-        border-color:#D9582B;
+        border-color:#C25A2A;
         box-shadow:0 0 0 3px rgba(194,90,42,.12);
     }
 

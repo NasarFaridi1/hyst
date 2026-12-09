@@ -19,7 +19,7 @@
     .orders-card {
         background: #fff;
         border-radius: 24px;
-        border: 1px solid #E8DFD2;
+        border: 1px solid #E8E6E0;
         overflow: hidden;
     }
     .orders-card-header {
@@ -62,7 +62,7 @@
         border-top: 1px solid #F0EDE8;
         transition: background .15s;
     }
-    .orders-table tbody tr:hover { background: #FAF6EF; }
+    .orders-table tbody tr:hover { background: #FAFAF8; }
     .orders-table tbody td {
         padding: 16px 20px;
         font-size: 14px;
@@ -85,7 +85,7 @@
     }
     .badge-pending  { background:#FEF9C3; color:#A16207; }
     .badge-accepted { background:#DBEAFE; color:#1D4ED8; }
-    .badge-completed{ background:#E3F3EA; color:#15803D; }
+    .badge-completed{ background:#DCFCE7; color:#15803D; }
     .badge-cancelled{ background:#FEE2E2; color:#B91C1C; }
     .badge-default  { background:#F3F4F6; color:#374151; }
 
