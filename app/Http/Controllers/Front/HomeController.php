@@ -81,7 +81,6 @@ class HomeController extends Controller
         $favoriteIds = Auth::check()
             ? \App\Models\RestaurantFavorite::where('user_id', Auth::id())->pluck('restaurant_id')->toArray()
             : [];
-        $liveOffer = Offer::where('status', 1)->with('restaurant')->latest()->first();
 
         if (!$latitude || !$longitude || !is_numeric($latitude) || !is_numeric($longitude)) {
 
@@ -94,7 +93,7 @@ class HomeController extends Controller
 
             return view(
                 'front.home',
-                compact('restaurants', 'products', 'categories', 'qrCode', 'seo', 'favoriteIds', 'liveOffer')
+                compact('restaurants', 'products', 'categories', 'qrCode', 'seo', 'favoriteIds')
             );
         }
 
@@ -149,8 +148,7 @@ class HomeController extends Controller
             'latitude',
             'longitude',
             'seo',
-            'favoriteIds',
-            'liveOffer'
+            'favoriteIds'
         ));
     }
 

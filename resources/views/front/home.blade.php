@@ -974,34 +974,6 @@
         </div>
     </div>
 
-    {{-- SPECIAL OFFERS --}}
-    @php
-        $offerHeadline = 'Explore exclusive local restaurant deals & discounts';
-        if (isset($liveOffer) && $liveOffer) {
-            $valText = $liveOffer->value_type === 'percent' ? $liveOffer->value . '% OFF' : '£' . $liveOffer->value . ' OFF';
-            $restName = $liveOffer->restaurant ? ' at ' . $liveOffer->restaurant->name : '';
-            $offerHeadline = $valText . ' — ' . $liveOffer->title . $restName;
-        }
-    @endphp
-    <section>
-        <div class="w offers">
-            <div>
-                <span class="eyebrow">Special Offers</span>
-                <h2>Something Delicious Is Waiting.</h2>
-            </div>
-            <div class="ob">
-                <span>
-                    <svg class="i" viewBox="0 0 24 24" style="font-size:22px">
-                        <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/>
-                        <circle cx="7" cy="7" r="1"/>
-                    </svg>
-                    {{ $offerHeadline }}
-                </span>
-                <a class="btn" href="{{ route('front.banners.index') }}">View Offers</a>
-            </div>
-        </div>
-    </section>
-
     {{-- PARTNER & APP PROMOTION --}}
     <section id="partner">
         <div class="w pa">
