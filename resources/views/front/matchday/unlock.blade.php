@@ -4,10 +4,10 @@
 
 @section('content')
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
 
     .f-page {
-        background: #FAF7F2;
+        background: #FAF6EF;
         min-height: 100vh;
         padding: 30px 16px 80px;
         font-family: 'DM Sans', sans-serif;
@@ -33,7 +33,7 @@
         gap: 16px;
     }
     .f-head-banner h1 {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 24px;
         font-weight: 800;
         margin: 0 0 4px;
@@ -58,16 +58,16 @@
         border-radius: 999px;
         background: #fff;
         border: 1px solid #E5E7EB;
-        color: #4B5563;
+        color: #4A403A;
         font-weight: 700;
         font-size: 13px;
         text-decoration: none;
         transition: all .15s;
     }
     .f-tab.active {
-        background: #0D0D0D;
+        background: #1A1411;
         color: #fff;
-        border-color: #0D0D0D;
+        border-color: #1A1411;
     }
 
     /* PLAYER CARDS GRID */
@@ -113,7 +113,7 @@
     }
     .rarity-star { background: #FEF3C7; color: #B45309; }
     .rarity-rare { background: #E0E7FF; color: #4338CA; }
-    .rarity-common { background: #F3F4F6; color: #4B5563; }
+    .rarity-common { background: #F3F4F6; color: #4A403A; }
 
     .f-card-portrait-wrap {
         width: 100%;
@@ -147,13 +147,13 @@
         width: 44px;
         height: 44px;
         border-radius: 12px;
-        background: #0D0D0D;
+        background: #1A1411;
         color: #fff;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-weight: 800;
         font-size: 16px;
         line-height: 1;
@@ -167,7 +167,7 @@
         margin-top: 2px;
     }
     .f-player-info h3 {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 15px;
         font-weight: 700;
         margin: 0 0 2px;
@@ -176,7 +176,7 @@
     }
     .f-player-info span {
         font-size: 12px;
-        color: #6B7280;
+        color: #8A7F77;
         font-weight: 500;
     }
 
@@ -184,7 +184,7 @@
     .f-stats-row {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        background: #FAF7F2;
+        background: #FAF6EF;
         border-radius: 14px;
         padding: 10px 8px;
         margin-bottom: 18px;
@@ -197,7 +197,7 @@
         text-transform: uppercase;
     }
     .f-stat-item div:last-child {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 15px;
         font-weight: 700;
         color: #111;
@@ -205,7 +205,7 @@
 
     .f-pick-btn {
         width: 100%;
-        background: #C25A2A;
+        background: #D9582B;
         color: #fff;
         border: none;
         border-radius: 12px;
@@ -216,13 +216,13 @@
         transition: background .15s, transform .1s;
     }
     .f-pick-btn:hover {
-        background: #A6461D;
+        background: #B8431B;
         transform: scale(1.01);
     }
     .f-owned-btn {
         width: 100%;
         background: #E5E7EB;
-        color: #6B7280;
+        color: #8A7F77;
         border: none;
         border-radius: 12px;
         padding: 11px 0;
@@ -270,14 +270,14 @@
                 @if($activeEntitlement)
                     <div style="background: #ECFDF5; border: 1px solid #10B981; padding: 10px 18px; border-radius: 14px; text-align: right;">
                         <span style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;">From Order #{{ $activeEntitlement->order_id }}</span>
-                        <div style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 800; color: #065F46;">
+                        <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: #065F46;">
                             {{ $activeEntitlement->choices_remaining }} Choice{{ $activeEntitlement->choices_remaining > 1 ? 's' : '' }} Available
                         </div>
                     </div>
                 @else
                     <div style="background: #FFFBEB; border: 1px solid #F59E0B; padding: 10px 18px; border-radius: 14px; text-align: right;">
                         <span style="font-size: 11px; font-weight: 700; color: #B45309; text-transform: uppercase;">No Picks Waiting</span>
-                        <div style="font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700; color: #92400E;">
+                        <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: #92400E;">
                             Order Food on Hyst to Unlock!
                         </div>
                     </div>

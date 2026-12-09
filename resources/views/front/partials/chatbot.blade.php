@@ -8,7 +8,7 @@
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #C25A2A 0%, #E07038 100%);
+    background: linear-gradient(135deg, #D9582B 0%, #E07038 100%);
     color: #ffffff;
     border: none;
     cursor: pointer;
@@ -54,7 +54,7 @@
     flex-direction: column;
     animation: hystChatSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     border: 1px solid rgba(194, 90, 42, 0.15);
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
   }
 
   @keyframes hystChatSlideUp {
@@ -85,7 +85,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #C25A2A;
+    background: #D9582B;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -165,13 +165,13 @@
   .hyst-chat-field input:focus,
   .hyst-chat-field textarea:focus {
     outline: none;
-    border-color: #C25A2A;
+    border-color: #D9582B;
     box-shadow: 0 0 0 3px rgba(194, 90, 42, 0.12);
   }
 
   .hyst-chat-submit {
     width: 100%;
-    background: #C25A2A;
+    background: #D9582B;
     color: #ffffff;
     font-weight: 700;
     font-size: 14px;
@@ -201,7 +201,7 @@
   .hyst-chat-success-icon {
     width: 56px;
     height: 56px;
-    background: #DCFCE7;
+    background: #E3F3EA;
     color: #15803D;
     border-radius: 50%;
     display: flex;

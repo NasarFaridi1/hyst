@@ -26,7 +26,7 @@
             </h1>
 
             <p style="
-                color:#6B7280;
+                color:#8A7F77;
                 font-size:18px;
                 max-width:700px;
                 margin:auto;
@@ -45,15 +45,15 @@
             border:1px solid #F1F1F1;
         ">
 
-            <p style="line-height:1.9;color:#4B5563;">
+            <p style="line-height:1.9;color:#4A403A;">
                 Welcome to Hyst.uk. By accessing or using our website and application
                 (app.hyst.uk), you agree to comply with the following Terms and Conditions.
                 Please read these terms carefully before using our restaurant ordering platform.
             </p>
 
             <div style="
-                background:#FFF7ED;
-                border-left:5px solid #E63946;
+                background:#FBE9E1;
+                border-left:5px solid #D9582B;
                 padding:20px;
                 border-radius:12px;
                 margin:30px 0;
@@ -62,7 +62,7 @@
                     Governance
                 </h3>
 
-                <p style="margin:0;line-height:1.8;color:#4B5563;">
+                <p style="margin:0;line-height:1.8;color:#4A403A;">
                     Hyst.uk provides an online platform that connects customers with
                     registered restaurants. These Terms shall be governed by the laws
                     of England and Wales and subject to the jurisdiction of its courts.
@@ -172,7 +172,7 @@
 }
 
 .terms-section p{
-    color:#4B5563;
+    color:#4A403A;
     line-height:1.9;
     margin-bottom:15px;
 }
@@ -183,7 +183,7 @@
 }
 
 .terms-section li{
-    color:#4B5563;
+    color:#4A403A;
     line-height:1.9;
     margin-bottom:10px;
 }
@@ -241,7 +241,7 @@
             </h1>
 
             <p style="
-                color:#6B7280;
+                color:#8A7F77;
                 font-size:18px;
                 max-width:700px;
                 margin:auto;
@@ -283,7 +283,7 @@
 
     div p {
         line-height: 1.9;
-        color: #4B5563;
+        color: #4A403A;
     }
 
     div ul,
