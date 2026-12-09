@@ -4,13 +4,13 @@
 
 @section('content')
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap');
 
     .f-page {
-        background: #FAF7F2;
+        background: #FAF6EF;
         min-height: 100vh;
         padding: 30px 16px 80px;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
     }
     .f-container {
         max-width: 1140px;
@@ -33,7 +33,7 @@
         gap: 16px;
     }
     .f-head-banner h1 {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 24px;
         font-weight: 800;
         margin: 0 0 4px;
@@ -49,7 +49,7 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
     .f-section-title {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 18px;
         font-weight: 700;
         margin: 0 0 16px;
@@ -60,10 +60,10 @@
         align-items: center;
         justify-content: space-between;
         padding: 16px;
-        border: 1px solid #F0F0EC;
+        border: 1px solid #E8DFD2;
         border-radius: 14px;
         margin-bottom: 12px;
-        background: #FAF7F2;
+        background: #FAF6EF;
     }
 
     /* MODAL */
@@ -119,11 +119,11 @@
                 </div>
                 <div>
                     @if($myTeam)
-                        <button type="button" onclick="document.getElementById('challengeModal').style.display = 'flex'" style="background: #C25A2A; color: #fff; border: none; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;">
+                        <button type="button" onclick="document.getElementById('challengeModal').style.display = 'flex'" style="background: #D9582B; color: #fff; border: none; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;">
                             ⚔️ Challenge a Friend
                         </button>
                     @else
-                        <a href="{{ route('matchday.team') }}" style="background: #C25A2A; color: #fff; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 13px; text-decoration: none;">
+                        <a href="{{ route('matchday.team') }}" style="background: #D9582B; color: #fff; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 13px; text-decoration: none;">
                             📋 Build Team First
                         </a>
                     @endif
@@ -140,7 +140,7 @@
                     @foreach($incomingChallenges as $ch)
                         <div class="f-challenge-item">
                             <div>
-                                <strong style="font-family: 'Poppins', sans-serif; font-size: 15px; color: #111;">
+                                <strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; color: #111;">
                                     {{ $ch->challenger->name }} has challenged you!
                                 </strong>
                                 <div style="font-size: 12px; color: #666; margin-top: 2px;">
@@ -157,7 +157,7 @@
                                     </button>
                                 </form>
                             @else
-                                <a href="{{ route('matchday.team') }}" style="font-size: 12px; color: #C25A2A; font-weight: 700; text-decoration: none;">Save Team to Accept</a>
+                                <a href="{{ route('matchday.team') }}" style="font-size: 12px; color: #D9582B; font-weight: 700; text-decoration: none;">Save Team to Accept</a>
                             @endif
                         </div>
                     @endforeach
@@ -174,7 +174,7 @@
                     @foreach($recentGames as $game)
                         <div class="f-challenge-item" style="background: #fff; border-color: #EFECE6;">
                             <div>
-                                <div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: #111;">
+                                <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; color: #111;">
                                     {{ $game->challenger->name }} vs {{ $game->defender->name }}
                                 </div>
                                 <div style="font-size: 12px; color: #888; margin-top: 2px;">
@@ -183,7 +183,7 @@
                                 </div>
                             </div>
                             <div style="text-align: right;">
-                                <span style="font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 800; color: #C25A2A;">
+                                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #D9582B;">
                                     {{ $game->challenger_score }} - {{ $game->defender_score }}
                                 </span>
                                 <div>
@@ -204,7 +204,7 @@
 {{-- CHALLENGE FRIEND MODAL --}}
 <div id="challengeModal" class="f-modal">
     <div class="f-modal-content">
-        <h3 style="font-family: 'Poppins', sans-serif; font-size: 18px; margin: 0 0 8px;">Challenge a Friend</h3>
+        <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; margin: 0 0 8px;">Challenge a Friend</h3>
         <p style="font-size: 13px; color: #666; margin: 0 0 16px;">
             Send a 1v1 match invitation using your saved squad: <strong>{{ $myTeam->name ?? '' }}</strong>.
         </p>
@@ -213,12 +213,12 @@
             @csrf
             <input type="hidden" name="team_id" value="{{ $myTeam->id ?? 0 }}">
 
-            <label style="font-size: 12px; font-weight: 700; color: #374151;">Friend's Registered Email</label>
+            <label style="font-size: 12px; font-weight: 700; color: #4A403A;">Friend's Registered Email</label>
             <input type="text" name="defender_identifier" placeholder="friend@example.com" style="width: 100%; border: 1px solid #D1D5DB; border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-top: 6px; margin-bottom: 14px; box-sizing: border-box;" required>
 
             <div style="display: flex; gap: 10px; margin-top: 10px;">
                 <button type="button" onclick="document.getElementById('challengeModal').style.display = 'none'" style="flex: 1; background: #F3F4F6; border: none; border-radius: 10px; padding: 10px; font-weight: 700; cursor: pointer;">Cancel</button>
-                <button type="submit" style="flex: 2; background: #C25A2A; color: #fff; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">Send Challenge</button>
+                <button type="submit" style="flex: 2; background: #D9582B; color: #fff; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">Send Challenge</button>
             </div>
         </form>
     </div>

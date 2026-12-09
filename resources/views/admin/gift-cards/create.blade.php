@@ -240,7 +240,7 @@
             <div class="mt-8 flex gap-4">
 
                 <button
-                    class="bg-[#C25A2A] hover:bg-[#C25A2A]/80 text-white px-8 py-3 rounded-xl">
+                    class="bg-[#D9582B] hover:bg-[#D9582B]/80 text-white px-8 py-3 rounded-xl">
 
                     Save Gift Card
 

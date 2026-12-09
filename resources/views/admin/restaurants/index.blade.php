@@ -297,7 +297,7 @@
                         </a>
 
                         <a href="{{ route('admin.restaurants.verifone', $restaurant->id) }}"
-                        class="{{ $restaurant->verifone_enabled ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-[#C25A2A] hover:bg-[#A84B22]' }} text-white px-4 py-2 rounded-lg text-sm flex items-center gap-1.5 font-medium shadow-sm"
+                        class="{{ $restaurant->verifone_enabled ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-[#D9582B] hover:bg-[#B8431B]' }} text-white px-4 py-2 rounded-lg text-sm flex items-center gap-1.5 font-medium shadow-sm"
                         title="{{ $restaurant->verifone_enabled ? 'Verifone POS Configured & Active' : 'Add Verifone Details' }}">
                             <span>📲</span> Add Verifone Details
                             @if($restaurant->verifone_enabled)

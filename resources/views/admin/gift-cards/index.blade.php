@@ -19,7 +19,7 @@
         </div>
 
         <a href="{{ route('admin.gift-cards.create') }}"
-           class="inline-flex items-center px-5 py-3 bg-[#C25A2A] text-white rounded-xl hover:bg-[#C25A2A]/80 transition">
+           class="inline-flex items-center px-5 py-3 bg-[#D9582B] text-white rounded-xl hover:bg-[#D9582B]/80 transition">
 
             <svg xmlns="http://www.w3.org/2000/svg"
                  class="h-5 w-5 mr-2"

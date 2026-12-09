@@ -3,7 +3,7 @@
 @section('content')
 
 <section class="hero-banner"
-    style="position:relative; min-height:250px; display:flex; align-items:center; overflow:hidden; background:#0D0D0D;">
+    style="position:relative; min-height:250px; display:flex; align-items:center; overflow:hidden; background:#1A1411;">
 
     <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070"
         style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
@@ -21,8 +21,8 @@
         </div>
 
         <h1
-            style="font-size:48px;font-weight:800;color:#fff;font-family:'Poppins',sans-serif;margin-bottom:15px;">
-            Frequently <span style="color:#C25A2A;">Asked Questions</span>
+            style="font-size:48px;font-weight:800;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:15px;">
+            Frequently <span style="color:#D9582B;">Asked Questions</span>
         </h1>
 
         <p style="color:#D1D5DB;font-size:16px;max-width:700px;line-height:1.8;">
@@ -41,7 +41,7 @@
 
         <div style="text-align:center;margin-bottom:40px;">
             <h2
-                style="font-size:38px;font-weight:700;color:#111;font-family:'Poppins',sans-serif;margin-bottom:15px;">
+                style="font-size:38px;font-weight:700;color:#111;font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:15px;">
                 How can we help you?
             </h2>
 
@@ -54,12 +54,12 @@
         <div style="display:flex;justify-content:center;gap:16px;margin-bottom:40px;flex-wrap:wrap;">
 
             <button class="faq-tab-btn active" data-tab="customer"
-                style="padding:14px 32px;border-radius:50px;border:1px solid #C25A2A;background:#C25A2A;color:#fff;font-weight:600;font-size:15px;cursor:pointer;font-family:'Poppins',sans-serif;">
+                style="padding:14px 32px;border-radius:50px;border:1px solid #D9582B;background:#D9582B;color:#fff;font-weight:600;font-size:15px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">
                 For Customers
             </button>
 
             <button class="faq-tab-btn" data-tab="restaurant"
-                style="padding:14px 32px;border-radius:50px;border:1px solid #C25A2A;background:transparent;color:#C25A2A;font-weight:600;font-size:15px;cursor:pointer;font-family:'Poppins',sans-serif;">
+                style="padding:14px 32px;border-radius:50px;border:1px solid #D9582B;background:transparent;color:#D9582B;font-weight:600;font-size:15px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">
                 For Restaurants
             </button>
 
@@ -83,7 +83,7 @@
                 </div>
 
                 <!-- 2 -->
-                <div style="background:#C25A2A;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
+                <div style="background:#D9582B;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
                     <button class="faq-btn">Do restaurants decide their own prices?</button>
                     <div class="faq-content">
                         <div style="padding:0 25px 22px;color:#fff;font-size:15px;line-height:1.9;">
@@ -98,13 +98,13 @@
                     <button class="faq-btn">Is online payment secure?</button>
                     <div class="faq-content">
                         <div style="padding:0 25px 22px;color:#fff;font-size:15px;line-height:1.9;">
-                            Absolutely. All payments on HYST are processed through <strong>Worldpay</strong> (<a href="https://platforms.worldpay.com/en" target="_blank" rel="noopener noreferrer" style="color:#C25A2A; text-decoration:underline;">platforms.worldpay.com</a>), a global payment processing leader. Every transaction uses end-to-end encryption and PCI DSS compliance to ensure your payment details are completely safe and protected.
+                            Absolutely. All payments on HYST are processed through <strong>Worldpay</strong> (<a href="https://platforms.worldpay.com/en" target="_blank" rel="noopener noreferrer" style="color:#D9582B; text-decoration:underline;">platforms.worldpay.com</a>), a global payment processing leader. Every transaction uses end-to-end encryption and PCI DSS compliance to ensure your payment details are completely safe and protected.
                         </div>
                     </div>
                 </div>
 
                 <!-- 4 -->
-                <div style="background:#C25A2A;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
+                <div style="background:#D9582B;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
                     <button class="faq-btn">How does food delivery work with Uber Direct?</button>
                     <div class="faq-content">
                         <div style="padding:0 25px 22px;color:#fff;font-size:15px;line-height:1.9;">
@@ -125,7 +125,7 @@
                 </div>
 
                 <!-- 6 -->
-                <div style="background:#C25A2A;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
+                <div style="background:#D9582B;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
                     <button class="faq-btn">What payment methods do you accept?</button>
                     <div class="faq-content">
                         <div style="padding:0 25px 22px;color:#fff;font-size:15px;line-height:1.9;">
@@ -145,7 +145,7 @@
                 </div>
 
                 <!-- 8 -->
-                <div style="background:#C25A2A;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
+                <div style="background:#D9582B;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
                     <button class="faq-btn">What if my order arrives incorrect or late?</button>
                     <div class="faq-content">
                         <div style="padding:0 25px 22px;color:#fff;font-size:15px;line-height:1.9;">
@@ -189,7 +189,7 @@
                 </div>
 
                 <!-- 2 -->
-                <div style="background:#C25A2A;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
+                <div style="background:#D9582B;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
                     <button class="faq-btn">How do I list my restaurant on the platform?</button>
                     <div class="faq-content">
                         <div style="padding:0 25px 22px;color:#fff;font-size:15px;line-height:1.9;">
@@ -211,7 +211,7 @@
                 </div>
 
                 <!-- 4 -->
-                <div style="background:#C25A2A;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
+                <div style="background:#D9582B;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
                     <button class="faq-btn">How do I receive and manage orders?</button>
                     <div class="faq-content">
                         <div style="padding:0 25px 22px;color:#fff;font-size:15px;line-height:1.9;">
@@ -226,13 +226,13 @@
                     <button class="faq-btn">How does payment processing & payout work with Worldpay?</button>
                     <div class="faq-content">
                         <div style="padding:0 25px 22px;color:#fff;font-size:15px;line-height:1.9;">
-                            HYST integrates directly with <strong>Worldpay</strong> (<a href="https://platforms.worldpay.com/en" target="_blank" rel="noopener noreferrer" style="color:#C25A2A; text-decoration:underline;">platforms.worldpay.com</a>) for enterprise payment processing. Customer payments are verified instantly and earnings are deposited directly into your designated account on a reliable payout schedule with full transparency and zero commission fees.
+                            HYST integrates directly with <strong>Worldpay</strong> (<a href="https://platforms.worldpay.com/en" target="_blank" rel="noopener noreferrer" style="color:#D9582B; text-decoration:underline;">platforms.worldpay.com</a>) for enterprise payment processing. Customer payments are verified instantly and earnings are deposited directly into your designated account on a reliable payout schedule with full transparency and zero commission fees.
                         </div>
                     </div>
                 </div>
 
                 <!-- 6 -->
-                <div style="background:#C25A2A;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
+                <div style="background:#D9582B;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
                     <button class="faq-btn">How does delivery dispatch work with Uber Direct?</button>
                     <div class="faq-content">
                         <div style="padding:0 25px 22px;color:#fff;font-size:15px;line-height:1.9;">
@@ -253,7 +253,7 @@
                 </div>
 
                 <!-- 8 -->
-                <div style="background:#C25A2A;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
+                <div style="background:#D9582B;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:18px;overflow:hidden;">
                     <button class="faq-btn">Can I pause or stop taking orders temporarily?</button>
                     <div class="faq-content">
                         <div style="padding:0 25px 22px;color:#fff;font-size:15px;line-height:1.9;">
@@ -284,7 +284,7 @@
 </section>
 
 
-<section style="padding:80px 20px;background:linear-gradient(135deg,#1A1A1A,#0D0D0D);">
+<section style="padding:80px 20px;background:linear-gradient(135deg,#1A1A1A,#1A1411);">
 
     <div style="max-width:900px;margin:auto;text-align:center;
         border:1px solid rgba(194,90,42,.25);
@@ -296,7 +296,7 @@
             color:#fff;
             font-weight:700;
             margin-bottom:18px;
-            font-family:'Poppins',sans-serif;">
+            font-family:'Plus Jakarta Sans',sans-serif;">
             Still have questions?
         </h2>
 
@@ -316,7 +316,7 @@
             <!-- Address -->
             <div style="flex:1;min-width:250px;background:#111;padding:25px;border-radius:14px;border:1px solid rgba(194,90,42,.15);">
                 <div style="display:flex;justify-content:center;align-items:center;margin-bottom:15px;">
-                    <i data-lucide="map-pin" style="width:28px;height:28px;color:#C25A2A;margin-bottom:15px;"></i>
+                    <i data-lucide="map-pin" style="width:28px;height:28px;color:#D9582B;margin-bottom:15px;"></i>
                 </div>
                 <h5 style="color:#fff;font-weight:600;margin-bottom:10px;">Address</h5>
 
@@ -330,7 +330,7 @@
             <!-- Phone -->
             <div style="flex:1;min-width:220px;background:#111;padding:25px;border-radius:14px;border:1px solid rgba(194,90,42,.15);">
                 <div style="display:flex;justify-content:center;align-items:center;margin-bottom:15px;">
-                    <i data-lucide="phone-call" style="width:28px;height:28px;color:#C25A2A;margin-bottom:15px;"></i>
+                    <i data-lucide="phone-call" style="width:28px;height:28px;color:#D9582B;margin-bottom:15px;"></i>
                 </div>
                 <h5 style="color:#fff;font-weight:600;margin-bottom:10px;">Phone</h5>
 
@@ -343,7 +343,7 @@
             <!-- Email -->
             <div style="flex:1;min-width:220px;background:#111;padding:25px;border-radius:14px;border:1px solid rgba(194,90,42,.15);">
                 <div style="display:flex;justify-content:center;align-items:center;margin-bottom:15px;">
-                    <i data-lucide="mail" style="width:28px;height:28px;color:#C25A2A;margin-bottom:15px;"></i>
+                    <i data-lucide="mail" style="width:28px;height:28px;color:#D9582B;margin-bottom:15px;"></i>
                 </div>
                 <h5 style="color:#fff;font-weight:600;margin-bottom:10px;">Email</h5>
 
@@ -414,10 +414,10 @@ document.querySelectorAll('.faq-tab-btn').forEach(function(tabBtn){
         document.querySelectorAll('.faq-tab-btn').forEach(function(b){
             b.classList.remove('active');
             b.style.background = 'transparent';
-            b.style.color = '#C25A2A';
+            b.style.color = '#D9582B';
         });
         this.classList.add('active');
-        this.style.background = '#C25A2A';
+        this.style.background = '#D9582B';
         this.style.color = '#fff';
 
         document.querySelectorAll('.faq-panel').forEach(function(panel){

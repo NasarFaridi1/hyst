@@ -15,7 +15,7 @@
         </div>
 
         <a href="{{ route('restaurant.delivery-charges.create') }}"
-           class="inline-flex items-center px-4 py-2 bg-[#C25A2A] hover:bg-orange-700 text-white rounded-lg shadow transition text-sm">
+           class="inline-flex items-center px-4 py-2 bg-[#D9582B] hover:bg-orange-700 text-white rounded-lg shadow transition text-sm">
             <i data-lucide="plus" class="w-4 h-4 mr-2"></i>
             Add Delivery Charge
         </a>
@@ -136,7 +136,7 @@
                                     </p>
 
                                     <a href="{{ route('restaurant.delivery-charges.create') }}"
-                                       class="px-4 py-2 rounded-lg bg-[#C25A2A] hover:bg-blue-700 text-white">
+                                       class="px-4 py-2 rounded-lg bg-[#D9582B] hover:bg-blue-700 text-white">
                                         Add Delivery Charge
                                     </a>
 

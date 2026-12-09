@@ -39,8 +39,8 @@
         {{-- Page Header --}}
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
             <div>
-                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C25A2A] mb-1">
-                    <span class="w-4 h-0.5 bg-[#C25A2A] inline-block rounded"></span>
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D9582B] mb-1">
+                    <span class="w-4 h-0.5 bg-[#D9582B] inline-block rounded"></span>
                     RESTAURANT DIRECT ORDERING • POS TERMINAL
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
@@ -67,9 +67,9 @@
                 {{-- Quick Cart View Button in Header --}}
                 <button type="button" 
                         onclick="openCartDrawer()"
-                        class="bg-[#C25A2A] hover:bg-[#A3451E] text-white font-bold px-3.5 sm:px-4 py-2.5 rounded-xl transition duration-150 flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm shadow">
+                        class="bg-[#D9582B] hover:bg-[#A3451E] text-white font-bold px-3.5 sm:px-4 py-2.5 rounded-xl transition duration-150 flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm shadow">
                     🛒 Order Cart
-                    <span id="headerCartBadge" class="bg-white text-[#C25A2A] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    <span id="headerCartBadge" class="bg-white text-[#D9582B] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
                 </button>
             </div>
         </div>
@@ -96,7 +96,7 @@
                     {{-- "All Categories" Pill --}}
                     <button type="button"
                             onclick="selectCategory('', this)"
-                            class="cat-chip bg-[#C25A2A] text-white shadow-sm font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl whitespace-nowrap transition-all duration-150 flex items-center gap-2 flex-shrink-0 active-cat">
+                            class="cat-chip bg-[#D9582B] text-white shadow-sm font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl whitespace-nowrap transition-all duration-150 flex items-center gap-2 flex-shrink-0 active-cat">
                         <span>🍽️</span> All Categories
                         <span class="bg-white/20 px-2 py-0.5 rounded-full text-[11px] font-semibold">
                             {{ $products->count() }}
@@ -125,7 +125,7 @@
                        id="productSearch"
                        placeholder="🔍 Search menu items by name or keywords..."
                        onkeyup="filterProducts()"
-                       class="w-full pl-11 pr-10 py-3 sm:py-3.5 bg-white border border-gray-200 rounded-2xl shadow-sm text-sm focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] focus:outline-none placeholder-gray-400 font-medium transition duration-150">
+                       class="w-full pl-11 pr-10 py-3 sm:py-3.5 bg-white border border-gray-200 rounded-2xl shadow-sm text-sm focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] focus:outline-none placeholder-gray-400 font-medium transition duration-150">
                 <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-base">🔍</span>
                 <button type="button"
                         id="btnClearSearch"
@@ -141,7 +141,7 @@
                     <h3 class="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
                         <span>🍱</span> Select Menu Items
                     </h3>
-                    <span id="productCountBadge" class="text-xs font-semibold bg-orange-50 text-[#C25A2A] border border-orange-100 px-3 py-1 rounded-full">
+                    <span id="productCountBadge" class="text-xs font-semibold bg-orange-50 text-[#D9582B] border border-orange-100 px-3 py-1 rounded-full">
                         Showing {{ $products->count() }} items
                     </span>
                 </div>
@@ -154,7 +154,7 @@
                     {{-- Responsive POS Grid: 1 col on XS, 2 on Mobile, 3 on Tablet portrait, 4 on Tablet landscape, 5 on Desktop --}}
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4" id="productGrid">
                         @foreach($products as $product)
-                            <div class="product-card border border-gray-200/90 hover:border-[#C25A2A] rounded-2xl p-3.5 flex flex-col justify-between transition-all duration-200 hover:shadow-md bg-white group"
+                            <div class="product-card border border-gray-200/90 hover:border-[#D9582B] rounded-2xl p-3.5 flex flex-col justify-between transition-all duration-200 hover:shadow-md bg-white group"
                                  data-name="{{ strtolower($product->name) }}"
                                  data-category="{{ $product->category_id }}">
                                 
@@ -170,7 +170,7 @@
                                                 🍲
                                             </div>
                                         @endif
-                                        <div class="absolute top-2 right-2 bg-white/95 backdrop-blur-sm font-extrabold text-[#C25A2A] text-xs px-2.5 py-1 rounded-lg shadow-sm border border-gray-100">
+                                        <div class="absolute top-2 right-2 bg-white/95 backdrop-blur-sm font-extrabold text-[#D9582B] text-xs px-2.5 py-1 rounded-lg shadow-sm border border-gray-100">
                                             £{{ number_format($product->price, 2) }}
                                         </div>
                                     </div>
@@ -201,7 +201,7 @@
 
                                         <button type="button"
                                                 onclick="handleProductClick({{ $product->id }})"
-                                                class="bg-[#C25A2A] hover:bg-[#A3451E] active:scale-95 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition duration-150 flex items-center gap-1 shadow-sm ml-auto">
+                                                class="bg-[#D9582B] hover:bg-[#A3451E] active:scale-95 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition duration-150 flex items-center gap-1 shadow-sm ml-auto">
                                             <span>+</span> Add Item
                                         </button>
                                     </div>
@@ -215,7 +215,7 @@
                         <div class="text-3xl mb-2">🔍</div>
                         <p class="text-base font-bold text-gray-700">No matching menu items found</p>
                         <p class="text-xs text-gray-400 mt-1">Try adjusting your search query or selecting a different category.</p>
-                        <button type="button" onclick="clearSearch(); selectCategory('', document.querySelector('.cat-chip'))" class="mt-4 text-xs text-[#C25A2A] font-bold hover:underline">
+                        <button type="button" onclick="clearSearch(); selectCategory('', document.querySelector('.cat-chip'))" class="mt-4 text-xs text-[#D9582B] font-bold hover:underline">
                             Reset All Filters
                         </button>
                     </div>
@@ -229,12 +229,12 @@
             <button type="button"
                     id="floatingCartBtn"
                     onclick="openCartDrawer()"
-                    class="bg-[#C25A2A] hover:bg-[#A3451E] text-white font-bold p-3.5 sm:px-5 sm:py-3.5 rounded-full sm:rounded-2xl shadow-2xl hover:shadow-orange-900/30 transition-all duration-200 flex items-center gap-3 border-2 border-white/20 active:scale-95 group">
+                    class="bg-[#D9582B] hover:bg-[#A3451E] text-white font-bold p-3.5 sm:px-5 sm:py-3.5 rounded-full sm:rounded-2xl shadow-2xl hover:shadow-orange-900/30 transition-all duration-200 flex items-center gap-3 border-2 border-white/20 active:scale-95 group">
                 
                 <div class="relative flex items-center justify-center">
                     <span class="text-xl sm:text-2xl">🛒</span>
                     <span id="floatingCartBadge" 
-                          class="absolute -top-2 -right-2 bg-white text-[#C25A2A] text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow">
+                          class="absolute -top-2 -right-2 bg-white text-[#D9582B] text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow">
                         0
                     </span>
                 </div>
@@ -262,7 +262,7 @@
                     {{-- Drawer Header --}}
                     <div class="bg-gray-900 text-white px-5 py-4 flex items-center justify-between border-b border-gray-800">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-[#C25A2A] flex items-center justify-center text-lg">
+                            <div class="w-9 h-9 rounded-xl bg-[#D9582B] flex items-center justify-center text-lg">
                                 🛒
                             </div>
                             <div>
@@ -304,7 +304,7 @@
                                            required
                                            placeholder="Walk-in Guest / Customer Name"
                                            value="Walk-in Guest"
-                                           class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#C25A2A] focus:outline-none bg-white">
+                                           class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#D9582B] focus:outline-none bg-white">
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-3">
@@ -313,14 +313,14 @@
                                         <input type="text"
                                                name="table_number"
                                                placeholder="e.g. Table 4"
-                                               class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#C25A2A] focus:outline-none bg-white">
+                                               class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#D9582B] focus:outline-none bg-white">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold text-gray-700 mb-1">Phone Number (Optional)</label>
                                         <input type="text"
                                                name="customer_phone"
                                                placeholder="e.g. 07123456789"
-                                               class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#C25A2A] focus:outline-none bg-white">
+                                               class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#D9582B] focus:outline-none bg-white">
                                     </div>
                                 </div>
                             </div>
@@ -355,7 +355,7 @@
                                 </div>
                                 <div class="flex justify-between text-sm sm:text-base font-extrabold text-gray-900 pt-2 border-t border-gray-200">
                                     <span>Total Amount</span>
-                                    <span class="text-[#C25A2A]" id="totalText">£0.00</span>
+                                    <span class="text-[#D9582B]" id="totalText">£0.00</span>
                                 </div>
                             </div>
                         </div>
@@ -368,7 +368,7 @@
 
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 mb-1">Payment Method</label>
-                                <select name="payment_method" id="paymentMethodSelect" class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#C25A2A] focus:outline-none bg-white font-medium">
+                                <select name="payment_method" id="paymentMethodSelect" class="w-full border border-gray-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-[#D9582B] focus:outline-none bg-white font-medium">
                                     <option value="verifone_pos">📲 Hyst POS Machine (Card)</option>
                                     <option value="Cash">💵 Cash</option>
                                     <option value="Card at Counter">💳 Card at Counter / Manual POS</option>
@@ -397,7 +397,7 @@
 
                             <div>
                                 <label class="block text-xs font-bold text-gray-700 mb-1">Order Notes (Optional)</label>
-                                <textarea name="notes" rows="2" placeholder="e.g. Allergy info, table instructions..." class="w-full border border-gray-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-[#C25A2A] focus:outline-none"></textarea>
+                                <textarea name="notes" rows="2" placeholder="e.g. Allergy info, table instructions..." class="w-full border border-gray-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-[#D9582B] focus:outline-none"></textarea>
                             </div>
                         </div>
 
@@ -408,7 +408,7 @@
                         <button type="submit"
                                 id="btnSubmitOrder"
                                 disabled
-                                class="w-full bg-[#C25A2A] hover:bg-[#A3451E] disabled:bg-gray-300 text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition duration-150 text-sm sm:text-base flex items-center justify-center gap-2">
+                                class="w-full bg-[#D9582B] hover:bg-[#A3451E] disabled:bg-gray-300 text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition duration-150 text-sm sm:text-base flex items-center justify-center gap-2">
                             <span>🚀</span> Place Direct Order
                         </button>
                     </div>
@@ -453,7 +453,7 @@
 
         <button type="button"
                 onclick="confirmAddToCart()"
-                class="w-full bg-[#C25A2A] hover:bg-[#A3451E] text-white font-bold py-3.5 rounded-xl shadow-md text-sm transition flex items-center justify-center gap-2">
+                class="w-full bg-[#D9582B] hover:bg-[#A3451E] text-white font-bold py-3.5 rounded-xl shadow-md text-sm transition flex items-center justify-center gap-2">
             Add to Order (<span id="modalTotalPrice">£0.00</span>)
         </button>
     </div>
@@ -585,7 +585,7 @@
 
         // Reset all category chips styling
         document.querySelectorAll('.cat-chip').forEach(chip => {
-            chip.classList.remove('bg-[#C25A2A]', 'text-white', 'shadow-sm', 'active-cat');
+            chip.classList.remove('bg-[#D9582B]', 'text-white', 'shadow-sm', 'active-cat');
             chip.classList.add('bg-gray-50', 'text-gray-700', 'border-gray-200', 'hover:bg-gray-100');
             
             // Adjust count badge inside inactive chips
@@ -599,7 +599,7 @@
         // Highlight selected chip
         if (chipElement) {
             chipElement.classList.remove('bg-gray-50', 'text-gray-700', 'border-gray-200', 'hover:bg-gray-100');
-            chipElement.classList.add('bg-[#C25A2A]', 'text-white', 'shadow-sm', 'active-cat');
+            chipElement.classList.add('bg-[#D9582B]', 'text-white', 'shadow-sm', 'active-cat');
 
             const badge = chipElement.querySelector('span:last-child');
             if (badge) {
@@ -708,10 +708,10 @@
                 vList.innerHTML += `
                     <label class="flex items-center justify-between p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-orange-50/50 transition text-xs font-medium">
                         <div class="flex items-center gap-2.5">
-                            <input type="radio" name="modal_variant" value="${v.id}" data-price="${v.price}" data-name="${v.name}" ${idx === 0 ? 'checked' : ''} onchange="updateModalPrice()" class="text-[#C25A2A] focus:ring-[#C25A2A]">
+                            <input type="radio" name="modal_variant" value="${v.id}" data-price="${v.price}" data-name="${v.name}" ${idx === 0 ? 'checked' : ''} onchange="updateModalPrice()" class="text-[#D9582B] focus:ring-[#D9582B]">
                             <span class="font-bold text-gray-800">${v.name}</span>
                         </div>
-                        <span class="font-extrabold text-[#C25A2A]">£${parseFloat(v.price).toFixed(2)}</span>
+                        <span class="font-extrabold text-[#D9582B]">£${parseFloat(v.price).toFixed(2)}</span>
                     </label>
                 `;
             });
@@ -730,7 +730,7 @@
                 aList.innerHTML += `
                     <label class="flex items-center justify-between p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-orange-50/50 transition text-xs font-medium">
                         <div class="flex items-center gap-2.5">
-                            <input type="checkbox" name="modal_addon" value="${a.id}" data-price="${a.price}" data-name="${a.addon_name}" onchange="updateModalPrice()" class="text-[#C25A2A] focus:ring-[#C25A2A] rounded">
+                            <input type="checkbox" name="modal_addon" value="${a.id}" data-price="${a.price}" data-name="${a.addon_name}" onchange="updateModalPrice()" class="text-[#D9582B] focus:ring-[#D9582B] rounded">
                             <span class="text-gray-700">${a.addon_name} <span class="text-gray-400">(${a.category_name || 'Addon'})</span></span>
                         </div>
                         <span class="font-bold text-gray-900">+£${parseFloat(a.price).toFixed(2)}</span>
@@ -892,7 +892,7 @@
             row.innerHTML = `
                 <div class="flex-1 min-w-0 pr-2">
                     ${detailsHtml}
-                    <div class="text-gray-500 font-semibold mt-0.5">£${itemUnitPrice.toFixed(2)} × ${item.quantity} = <span class="text-[#C25A2A] font-extrabold">£${itemTotal.toFixed(2)}</span></div>
+                    <div class="text-gray-500 font-semibold mt-0.5">£${itemUnitPrice.toFixed(2)} × ${item.quantity} = <span class="text-[#D9582B] font-extrabold">£${itemTotal.toFixed(2)}</span></div>
                 </div>
                 <div class="flex items-center gap-2 flex-shrink-0">
                     <div class="flex items-center bg-gray-100 border border-gray-200 rounded-lg px-2 py-0.5">
@@ -1312,13 +1312,13 @@
 
         {{-- STATE 1: WAITING FOR CARD PRESENTATION --}}
         <div id="verifoneStateWaiting">
-            <div class="w-16 h-16 bg-amber-50 text-[#C25A2A] rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 animate-bounce">
+            <div class="w-16 h-16 bg-amber-50 text-[#D9582B] rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 animate-bounce">
                 💳
             </div>
             <h3 class="text-lg font-extrabold text-gray-900 mb-1">Verifone Cloud POS</h3>
             <p class="text-xs text-gray-500 mb-4" id="verifoneModalWaitingMsg">Sending payment request to Verifone terminal...</p>
             <div class="flex justify-center mb-5">
-                <svg class="animate-spin h-8 w-8 text-[#C25A2A]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <svg class="animate-spin h-8 w-8 text-[#D9582B]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
@@ -1342,7 +1342,7 @@
             </div>
             <p class="text-[11px] text-gray-500 mb-4">Would you like to retry terminal card payment or switch to another payment method?</p>
             <div class="space-y-2">
-                <button type="button" onclick="retryVerifonePayment()" class="w-full bg-[#C25A2A] hover:bg-[#a94e24] text-white font-bold py-2.5 rounded-xl text-xs shadow-md transition">
+                <button type="button" onclick="retryVerifonePayment()" class="w-full bg-[#D9582B] hover:bg-[#a94e24] text-white font-bold py-2.5 rounded-xl text-xs shadow-md transition">
                     🔄 Retry Terminal Payment
                 </button>
                 <button type="button" onclick="switchPaymentToCash()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow-md transition">

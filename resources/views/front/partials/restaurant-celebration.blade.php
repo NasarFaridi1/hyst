@@ -90,7 +90,7 @@
         overflow: hidden;
         position: relative;
         animation: hystToastSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        font-family: 'DM Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     .hyst-toast-progress {
@@ -99,7 +99,7 @@
         left: 0;
         height: 3px;
         width: 100%;
-        background: linear-gradient(90deg, #C25A2A 0%, #EA580C 50%, #F59E0B 100%);
+        background: linear-gradient(90deg, #D9582B 0%, #EA580C 50%, #F59E0B 100%);
         animation: hystProgressShrink 4s linear forwards;
     }
 
@@ -156,7 +156,7 @@
         font-weight: 800;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #C25A2A;
+        color: #D9582B;
     }
 
     .hyst-toast-dot {
@@ -186,7 +186,7 @@
     }
 
     .hyst-toast-restaurant-name {
-        color: #C25A2A;
+        color: #D9582B;
         font-weight: 800;
     }
 
@@ -215,7 +215,7 @@
 
     .hyst-meta-pill.zero-markup {
         background: #F3F4F6;
-        color: #374151;
+        color: #4A403A;
         border: 1px solid #E5E7EB;
     }
 
@@ -231,7 +231,7 @@
         border-radius: 50%;
         background: #F3F4F6;
         border: 1px solid #E5E7EB;
-        color: #6B7280;
+        color: #8A7F77;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -367,7 +367,7 @@
 
             if (typeof confetti !== 'function') return;
 
-            const brandColors = ['#C25A2A', '#F59E0B', '#10B981', '#FFD700', '#EA580C', '#FFFFFF'];
+            const brandColors = ['#D9582B', '#F59E0B', '#10B981', '#FFD700', '#EA580C', '#FFFFFF'];
 
             // Dual celebration burst (Left & Right cannons)
             confetti({

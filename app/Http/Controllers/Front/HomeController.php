@@ -77,17 +77,34 @@ class HomeController extends Controller
 
 
         $categories = RestaurantCategory::where('status', 'active')->orderBy('display_order')->get();
+        $categoriesById = $categories->keyBy('id');
         $seo = $this->seoService->generate('home');
+
+        $favoriteIds = auth()->check()
+            ? \App\Models\RestaurantFavorite::where('user_id', auth()->id())->pluck('restaurant_id')->toArray()
+            : [];
+
+        $liveOffer = Offer::with('restaurant')
+            ->where('is_active', 1)
+            ->orderByDesc('is_featured')
+            ->latest()
+            ->first();
 
         if (!$latitude || !$longitude || !is_numeric($latitude) || !is_numeric($longitude)) {
 
-            $restaurants = Restaurant::where('status', 1)
+            $restaurants = Restaurant::with([
+                'featuredOffer',
+                'reviews',
+                'deliveryCharges',
+            ])
+                ->where('status', 1)
+                ->orderByRaw("CASE WHEN display_order IS NULL THEN 999999 ELSE display_order END ASC")
                 ->latest()
                 ->get();
 
             return view(
                 'front.home',
-                compact('restaurants', 'products', 'categories', 'qrCode', 'seo')
+                compact('restaurants', 'products', 'categories', 'categoriesById', 'favoriteIds', 'liveOffer', 'qrCode', 'seo')
             );
         }
 
@@ -97,7 +114,8 @@ class HomeController extends Controller
 
             $restaurants = Restaurant::with([
                 'featuredOffer',
-                'reviews'
+                'reviews',
+                'deliveryCharges',
             ])
             ->where('status', 1)
             ->select('*')
@@ -129,7 +147,12 @@ class HomeController extends Controller
         } catch (\Throwable $e) {
             Log::error('Distance query error in front home: ' . $e->getMessage());
 
-            $restaurants = Restaurant::where('status', 1)
+            $restaurants = Restaurant::with([
+                'featuredOffer',
+                'reviews',
+                'deliveryCharges',
+            ])
+                ->where('status', 1)
                 ->latest()
                 ->get();
         }
@@ -137,6 +160,9 @@ class HomeController extends Controller
         return view('front.home', compact(
             'products',
             'categories',
+            'categoriesById',
+            'favoriteIds',
+            'liveOffer',
             'qrCode',
             'restaurants',
             'latitude',

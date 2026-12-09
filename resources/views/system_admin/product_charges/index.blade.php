@@ -31,14 +31,14 @@
 
       <div class="mb-6">
         <label for="title" class="block text-sm font-semibold text-gray-700 mb-2">Charge Label / Title</label>
-        <input type="text" id="title" name="title" value="{{ old('title', $charge->title ?? 'HYST Additional Charge') }}" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#C25A2A] focus:border-transparent outline-none text-sm" placeholder="e.g. HYST Additional Charge">
+        <input type="text" id="title" name="title" value="{{ old('title', $charge->title ?? 'HYST Additional Charge') }}" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D9582B] focus:border-transparent outline-none text-sm" placeholder="e.g. HYST Additional Charge">
         <p class="text-xs text-gray-400 mt-1">This title will be displayed in the checkout summary breakdown.</p>
       </div>
 
       <div class="mb-6">
         <label for="percentage" class="block text-sm font-semibold text-gray-700 mb-2">Additional Charge Percentage (%)</label>
         <div class="relative">
-          <input type="number" step="0.01" min="0" max="100" id="percentage" name="percentage" value="{{ old('percentage', $charge->percentage ?? 0.00) }}" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#C25A2A] focus:border-transparent outline-none text-sm pr-10" placeholder="0.00" required>
+          <input type="number" step="0.01" min="0" max="100" id="percentage" name="percentage" value="{{ old('percentage', $charge->percentage ?? 0.00) }}" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D9582B] focus:border-transparent outline-none text-sm pr-10" placeholder="0.00" required>
           <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400 font-semibold text-sm">
             %
           </div>
@@ -50,13 +50,13 @@
 
       <div class="mb-6">
         <label class="flex items-center gap-3 cursor-pointer">
-          <input type="checkbox" name="is_active" value="1" {{ old('is_active', $charge->is_active ?? true) ? 'checked' : '' }} class="w-4 h-4 text-[#C25A2A] rounded border-gray-300 focus:ring-[#C25A2A]">
+          <input type="checkbox" name="is_active" value="1" {{ old('is_active', $charge->is_active ?? true) ? 'checked' : '' }} class="w-4 h-4 text-[#D9582B] rounded border-gray-300 focus:ring-[#D9582B]">
           <span class="text-sm font-medium text-gray-700">Enable HYST Additional Charge</span>
         </label>
       </div>
 
       <div class="pt-4 border-t border-gray-100 flex items-center justify-end">
-        <button type="submit" class="bg-[#C25A2A] text-white px-6 py-2.5 rounded-lg hover:bg-[#a84c22] transition-colors text-sm font-medium flex items-center gap-2">
+        <button type="submit" class="bg-[#D9582B] text-white px-6 py-2.5 rounded-lg hover:bg-[#a84c22] transition-colors text-sm font-medium flex items-center gap-2">
           <i data-lucide="save" class="w-4 h-4"></i> Save Changes
         </button>
       </div>

@@ -14,7 +14,7 @@
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div>
             <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
-                <i class="fas fa-gift text-[#C25A2A]"></i> Loyalty Rewards Module
+                <i class="fas fa-gift text-[#D9582B]"></i> Loyalty Rewards Module
             </h2>
             <p class="text-sm text-gray-500 mt-1">
                 Configure automatic order reward rules for your customers. When customers spend the minimum amount, they automatically earn a discount for their next order!
@@ -22,7 +22,7 @@
         </div>
 
         <button onclick="openCreateModal()"
-           class="inline-flex items-center px-4 py-2.5 bg-[#C25A2A] hover:bg-[#A54A1F] text-white font-semibold text-sm rounded-lg shadow-md transition duration-200 cursor-pointer">
+           class="inline-flex items-center px-4 py-2.5 bg-[#D9582B] hover:bg-[#A54A1F] text-white font-semibold text-sm rounded-lg shadow-md transition duration-200 cursor-pointer">
             <i class="fas fa-plus mr-2"></i>
             Add Loyalty Rule
         </button>
@@ -37,8 +37,8 @@
                 <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Active Rules</p>
                 <h3 class="text-2xl font-bold text-gray-800 mt-1">{{ $stats['active_rules'] }} / {{ $stats['total_rules'] }}</h3>
             </div>
-            <div class="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-between justify-center text-[#C25A2A]">
-                <i class="fas fa-[#C25A2A] fa-sliders text-xl"></i>
+            <div class="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-between justify-center text-[#D9582B]">
+                <i class="fas fa-[#D9582B] fa-sliders text-xl"></i>
             </div>
         </div>
 
@@ -166,7 +166,7 @@
                                     <i class="fas fa-gift text-4xl text-gray-300 mb-3"></i>
                                     <p class="font-medium text-gray-600">No Loyalty Rules Configured Yet</p>
                                     <p class="text-xs text-gray-400 mt-1 mb-4">Create your first rule so customers earn rewards on qualifying orders!</p>
-                                    <button onclick="openCreateModal()" class="px-4 py-2 bg-[#C25A2A] text-white text-xs font-semibold rounded-lg hover:bg-[#A54A1F]">
+                                    <button onclick="openCreateModal()" class="px-4 py-2 bg-[#D9582B] text-white text-xs font-semibold rounded-lg hover:bg-[#A54A1F]">
                                         <i class="fas fa-plus mr-1"></i> Add First Rule
                                     </button>
                                 </div>
@@ -275,7 +275,7 @@
                 <label class="block text-sm font-semibold text-gray-700 mb-1">Rule Name</label>
                 <input type="text" name="name" id="ruleName" required 
                        placeholder="e.g. Spend £20 Get £5 Off Next Order" 
-                       class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] text-sm">
+                       class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] text-sm">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -283,13 +283,13 @@
                     <label class="block text-sm font-semibold text-gray-700 mb-1">Min. Order Amount (£)</label>
                     <input type="number" step="0.01" min="0.01" name="minimum_order_amount" id="minAmount" required 
                            placeholder="20.00" 
-                           class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] text-sm">
+                           class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] text-sm">
                 </div>
 
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1">Reward Type</label>
                     <select name="reward_type" id="rewardType" required 
-                            class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] text-sm">
+                            class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] text-sm">
                         <option value="fixed">Fixed Amount (£)</option>
                         <option value="percentage">Percentage (%)</option>
                     </select>
@@ -301,14 +301,14 @@
                     <label class="block text-sm font-semibold text-gray-700 mb-1">Reward Value</label>
                     <input type="number" step="0.01" min="0.01" name="reward_value" id="rewardValue" required 
                            placeholder="5.00" 
-                           class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] text-sm">
+                           class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] text-sm">
                 </div>
 
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1">Expiry (Days)</label>
                     <input type="number" min="1" name="expiry_days" id="expiryDays" required 
                            placeholder="30" value="30"
-                           class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] text-sm">
+                           class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] text-sm">
                 </div>
             </div>
 
@@ -317,13 +317,13 @@
                     <label class="block text-sm font-semibold text-gray-700 mb-1">Max Usages Per Reward</label>
                     <input type="number" min="1" name="max_usage" id="maxUsage" required 
                            placeholder="1" value="1"
-                           class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] text-sm">
+                           class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] text-sm">
                 </div>
 
                 <div class="flex items-center pt-2 sm:pt-6">
                     <label class="inline-flex items-center cursor-pointer">
                         <input type="checkbox" name="is_active" id="isActive" value="1" checked class="sr-only peer">
-                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#C25A2A] relative"></div>
+                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D9582B] relative"></div>
                         <span class="ml-3 text-sm font-semibold text-gray-700">Active Rule</span>
                     </label>
                 </div>
@@ -335,7 +335,7 @@
                     Cancel
                 </button>
                 <button type="submit" 
-                        class="px-5 py-2 bg-[#C25A2A] hover:bg-[#A54A1F] text-white font-semibold text-sm rounded-lg shadow-md transition">
+                        class="px-5 py-2 bg-[#D9582B] hover:bg-[#A54A1F] text-white font-semibold text-sm rounded-lg shadow-md transition">
                     Save Loyalty Rule
                 </button>
             </div>

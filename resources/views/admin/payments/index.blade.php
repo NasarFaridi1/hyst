@@ -9,7 +9,7 @@
     
     .pr-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
     .pr-header h1 { font-size: 2.25rem; font-weight: 800; color: #111827; margin: 0; }
-    .pr-header p { color: #6B7280; margin-top: 4px; font-size: 0.95rem; }
+    .pr-header p { color: #8A7F77; margin-top: 4px; font-size: 0.95rem; }
 
     .pr-badge-live {
         display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
@@ -28,7 +28,7 @@
     /* KPI Summary Cards Grid */
     .pr-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
     .pr-card { background: #FFFFFF; border-radius: 16px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); border: 1px solid #E5E7EB; }
-    .pr-card-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6B7280; margin-bottom: 6px; }
+    .pr-card-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #8A7F77; margin-bottom: 6px; }
     .pr-card-value { font-size: 1.75rem; font-weight: 800; color: #111827; margin: 0; line-height: 1.2; }
     .pr-card-sub { font-size: 0.8rem; color: #9CA3AF; margin-top: 6px; font-weight: 500; }
 
@@ -42,18 +42,18 @@
     /* Filter Form Box */
     .pr-filter-box { background: #FFFFFF; border-radius: 16px; padding: 20px; margin-bottom: 24px; border: 1px solid #E5E7EB; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
     .pr-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 14px; }
-    .pr-filter-label { font-size: 0.8rem; font-weight: 600; color: #374151; margin-bottom: 4px; display: block; }
+    .pr-filter-label { font-size: 0.8rem; font-weight: 600; color: #4A403A; margin-bottom: 4px; display: block; }
     .pr-input { width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid #D1D5DB; font-size: 0.875rem; color: #111827; background: #F9FAFB; transition: border 0.15s; }
     .pr-input:focus { outline: none; border-color: #2563EB; background: #FFFFFF; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
 
     /* Presets row */
     .pr-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-    .pr-preset-btn { padding: 6px 14px; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; text-decoration: none; border: 1px solid #D1D5DB; background: #F3F4F6; color: #374151; transition: all 0.15s; }
+    .pr-preset-btn { padding: 6px 14px; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; text-decoration: none; border: 1px solid #D1D5DB; background: #F3F4F6; color: #4A403A; transition: all 0.15s; }
     .pr-preset-btn:hover, .pr-preset-btn.active { background: #2563EB; color: #FFFFFF; border-color: #2563EB; }
 
     /* Navigation Tabs */
     .pr-tabs-bar { display: flex; gap: 8px; border-bottom: 2px solid #E5E7EB; margin-bottom: 24px; overflow-x: auto; }
-    .pr-tab-btn { padding: 12px 20px; font-size: 0.95rem; font-weight: 700; color: #6B7280; background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+    .pr-tab-btn { padding: 12px 20px; font-size: 0.95rem; font-weight: 700; color: #8A7F77; background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -2px; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
     .pr-tab-btn:hover { color: #111827; }
     .pr-tab-btn.active { color: #2563EB; border-bottom-color: #2563EB; }
 
@@ -63,7 +63,7 @@
     /* Tables */
     .pr-table-card { background: #FFFFFF; border-radius: 16px; border: 1px solid #E5E7EB; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04); margin-bottom: 24px; }
     .pr-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem; }
-    .pr-table th { background: #F9FAFB; padding: 14px 16px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #4B5563; border-bottom: 1px solid #E5E7EB; }
+    .pr-table th { background: #F9FAFB; padding: 14px 16px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #4A403A; border-bottom: 1px solid #E5E7EB; }
     .pr-table td { padding: 14px 16px; border-bottom: 1px solid #F3F4F6; color: #1F2937; }
     .pr-table tr:hover { background: #F9FAFB; }
     .pr-table tr:last-child td { border-bottom: none; }
@@ -85,8 +85,8 @@
     .btn-export-pdf:hover { background: #DC2626; color: #FFFFFF; }
     .btn-search { background: #2563EB; color: #FFFFFF; padding: 8px 18px; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; font-size: 0.875rem; }
     .btn-search:hover { background: #1D4ED8; }
-    .btn-reset { background: #6B7280; color: #FFFFFF; padding: 8px 18px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.875rem; }
-    .btn-reset:hover { background: #4B5563; }
+    .btn-reset { background: #8A7F77; color: #FFFFFF; padding: 8px 18px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.875rem; }
+    .btn-reset:hover { background: #4A403A; }
 
     /* Live Feed Item */
     .live-feed-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #F3F4F6; }

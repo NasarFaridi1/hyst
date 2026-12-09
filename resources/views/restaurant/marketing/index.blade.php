@@ -10,7 +10,7 @@
     --cream:     #F6F1E8;
     --cream2:    #EDE5D4;
     --cream3:    #E0D5C0;
-    --terra:     #C25A2A;
+    --terra:     #D9582B;
     --terra-l:   #D97040;
     --terra-d:   #8C3D1A;
     --terra-bg:  rgba(194,90,42,0.08);
@@ -82,7 +82,7 @@
     width: 100%; border: 1px solid var(--border2); border-radius: 10px;
     padding: 11px 14px; font-size: 13.5px; font-weight: 500;
     background: var(--cream); color: var(--ink2);
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     transition: border-color .2s, box-shadow .2s;
   }
   .mk-input:focus, .mk-textarea:focus {
@@ -149,7 +149,7 @@
   .mk-btn {
     display: inline-flex; align-items: center; gap: 9px;
     background: var(--terra); color: #fff; border: none; border-radius: 10px;
-    padding: 12px 28px; font-family: 'Poppins', sans-serif;
+    padding: 12px 28px; font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 14px; font-weight: 600; cursor: pointer;
     transition: all .22s var(--ease); box-shadow: 0 4px 14px rgba(194,90,42,0.3);
     margin-top: 26px;
@@ -175,7 +175,7 @@
         gap:18px;
         background:linear-gradient(135deg,#FFF8F4,#F6F1E8);
         border:1px solid rgba(194,90,42,.18);
-        border-left:5px solid #C25A2A;
+        border-left:5px solid #D9582B;
         border-radius:16px;
         padding:20px;
         margin-bottom:24px;
@@ -185,7 +185,7 @@
         width:60px;
         height:60px;
         border-radius:50%;
-        background:#C25A2A;
+        background:#D9582B;
         color:#fff;
         display:flex;
         align-items:center;
@@ -214,7 +214,7 @@
     }
 
     .mk-contact-info a{
-        color:#C25A2A;
+        color:#D9582B;
         text-decoration:none;
     }
 

@@ -1,4 +1,4 @@
-<div class="navbar-container" style="background:rgba(245, 240, 232, 0.95); border-bottom:1px solid #F0F0EC; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:30;">
+<div class="navbar-container" style="background:var(--white, #FFFFFF); border-bottom:1px solid var(--line, #E8DFD2); display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:30;">
 
     <!-- LEFT: Mobile toggle + Page title -->
     <div style="display:flex; align-items:center; gap:10px;">
@@ -11,7 +11,7 @@
             style="
                 border:none;
                 border-radius:50%;
-                background:#C25A2A;
+                background:var(--brand, #D9582B);
                 color:white;
                 cursor:pointer;
                 display:flex;
@@ -25,7 +25,7 @@
 
         <!-- Dynamic page title -->
         <div style="min-width:0;">
-            <h1 class="navbar-title" style="font-family:'Poppins',sans-serif; font-weight:700; color:#0D0D0D; margin:0; letter-spacing:-.3px; line-height:1.2;">
+            <h1 class="navbar-title" style="font-family:var(--font, 'Plus Jakarta Sans', sans-serif); font-weight:800; color:var(--ink, #1A1411); margin:0; letter-spacing:-.02em; line-height:1.2;">
                 @php
                     $path = request()->path();
                     $titles = [
@@ -59,19 +59,19 @@
             <!-- Enable Notifications Button -->
             <button id="btnEnableNavbarPush" onclick="enablePushNotifications(this)"
                     style="
-                        background: linear-gradient(135deg, #C25A2A 0%, #E8570E 100%);
+                        background: var(--brand, #D9582B);
                         color: #fff;
                         border: none;
                         border-radius: 10px;
                         padding: 8px 12px;
-                        font-family: 'Poppins', sans-serif;
+                        font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
                         font-size: 12px;
-                        font-weight: 600;
+                        font-weight: 700;
                         cursor: pointer;
                         display: flex;
                         align-items: center;
                         gap: 6px;
-                        box-shadow: 0 2px 6px rgba(194, 90, 42, 0.25);
+                        box-shadow: 0 2px 6px rgba(217, 88, 43, 0.25);
                         transition: all 0.2s;
                         white-space: nowrap;
                     ">

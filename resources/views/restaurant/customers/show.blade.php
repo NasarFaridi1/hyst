@@ -10,7 +10,7 @@
     --cream:     #F6F1E8;
     --cream2:    #EDE5D4;
     --cream3:    #E0D5C0;
-    --terra:     #C25A2A;
+    --terra:     #D9582B;
     --terra-l:   #D97040;
     --terra-d:   #8C3D1A;
     --terra-bg:  rgba(194,90,42,0.08);
@@ -57,7 +57,7 @@
   .btn-back {
     display: inline-flex; align-items: center; gap: 7px;
     background: var(--ink); color: #fff; border: none; border-radius: 10px;
-    padding: 10px 20px; font-family: 'Poppins', sans-serif;
+    padding: 10px 20px; font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
     transition: all .22s var(--ease); white-space: nowrap; flex-shrink: 0;
     box-shadow: 0 3px 12px rgba(26,18,8,0.2);

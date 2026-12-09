@@ -761,7 +761,7 @@
                                                     </span>
                                                 @endif
                                                 @if($visitItem->restaurant_name)
-                                                    <span style="background:#FFF7ED; color:#C25A2A; border:1px solid #FED7AA; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; white-space:nowrap;">
+                                                    <span style="background:#FFF7ED; color:#D9582B; border:1px solid #FED7AA; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; white-space:nowrap;">
                                                         🍽️ {{ $visitItem->restaurant_name }}
                                                     </span>
                                                 @endif

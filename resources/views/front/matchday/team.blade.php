@@ -4,13 +4,13 @@
 
 @section('content')
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap');
 
     .f-page {
-        background: #FAF7F2;
+        background: #FAF6EF;
         min-height: 100vh;
         padding: 30px 16px 80px;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
     }
     .f-container {
         max-width: 1140px;
@@ -33,7 +33,7 @@
         gap: 16px;
     }
     .f-head-banner h1 {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 24px;
         font-weight: 800;
         margin: 0 0 4px;
@@ -102,7 +102,7 @@
     }
     .pitch-slot:hover {
         transform: translateY(-2px) scale(1.03);
-        border-color: #C25A2A;
+        border-color: #D9582B;
     }
     .slot-avatar-wrap {
         width: 44px;
@@ -110,7 +110,7 @@
         margin: 0 auto 4px;
         border-radius: 50%;
         background: #F8FAFC;
-        border: 2px solid #C25A2A;
+        border: 2px solid #D9582B;
         overflow: hidden;
         display: flex;
         align-items: center;
@@ -125,7 +125,7 @@
     .slot-pos-badge {
         font-size: 9.5px;
         font-weight: 800;
-        background: #0D0D0D;
+        background: #1A1411;
         color: #fff;
         padding: 1px 6px;
         border-radius: 6px;
@@ -133,7 +133,7 @@
         margin-bottom: 4px;
     }
     .slot-name {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 11px;
         font-weight: 700;
         color: #111;
@@ -143,7 +143,7 @@
     }
     .slot-ovr {
         font-size: 10px;
-        color: #C25A2A;
+        color: #D9582B;
         font-weight: 800;
     }
 
@@ -156,7 +156,7 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
     .f-squad-panel h3 {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 16px;
         font-weight: 700;
         margin: 0 0 12px;
@@ -195,7 +195,7 @@
                     <p>Select your formation, assign your 11 positions, pick your captain and save your squad.</p>
                 </div>
                 <div>
-                    <span style="font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: #065F46; background: #ECFDF5; padding: 8px 16px; border-radius: 999px;">
+                    <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #065F46; background: #ECFDF5; padding: 8px 16px; border-radius: 999px;">
                         Team Strength: {{ $team ? $team->total_strength : 0 }} OVR
                     </span>
                 </div>
@@ -338,12 +338,12 @@
                         <h3>Team Settings</h3>
 
                         <div style="margin-bottom: 16px;">
-                            <label style="font-size: 12px; font-weight: 700; color: #4B5563;">Team Name</label>
+                            <label style="font-size: 12px; font-weight: 700; color: #4A403A;">Team Name</label>
                             <input type="text" name="name" value="{{ $team->name ?? 'My England XI' }}" style="width: 100%; border: 1px solid #D1D5DB; border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-top: 4px; box-sizing: border-box;" required>
                         </div>
 
                         <div style="margin-bottom: 16px;">
-                            <label style="font-size: 12px; font-weight: 700; color: #4B5563;">Tactical Formation</label>
+                            <label style="font-size: 12px; font-weight: 700; color: #4A403A;">Tactical Formation</label>
                             <select name="formation" style="width: 100%; border: 1px solid #D1D5DB; border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-top: 4px; box-sizing: border-box;">
                                 <option value="4-3-3" {{ ($team->formation ?? '4-3-3') == '4-3-3' ? 'selected' : '' }}>4-3-3 (Default Attack)</option>
                                 <option value="4-4-2" {{ ($team->formation ?? '') == '4-4-2' ? 'selected' : '' }}>4-4-2 (Balanced Classic)</option>
@@ -352,7 +352,7 @@
                         </div>
 
                         <div style="margin-bottom: 22px;">
-                            <label style="font-size: 12px; font-weight: 700; color: #4B5563;">Squad Captain (+5 Boost)</label>
+                            <label style="font-size: 12px; font-weight: 700; color: #4A403A;">Squad Captain (+5 Boost)</label>
                             <select name="captain_id" style="width: 100%; border: 1px solid #D1D5DB; border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-top: 4px; box-sizing: border-box;">
                                 <option value="">-- None --</option>
                                 @foreach($collection['all'] as $card)
@@ -363,11 +363,11 @@
                             </select>
                         </div>
 
-                        <button type="submit" style="width: 100%; background: #C25A2A; color: #fff; border: none; border-radius: 12px; padding: 13px 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; transition: background .15s;">
+                        <button type="submit" style="width: 100%; background: #D9582B; color: #fff; border: none; border-radius: 12px; padding: 13px 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; transition: background .15s;">
                             💾 Save England XI Lineup
                         </button>
 
-                        <div style="margin-top: 14px; font-size: 12px; color: #6B7280; text-align: center; line-height: 1.4;">
+                        <div style="margin-top: 14px; font-size: 12px; color: #8A7F77; text-align: center; line-height: 1.4;">
                             You need 1 GK, 4 DEF, 3 MID, and 3 FWD to form a complete valid squad.
                         </div>
                     </div>

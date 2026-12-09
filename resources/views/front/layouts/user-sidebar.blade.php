@@ -1,16 +1,14 @@
 <style>
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
-
         /* ===== MOBILE NAV BAR (bottom, visible <768px) ===== */
         .mob-nav {
             display: none;
             position: fixed;
             bottom: 0; left: 0; right: 0;
-            background: #fff;
-            border-top: 1px solid #F0EEE9;
+            background: var(--white, #fff);
+            border-top: 1px solid var(--line, #E8DFD2);
             z-index: 9999;
             padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
-            box-shadow: 0 -4px 20px rgba(0,0,0,.07);
+            box-shadow: 0 -4px 20px rgba(26,20,17,.07);
         }
         .mob-nav-inner {
             display: flex;
@@ -26,8 +24,8 @@
             gap: 3px;
             padding: 6px 4px;
             text-decoration: none;
-            color: #9CA3AF;
-            font-family: 'DM Sans', sans-serif;
+            color: var(--mute, #8A7F77);
+            font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
             font-size: 10px;
             font-weight: 600;
             border-radius: 12px;
@@ -37,74 +35,74 @@
             border: none;
         }
         .mob-nav-item svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.8; fill: none; }
-        .mob-nav-item.active { color: #E63946; }
+        .mob-nav-item.active { color: var(--brand, #D9582B); }
         .mob-nav-item .mob-dot {
             width: 5px; height: 5px;
             border-radius: 50%;
-            background: #E63946;
+            background: var(--brand, #D9582B);
             display: none;
         }
         .mob-nav-item.active .mob-dot { display: block; }
 
         /* ===== DESKTOP SIDEBAR ===== */
         .desk-sidebar {
-            background: #fff;
-            border-radius: 24px;
-            border: 1px solid #E8E6E0;
+            background: var(--white, #fff);
+            border-radius: 20px;
+            border: 1px solid var(--line, #E8DFD2);
             padding: 24px 20px;
             position: sticky;
             top: 90px;
-            font-family: 'DM Sans', sans-serif;
+            font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
         }
         .ds-avatar {
             width: 64px; height: 64px;
             border-radius: 50%;
-            background: #E63946;
+            background: var(--brand, #D9582B);
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Syne', sans-serif;
+            font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
             font-weight: 800; font-size: 24px; color: #fff;
             margin: 0 auto;
         }
         .ds-name {
-            font-family: 'Syne', sans-serif;
+            font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
             font-weight: 700; font-size: 17px;
-            color: #111; text-align: center;
+            color: var(--ink, #1A1411); text-align: center;
             margin: 12px 0 4px;
         }
-        .ds-email { font-size: 13px; color: #9CA3AF; text-align: center; }
+        .ds-email { font-size: 13px; color: var(--mute, #8A7F77); text-align: center; }
         .ds-role {
             display: inline-block;
             margin: 10px auto 0;
-            background: #FFF5F3; color: #E63946;
+            background: var(--brand-t, #FBE9E1); color: var(--brand, #D9582B);
             font-size: 11px; font-weight: 700;
             padding: 4px 14px; border-radius: 999px;
             text-transform: capitalize;
         }
-        .ds-divider { border: none; border-top: 1px solid #F0EEE9; margin: 18px 0; }
+        .ds-divider { border: none; border-top: 1px solid var(--line, #E8DFD2); margin: 18px 0; }
         .ds-link {
             display: flex; align-items: center; gap: 10px;
             padding: 11px 14px;
-            border-radius: 14px;
+            border-radius: 12px;
             text-decoration: none;
-            color: #6B7280;
+            color: var(--ink2, #4A403A);
             font-size: 14px; font-weight: 600;
             transition: all .18s;
             margin-bottom: 2px;
         }
         .ds-link svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.8; fill: none; flex-shrink: 0; }
-        .ds-link:hover { background: #FFF5F3; color: #E63946; }
-        .ds-link.active { background: #FFF5F3; color: #E63946; }
+        .ds-link:hover { background: var(--brand-t, #FBE9E1); color: var(--brand, #D9582B); }
+        .ds-link.active { background: var(--brand-t, #FBE9E1); color: var(--brand, #D9582B); }
         .ds-logout {
             width: 100%; background: none; border: none; cursor: pointer;
             display: flex; align-items: center; gap: 10px;
-            padding: 11px 14px; border-radius: 14px;
-            color: #E63946; font-size: 14px; font-weight: 600;
-            font-family: 'DM Sans', sans-serif;
+            padding: 11px 14px; border-radius: 12px;
+            color: var(--brand, #D9582B); font-size: 14px; font-weight: 600;
+            font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
             transition: background .18s;
             margin-top: 2px;
         }
         .ds-logout svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.8; fill: none; flex-shrink: 0; }
-        .ds-logout:hover { background: #FFF5F3; }
+        .ds-logout:hover { background: var(--brand-t, #FBE9E1); }
 
         @media(max-width: 767px) {
             .desk-sidebar { display: none; }
@@ -156,7 +154,7 @@ $favoriteCount = auth()->check()
         <a href="{{ route('matchday.index') }}" class="ds-link {{ request()->is('matchday*') ? 'active' : '' }}">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
             Fantasy XI
-            <span style="margin-left:auto; background:#C25A2A; color:#fff; font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px;">NEW</span>
+            <span style="margin-left:auto; background:#D9582B; color:#fff; font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px;">NEW</span>
         </a>
         <a href="{{ route('favorite.restaurants') }}"
         class="ds-link {{ request()->routeIs('favorite.restaurants') ? 'active' : '' }}">
@@ -170,7 +168,7 @@ $favoriteCount = auth()->check()
             @if($favoriteCount > 0)
                 <span style="
                     margin-left:auto;
-                    background:#E63946;
+                    background:#D9582B;
                     color:#fff;
                     font-size:11px;
                     font-weight:700;

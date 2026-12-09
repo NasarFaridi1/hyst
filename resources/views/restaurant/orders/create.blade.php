@@ -11,7 +11,7 @@
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
             <a
                 href="{{ route('restaurant.orders.create_order') }}"
-                class="bg-[#C25A2A] hover:bg-[#A3451E] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold transition shadow text-xs sm:text-sm text-center flex-1 sm:flex-initial">
+                class="bg-[#D9582B] hover:bg-[#A3451E] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold transition shadow text-xs sm:text-sm text-center flex-1 sm:flex-initial">
                 + Create Direct Order
             </a>
 
@@ -35,7 +35,7 @@
                     name="search"
                     value="{{ request('search') }}"
                     placeholder="Search order ID, user, status..."
-                    class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#C25A2A] text-sm">
+                    class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#D9582B] text-sm">
 
                 <div class="flex gap-2">
                     <button

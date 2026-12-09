@@ -2,10 +2,10 @@
 
 @section('content')
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
     .rest-wrapper {
-        font-family: 'Outfit', 'Poppins', sans-serif;
+        font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
         color: #1E293B;
         background: #FFFFFF;
         overflow-x: hidden;
@@ -36,21 +36,21 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: #FFF0EC;
+        background: #FBE9E1;
         border: 1.5px solid #FFD8C9;
         padding: 8px 20px;
         border-radius: 30px;
         font-size: 13px;
         font-weight: 700;
-        color: #C25A2A;
+        color: #D9582B;
         margin-bottom: 24px;
     }
     .pulse-dot {
         width: 8px;
         height: 8px;
-        background: #C25A2A;
+        background: #D9582B;
         border-radius: 50%;
-        box-shadow: 0 0 10px #C25A2A;
+        box-shadow: 0 0 10px #D9582B;
     }
     .rest-hero-title {
         font-size: clamp(32px, 5.5vw, 56px);
@@ -62,7 +62,7 @@
         color: #0F172A;
     }
     .rest-hero-title span {
-        background: linear-gradient(135deg, #D36331 0%, #C25A2A 100%);
+        background: linear-gradient(135deg, #D36331 0%, #D9582B 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
@@ -75,7 +75,7 @@
         font-weight: 400;
     }
     .rest-btn-primary {
-        background: linear-gradient(135deg, #D36331 0%, #C25A2A 100%);
+        background: linear-gradient(135deg, #D36331 0%, #D9582B 100%);
         color: #fff;
         font-weight: 800;
         padding: 16px 36px;
@@ -116,7 +116,7 @@
     .stat-num-val {
         font-size: 32px;
         font-weight: 900;
-        color: #C25A2A;
+        color: #D9582B;
         line-height: 1;
         margin-bottom: 6px;
     }
@@ -138,7 +138,7 @@
         margin: 0 auto 50px;
     }
     .section-head-tag {
-        color: #C25A2A;
+        color: #D9582B;
         font-size: 13px;
         font-weight: 800;
         text-transform: uppercase;
@@ -175,7 +175,7 @@
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .ben-card-item:hover {
-        border-color: #C25A2A;
+        border-color: #D9582B;
         transform: translateY(-6px);
         box-shadow: 0 20px 40px rgba(194, 90, 42, 0.15);
         background: #FFF7F3;
@@ -184,8 +184,8 @@
         width: 56px;
         height: 56px;
         border-radius: 16px;
-        background: #FFF0EC;
-        color: #C25A2A;
+        background: #FBE9E1;
+        color: #D9582B;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -231,7 +231,7 @@
         width: 44px;
         height: 44px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #D36331 0%, #C25A2A 100%);
+        background: linear-gradient(135deg, #D36331 0%, #D9582B 100%);
         color: #fff;
         font-weight: 900;
         font-size: 18px;
@@ -313,7 +313,7 @@
         background: #F8FAFC;
     }
     .form-input-field:focus {
-        border-color: #C25A2A;
+        border-color: #D9582B;
         background: #fff;
     }
 </style>
@@ -516,14 +516,14 @@
                     icon: 'success',
                     title: 'Application Submitted!',
                     text: data.message,
-                    confirmButtonColor: '#C25A2A'
+                    confirmButtonColor: '#D9582B'
                 });
             } else {
                 Swal.fire({
                     icon: 'error',
                     title: 'Submission Failed',
                     text: data.message || 'Something went wrong',
-                    confirmButtonColor: '#C25A2A'
+                    confirmButtonColor: '#D9582B'
                 });
             }
         })
@@ -536,7 +536,7 @@
                 icon: 'error',
                 title: 'Error',
                 text: 'Network error. Please try again.',
-                confirmButtonColor: '#C25A2A'
+                confirmButtonColor: '#D9582B'
             });
         });
     });

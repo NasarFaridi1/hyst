@@ -5,14 +5,14 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{{-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> --}}
+{{-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"> --}}
 
 <style>
   :root {
     --cream:     #F6F1E8;
     --cream2:    #EDE5D4;
     --cream3:    #E0D5C0;
-    --terra:     #C25A2A;
+    --terra:     #D9582B;
     --terra-l:   #D97040;
     --terra-d:   #8C3D1A;
     --terra-bg:  rgba(194,90,42,0.08);
@@ -63,7 +63,7 @@
   .btn-back {
     display: inline-flex; align-items: center; gap: 7px;
     background: var(--ink); color: #fff; border: none; border-radius: 10px;
-    padding: 10px 20px; font-family: 'Poppins', sans-serif;
+    padding: 10px 20px; font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
     transition: all .22s var(--ease); white-space: nowrap; flex-shrink: 0;
     box-shadow: 0 3px 12px rgba(26,18,8,0.2);
@@ -141,7 +141,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     padding: 10px 20px; border-radius: 10px;
     font-size: 13px; font-weight: 600; border: none; cursor: pointer;
-    font-family: 'Poppins', sans-serif; text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: none;
     transition: all .22s var(--ease);
   }
   .od-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
@@ -205,7 +205,7 @@
     width: 100%; border: 1px solid var(--border2); border-radius: 10px;
     padding: 9px 34px 9px 12px; font-size: 13px; font-weight: 500;
     background: var(--cream); color: var(--ink2);
-    font-family: 'Poppins', sans-serif; margin-bottom: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 10px;
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A7A62' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -221,7 +221,7 @@
   }
 
   /* ── Review ── */
-  .stars { color: #C25A2A; font-size: 17px; letter-spacing: 2px; margin-bottom: 8px; }
+  .stars { color: #D9582B; font-size: 17px; letter-spacing: 2px; margin-bottom: 8px; }
   .review-text { font-size: 13px; color: var(--muted2); line-height: 1.7; }
 
   /* ── Items table ── */
@@ -298,7 +298,7 @@
   }
   .od-modal textarea {
     width: 100%; border: 1px solid var(--border2); border-radius: 12px;
-    padding: 13px 15px; font-size: 13px; font-family: 'Poppins', sans-serif;
+    padding: 13px 15px; font-size: 13px; font-family: 'Plus Jakarta Sans', sans-serif;
     color: var(--ink2); resize: vertical; min-height: 120px;
     background: var(--cream); transition: border-color .2s;
   }
@@ -1371,7 +1371,7 @@ function toggleOtherReason(){
     <div class="card-eyebrow">Customer Review</div>
     <div class="stars">
       @for($i = 1; $i <= 5; $i++){{ $i <= $order->review->rating ? '★' : '☆' }}@endfor
-      <span style="font-size:12px;color:var(--muted);font-family:'Poppins',sans-serif;font-weight:600;margin-left:8px">{{ $order->review->rating }}/5</span>
+      <span style="font-size:12px;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;margin-left:8px">{{ $order->review->rating }}/5</span>
     </div>
     <p class="review-text">{{ $order->review->review }}</p>
   </div>
@@ -1394,7 +1394,7 @@ function toggleOtherReason(){
         @if(!empty($item->variant_name))
             <div style="
                 font-size:12px;
-                color:#6B7280;
+                color:#8A7F77;
                 margin-top:2px;
             ">
                 Variant: {{ $item->variant_name }}
@@ -1443,14 +1443,14 @@ function toggleOtherReason(){
                                     width:6px;
                                     height:6px;
                                     border-radius:50%;
-                                    background:#C25A2A;
+                                    background:#D9582B;
                                     display:inline-block;
                                 "></span>
 
                                 <span>{{ $addon->addon_name }}</span>
 
                                 <span style="
-                                    color:#C25A2A;
+                                    color:#D9582B;
                                     font-weight:700;
                                 ">
                                     +£{{ number_format($addon->price,2) }}

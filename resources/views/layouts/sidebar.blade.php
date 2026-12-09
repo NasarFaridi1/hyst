@@ -11,7 +11,7 @@
 
         max-height:75vh;
 
-        background:#C25A2A;
+        background:var(--brand, #D9582B);
 
         border-radius:50px;
 

@@ -880,7 +880,7 @@
                         formattedEta = new Date(eta).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                     } catch(e) {}
                 }
-                html += `<div class="uber-quote-row" style="font-size:12px; color:#4B5563;">Est. Arrival: <strong>${formattedEta}</strong></div>`;
+                html += `<div class="uber-quote-row" style="font-size:12px; color:#4A403A;">Est. Arrival: <strong>${formattedEta}</strong></div>`;
             }
             return html;
         }

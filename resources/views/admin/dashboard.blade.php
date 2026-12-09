@@ -8,7 +8,7 @@
     </div>
     {{-- //direct button --}}
     {{-- <a href="{{ route('admin.google-drive.index') }}"
-      class="bg-[#C25A2A] text-white px-5 py-2 rounded hover:bg-blue-700">
+      class="bg-[#D9582B] text-white px-5 py-2 rounded hover:bg-blue-700">
         Google Drive Token
     </a> --}}
 
@@ -142,7 +142,7 @@
       <p class="text-sm font-medium text-gray-500 mb-3">Quick actions</p>
       <div class="flex flex-wrap gap-2.5">
         <a href="{{ route('admin.products.create') }}" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Add product</a>
-        <a href="{{ route('admin.matchday.players.index') }}" class="inline-flex items-center gap-2 bg-[#C25A2A] hover:bg-[#a94c20] text-white px-4 py-2 rounded-lg text-sm font-medium">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Manage Fantasy Squad</a>
+        <a href="{{ route('admin.matchday.players.index') }}" class="inline-flex items-center gap-2 bg-[#D9582B] hover:bg-[#a94c20] text-white px-4 py-2 rounded-lg text-sm font-medium">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Manage Fantasy Squad</a>
         <a href="{{ route('admin.matchday.campaigns.index') }}" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium">⚙️ Campaign Rules</a>
       </div>
     </div>

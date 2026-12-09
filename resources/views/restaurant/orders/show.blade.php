@@ -5,14 +5,14 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{{-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> --}}
+{{-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"> --}}
 
 <style>
   :root {
     --cream:     #F6F1E8;
     --cream2:    #EDE5D4;
     --cream3:    #E0D5C0;
-    --terra:     #C25A2A;
+    --terra:     #D9582B;
     --terra-l:   #D97040;
     --terra-d:   #8C3D1A;
     --terra-bg:  rgba(194,90,42,0.08);
@@ -66,7 +66,7 @@
   .btn-back {
     display: inline-flex; align-items: center; gap: 7px;
     background: var(--ink); color: #fff; border: none; border-radius: 10px;
-    padding: 10px 20px; font-family: 'Poppins', sans-serif;
+    padding: 10px 20px; font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
     transition: all .22s var(--ease); white-space: nowrap; flex-shrink: 0;
     box-shadow: 0 3px 12px rgba(26,18,8,0.2);
@@ -144,7 +144,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     padding: 10px 20px; border-radius: 10px;
     font-size: 13px; font-weight: 600; border: none; cursor: pointer;
-    font-family: 'Poppins', sans-serif; text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: none;
     transition: all .22s var(--ease);
   }
   .od-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
@@ -208,7 +208,7 @@
     width: 100%; border: 1px solid var(--border2); border-radius: 10px;
     padding: 9px 34px 9px 12px; font-size: 13px; font-weight: 500;
     background: var(--cream); color: var(--ink2);
-    font-family: 'Poppins', sans-serif; margin-bottom: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 10px;
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A7A62' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -224,7 +224,7 @@
   }
 
   /* ── Review ── */
-  .stars { color: #C25A2A; font-size: 17px; letter-spacing: 2px; margin-bottom: 8px; }
+  .stars { color: #D9582B; font-size: 17px; letter-spacing: 2px; margin-bottom: 8px; }
   .review-text { font-size: 13px; color: var(--muted2); line-height: 1.7; }
 
   /* ── Items table ── */
@@ -341,7 +341,7 @@
   }
   .od-modal textarea {
     width: 100%; border: 1px solid var(--border2); border-radius: 12px;
-    padding: 13px 15px; font-size: 13px; font-family: 'Poppins', sans-serif;
+    padding: 13px 15px; font-size: 13px; font-family: 'Plus Jakarta Sans', sans-serif;
     color: var(--ink2); resize: vertical; min-height: 120px;
     background: var(--cream); transition: border-color .2s;
   }
@@ -410,7 +410,7 @@
                 </span>
             @endif
         @else
-            <span style="background:#F3F4F6; border:1.5px solid #D1D5DB; color:#374151; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+            <span style="background:#F3F4F6; border:1.5px solid #D1D5DB; color:#4A403A; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
                 <span>🍽️</span> Dine In
             </span>
         @endif
@@ -438,7 +438,7 @@
         @if($order->restaurant && $order->restaurant->verifone_enabled)
             <form method="POST" action="{{ route('restaurant.orders.verifone_print', $order->id) }}" style="display:inline;">
                 @csrf
-                <button type="submit" class="od-btn" style="background:#C25A2A; color:#fff;">
+                <button type="submit" class="od-btn" style="background:#D9582B; color:#fff;">
                     🖨️ Print Verifone Receipt
                 </button>
             </form>
@@ -446,7 +446,7 @@
             @if($order->payment && $order->payment->payment_status === 'paid')
                 <form method="POST" action="{{ route('restaurant.orders.verifone_reversal', $order->id) }}" style="display:inline;" onsubmit="return confirm('Void/Reverse this transaction on Verifone terminal before settlement?');">
                     @csrf
-                    <button type="submit" class="od-btn" style="background:#4B5563; color:#fff;" title="Pre-Settlement Void">
+                    <button type="submit" class="od-btn" style="background:#4A403A; color:#fff;" title="Pre-Settlement Void">
                         🚫 Verifone Void / Reversal
                     </button>
                 </form>
@@ -1529,7 +1529,7 @@
     <div class="card-eyebrow">Customer Review</div>
     <div class="stars">
       @for($i = 1; $i <= 5; $i++){{ $i <= $order->review->rating ? '★' : '☆' }}@endfor
-      <span style="font-size:12px;color:var(--muted);font-family:'Poppins',sans-serif;font-weight:600;margin-left:8px">{{ $order->review->rating }}/5</span>
+      <span style="font-size:12px;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;margin-left:8px">{{ $order->review->rating }}/5</span>
     </div>
     <p class="review-text">{{ $order->review->review }}</p>
   </div>
@@ -1611,7 +1611,7 @@
   @endif
 
   {{-- ── Order Items ── --}}
-  <div class="od-card" style="background:#ffffff; border-radius:20px; border:1px solid #E8E6E0; overflow:hidden; margin-bottom:20px; padding:0;">
+  <div class="od-card" style="background:#ffffff; border-radius:20px; border:1px solid #E8DFD2; overflow:hidden; margin-bottom:20px; padding:0;">
       <div style="padding:22px 28px; border-bottom:1px solid #F0EDE8;">
           <h2 style="font-size:18px; font-weight:700; color:#111111; margin:0;">Ordered Items</h2>
       </div>
@@ -1635,7 +1635,7 @@
                               {{ $item->product->name ?? 'Product' }}
                           </div>
                           @if(!empty($item->variant_name))
-                              <div style="font-size:13px; color:#6B7280; margin-bottom:6px; font-weight:500;">
+                              <div style="font-size:13px; color:#8A7F77; margin-bottom:6px; font-weight:500;">
                                   Variant: {{ $item->variant_name }}
                               </div>
                           @endif
@@ -1646,15 +1646,15 @@
                               @endphp
                               <div style="margin-top:8px; margin-bottom:8px;">
                                   @foreach($groupedAddons as $category => $addons)
-                                      <div style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px;">
+                                      <div style="font-size:12px; font-weight:700; color:#4A403A; margin-bottom:6px;">
                                           {{ $category ?: 'Common Addons' }}
                                       </div>
                                       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                                           @foreach($addons as $addon)
-                                              <div style="display:inline-flex; align-items:center; gap:6px; background:#FFF7F5; border:1px solid #FCD34D; border-radius:50px; padding:4px 12px; font-size:12px; font-weight:600; color:#374151;">
-                                                  <span style="width:6px; height:6px; border-radius:50%; background:#C25A2A; display:inline-block;"></span>
+                                              <div style="display:inline-flex; align-items:center; gap:6px; background:#FFF7F5; border:1px solid #FCD34D; border-radius:50px; padding:4px 12px; font-size:12px; font-weight:600; color:#4A403A;">
+                                                  <span style="width:6px; height:6px; border-radius:50%; background:#D9582B; display:inline-block;"></span>
                                                   <span>{{ $addon->addon_name }}</span>
-                                                  <span style="color:#C25A2A; font-weight:700;">+£{{ number_format($addon->price, 2) }}</span>
+                                                  <span style="color:#D9582B; font-weight:700;">+£{{ number_format($addon->price, 2) }}</span>
                                               </div>
                                           @endforeach
                                       </div>
@@ -1667,7 +1667,7 @@
                           </div>
                       </div>
                   </div>
-                  <div style="font-size:16px; font-weight:700; color:#C25A2A; white-space:nowrap; text-align:right; margin-top:2px;">
+                  <div style="font-size:16px; font-weight:700; color:#D9582B; white-space:nowrap; text-align:right; margin-top:2px;">
                       £{{ number_format($itemTotal, 2) }}
                   </div>
               </div>
@@ -1677,14 +1677,14 @@
       {{-- Subtotal --}}
       <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
           <span style="font-size:15px; font-weight:700; color:#111827;">Subtotal</span>
-          <span style="font-size:15px; font-weight:700; color:#C25A2A;">£{{ number_format($itemsSubtotal, 2) }}</span>
+          <span style="font-size:15px; font-weight:700; color:#D9582B;">£{{ number_format($itemsSubtotal, 2) }}</span>
       </div>
 
       {{-- Delivery Fee --}}
       @if($order->delivery_charge > 0)
       <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
           <span style="font-size:15px; font-weight:700; color:#111827;">Delivery Fee</span>
-          <span style="font-size:15px; font-weight:700; color:#C25A2A;">£{{ number_format($order->delivery_charge, 2) }}</span>
+          <span style="font-size:15px; font-weight:700; color:#D9582B;">£{{ number_format($order->delivery_charge, 2) }}</span>
       </div>
       @endif
 
@@ -1693,16 +1693,16 @@
           @if(($order->order_type ?? '') === 'takeaway' && $order->hyst_charge > 3.99)
           <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
               <span style="font-size:15px; font-weight:700; color:#111827;">Operation Charge</span>
-              <span style="font-size:15px; font-weight:700; color:#C25A2A;">£3.99</span>
+              <span style="font-size:15px; font-weight:700; color:#D9582B;">£3.99</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
               <span style="font-size:15px; font-weight:700; color:#111827;">Handling Charge</span>
-              <span style="font-size:15px; font-weight:700; color:#C25A2A;">£{{ number_format($order->hyst_charge - 3.99, 2) }}</span>
+              <span style="font-size:15px; font-weight:700; color:#D9582B;">£{{ number_format($order->hyst_charge - 3.99, 2) }}</span>
           </div>
           @else
           <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
               <span style="font-size:15px; font-weight:700; color:#111827;">Operation Charge</span>
-              <span style="font-size:15px; font-weight:700; color:#C25A2A;">£{{ number_format($order->hyst_charge, 2) }}</span>
+              <span style="font-size:15px; font-weight:700; color:#D9582B;">£{{ number_format($order->hyst_charge, 2) }}</span>
           </div>
           @endif
       @endif
@@ -1710,7 +1710,7 @@
       {{-- Offer Discount --}}
       @if(($order->offer_discount ?? 0) > 0)
       <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
-          <span style="font-size:15px; font-weight:700; color:#C25A2A; display:flex; align-items:center; gap:6px;">
+          <span style="font-size:15px; font-weight:700; color:#D9582B; display:flex; align-items:center; gap:6px;">
               <span>🎉 Offer Discount</span>
               @if(!empty($order->offer_title))
                   <span style="font-size:12px; font-weight:600; color:#854D0E;">({{ $order->offer_title }})</span>
@@ -1748,9 +1748,9 @@
       @endif
 
       {{-- Order Total --}}
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:22px 28px; border-top:2px solid #E8E6E0; background:#FAFAFA;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:22px 28px; border-top:2px solid #E8DFD2; background:#FAFAFA;">
           <span style="font-size:18px; font-weight:800; color:#111827;">Order Total</span>
-          <span style="font-size:24px; font-weight:800; color:#C25A2A;">£{{ number_format($order->total_amount, 2) }}</span>
+          <span style="font-size:24px; font-weight:800; color:#D9582B;">£{{ number_format($order->total_amount, 2) }}</span>
       </div>
   </div>
 
@@ -1800,7 +1800,7 @@ function onPaymentMethodChanged(val) {
     if (!btn) return;
     if (val === 'verifone_pos') {
         btn.innerHTML = `<span>📲</span> Charge on Verifone POS (£{{ number_format($order->total_amount, 2) }})`;
-        btn.style.background = '#C25A2A';
+        btn.style.background = '#D9582B';
         btn.style.color = '#fff';
     } else {
         btn.innerHTML = `<span>✔</span> Mark Payment as Paid (£{{ number_format($order->total_amount, 2) }})`;
@@ -1920,13 +1920,13 @@ function cancelVerifonePayment() {
 
         {{-- STATE 1: WAITING FOR CARD PRESENTATION --}}
         <div id="verifoneStateWaiting">
-            <div class="w-16 h-16 bg-amber-50 text-[#C25A2A] rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 animate-bounce">
+            <div class="w-16 h-16 bg-amber-50 text-[#D9582B] rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 animate-bounce">
                 💳
             </div>
             <h3 class="text-lg font-extrabold text-gray-900 mb-1">Verifone Cloud POS</h3>
             <p class="text-xs text-gray-500 mb-4" id="verifoneModalWaitingMsg">Sending payment request to Verifone terminal...</p>
             <div class="flex justify-center mb-5">
-                <svg class="animate-spin h-8 w-8 text-[#C25A2A]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <svg class="animate-spin h-8 w-8 text-[#D9582B]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
@@ -1950,7 +1950,7 @@ function cancelVerifonePayment() {
             </div>
             <p class="text-[11px] text-gray-500 mb-4">Would you like to retry terminal card payment or switch to another payment method?</p>
             <div class="space-y-2">
-                <button type="button" onclick="retryVerifonePayment()" class="w-full bg-[#C25A2A] hover:bg-[#a94e24] text-white font-bold py-2.5 rounded-xl text-xs shadow-md transition">
+                <button type="button" onclick="retryVerifonePayment()" class="w-full bg-[#D9582B] hover:bg-[#a94e24] text-white font-bold py-2.5 rounded-xl text-xs shadow-md transition">
                     🔄 Retry Terminal Payment
                 </button>
                 <button type="button" onclick="switchPaymentToCash()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow-md transition">

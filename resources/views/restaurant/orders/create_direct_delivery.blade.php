@@ -223,7 +223,7 @@
                         {{-- Leaflet Map Search & Interactive Pinning --}}
                         <div class="bg-orange-50/50 p-3.5 rounded-2xl border border-orange-100">
                             <label class="font-bold text-gray-800 block mb-1.5 flex items-center gap-2 text-xs">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C25A2A" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9582B" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
                                 Search Destination Address on Map
                             </label>
                             <div class="relative">
@@ -231,7 +231,7 @@
                                     type="text"
                                     id="leafletSearchInput"
                                     placeholder="Type UK street, building name, area, or postcode (e.g. TW3 1PA)..."
-                                    class="w-full border border-gray-300 rounded-xl p-2.5 pr-10 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A] bg-white text-gray-800 shadow-sm"
+                                    class="w-full border border-gray-300 rounded-xl p-2.5 pr-10 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B] bg-white text-gray-800 shadow-sm"
                                     autocomplete="off"
                                 >
                                 <div id="leafletSearchResults" class="absolute left-0 right-0 top-full bg-white border border-gray-200 rounded-xl mt-1 max-h-60 overflow-y-auto z-[9999] shadow-xl hidden"></div>
@@ -240,7 +240,7 @@
                             <div id="destinationMapContainer" class="mt-2.5 rounded-xl border border-gray-200 overflow-hidden shadow-inner relative" style="height: 220px;">
                                 <div id="destinationMap" style="width: 100%; height: 100%;"></div>
                             </div>
-                            <p class="text-[11px] text-[#C25A2A] mt-1.5 font-medium">💡 Drag marker on map or search above to auto-pin exact coordinates.</p>
+                            <p class="text-[11px] text-[#D9582B] mt-1.5 font-medium">💡 Drag marker on map or search above to auto-pin exact coordinates.</p>
                         </div>
 
                         {{-- Address Fields --}}
@@ -410,7 +410,7 @@
                         {{-- Worldpay Pay & Book Button --}}
                         <button type="submit" 
                                 id="btnPayWorldpay"
-                                class="w-full bg-[#C25A2A] hover:bg-[#A3451E] text-white font-extrabold py-3.5 px-4 rounded-xl shadow-md transition duration-150 flex items-center justify-center gap-2 text-sm sm:text-base">
+                                class="w-full bg-[#D9582B] hover:bg-[#A3451E] text-white font-extrabold py-3.5 px-4 rounded-xl shadow-md transition duration-150 flex items-center justify-center gap-2 text-sm sm:text-base">
                             <span id="paySpinner" class="hidden animate-spin">⏳</span>
                             <span>🔒 Pay <span id="btnPayAmount">£0.00</span> with Worldpay & Dispatch Uber</span>
                         </button>

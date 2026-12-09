@@ -15,14 +15,14 @@
                 font-size:42px;
                 font-weight:800;
                 color:#111827;
-                font-family:'Syne',sans-serif;
+                font-family:'Plus Jakarta Sans',sans-serif;
                 margin-bottom:15px;
             ">
                 Refund & Cancellation Policy
             </h1>
 
             <p style="
-                color:#6B7280;
+                color:#8A7F77;
                 font-size:18px;
             ">
                 Effective Date: <strong>1st October 2025</strong>
@@ -48,7 +48,7 @@
 
             <div style="
                 background:#FFF7ED;
-                border-left:5px solid #E63946;
+                border-left:5px solid #D9582B;
                 padding:20px;
                 border-radius:12px;
                 margin:30px 0;
@@ -200,12 +200,12 @@
     margin-top:40px;
     margin-bottom:15px;
     color:#111827;
-    font-family:'Syne',sans-serif;
+    font-family:'Plus Jakarta Sans',sans-serif;
     font-weight:700;
 }
 
 .policy-section p{
-    color:#4B5563;
+    color:#4A403A;
     line-height:1.9;
     margin-bottom:15px;
 }
@@ -216,7 +216,7 @@
 }
 
 .policy-section li{
-    color:#4B5563;
+    color:#4A403A;
     line-height:1.9;
     margin-bottom:10px;
 }

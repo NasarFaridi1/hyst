@@ -8,7 +8,7 @@
       --cream:     #F6F1E8;
       --cream2:    #EDE5D4;
       --cream3:    #E0D5C0;
-      --terra:     #C25A2A;
+      --terra:     #D9582B;
       --terra-l:   #D97040;
       --terra-d:   #8C3D1A;
       --terra-bg:  rgba(194,90,42,0.10);
@@ -33,7 +33,7 @@
       padding: 28px 32px;
       background: var(--cream);
       min-height: 100vh;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--ink);
       max-width: 1600px;
       margin: 0 auto;
@@ -456,7 +456,7 @@
     .tier-superfan { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
     .tier-established { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
     .tier-exploring { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
-    .tier-discovery { background: #F3F4F6; color: #374151; border: 1px solid #D1D5DB; }
+    .tier-discovery { background: #F3F4F6; color: #4A403A; border: 1px solid #D1D5DB; }
 
     .superfan-stat-grid {
       display: grid;
@@ -536,7 +536,7 @@
     .badge-gem     { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
     .badge-builder { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
     .badge-margin  { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
-    .badge-dead    { background: #F3F4F6; color: #4B5563; border: 1px solid #D1D5DB; }
+    .badge-dead    { background: #F3F4F6; color: #4A403A; border: 1px solid #D1D5DB; }
 
     .menu-cards-grid {
       display: grid;
@@ -991,7 +991,7 @@
     .badge-priority { background: var(--red-bg); color: var(--red); }
     .badge-value    { background: var(--amber-bg); color: var(--amber); }
     .badge-upsell   { background: var(--green-bg); color: var(--green); }
-    .badge-neutral  { background: #E5E7EB; color: #374151; }
+    .badge-neutral  { background: #E5E7EB; color: #4A403A; }
 
     .action-customer {
       font-size: 17px;
@@ -1541,13 +1541,13 @@
       <div class="ceo-yesterday-box">
         <span style="font-size:11px; color:#A1A1AA; font-weight:600; text-transform:uppercase; display:block; margin-bottom:4px;">Total Orders</span>
         <strong style="font-family:'Playfair Display',serif; font-size:22px; color:#fff;">
-          {{ $aiCeoBriefing['yesterday']['orders_count'] }} <span style="font-size:13px; font-family:'Poppins',sans-serif; color:#A1A1AA;">Orders</span>
+          {{ $aiCeoBriefing['yesterday']['orders_count'] }} <span style="font-size:13px; font-family:'Plus Jakarta Sans',sans-serif; color:#A1A1AA;">Orders</span>
         </strong>
       </div>
       <div class="ceo-yesterday-box">
         <span style="font-size:11px; color:#A1A1AA; font-weight:600; text-transform:uppercase; display:block; margin-bottom:4px;">Returning Guests</span>
         <strong style="font-family:'Playfair Display',serif; font-size:22px; color:#FCD34D;">
-          {{ $aiCeoBriefing['yesterday']['repeat_diners'] }} <span style="font-size:13px; font-family:'Poppins',sans-serif; color:#A1A1AA;">({{ $aiCeoBriefing['yesterday']['repeat_rate_pct'] }}%)</span>
+          {{ $aiCeoBriefing['yesterday']['repeat_diners'] }} <span style="font-size:13px; font-family:'Plus Jakarta Sans',sans-serif; color:#A1A1AA;">({{ $aiCeoBriefing['yesterday']['repeat_rate_pct'] }}%)</span>
         </strong>
       </div>
     </div>
@@ -1623,7 +1623,7 @@
     <div class="metric-box">
       <div class="label">🟢 Ready to Reorder</div>
       <div class="value" style="color:var(--green);">
-        {{ $reorderReadyCount }} <span style="font-size:14px; color:var(--muted); font-family:'Poppins',sans-serif; font-weight:500;">Customers</span>
+        {{ $reorderReadyCount }} <span style="font-size:14px; color:var(--muted); font-family:'Plus Jakarta Sans',sans-serif; font-weight:500;">Customers</span>
       </div>
       <div class="sub">Potential: <strong style="color:var(--ink);">£{{ number_format($reorderReadyPotential, 2) }}</strong> (Margin Safe)</div>
     </div>
@@ -1631,7 +1631,7 @@
     <div class="metric-box">
       <div class="label">⚠️ At Risk (Churn Warning)</div>
       <div class="value" style="color:#D97706;">
-        {{ $atRiskCount }} <span style="font-size:14px; color:var(--muted); font-family:'Poppins',sans-serif; font-weight:500;">Customers</span>
+        {{ $atRiskCount }} <span style="font-size:14px; color:var(--muted); font-family:'Plus Jakarta Sans',sans-serif; font-weight:500;">Customers</span>
       </div>
       <div class="sub">Potential: <strong style="color:var(--ink);">£{{ number_format($atRiskPotential, 2) }}</strong> (Winback)</div>
     </div>
@@ -1639,7 +1639,7 @@
     <div class="metric-box">
       <div class="label">⭐ VIP Inactive</div>
       <div class="value" style="color:var(--terra);">
-        {{ $vipInactiveCount }} <span style="font-size:14px; color:var(--muted); font-family:'Poppins',sans-serif; font-weight:500;">Customers</span>
+        {{ $vipInactiveCount }} <span style="font-size:14px; color:var(--muted); font-family:'Plus Jakarta Sans',sans-serif; font-weight:500;">Customers</span>
       </div>
       <div class="sub">Strategy: <strong style="color:var(--ink);">Free Treat (Value-Add)</strong></div>
     </div>
@@ -1688,7 +1688,7 @@
         <div>
           <span class="roi-step-title">2. Total Direct Orders</span>
           <div class="roi-step-val" style="color:#FDE68A;">
-            {{ $incrementalRoi['total_orders'] }} <span style="font-size:14px; font-family:'Poppins',sans-serif; color:#9CA3AF;">Orders</span>
+            {{ $incrementalRoi['total_orders'] }} <span style="font-size:14px; font-family:'Plus Jakarta Sans',sans-serif; color:#9CA3AF;">Orders</span>
           </div>
         </div>
         <div class="roi-step-sub">Total gross revenue placed: <strong>£{{ number_format($incrementalRoi['total_revenue'], 2) }}</strong></div>
@@ -1698,7 +1698,7 @@
         <div>
           <span class="roi-step-title">3. Natural Baseline (Minus)</span>
           <div class="roi-step-val" style="color:#FCA5A5;">
-            − {{ $incrementalRoi['natural_orders'] }} <span style="font-size:14px; font-family:'Poppins',sans-serif; color:#9CA3AF;">Orders</span>
+            − {{ $incrementalRoi['natural_orders'] }} <span style="font-size:14px; font-family:'Plus Jakarta Sans',sans-serif; color:#9CA3AF;">Orders</span>
           </div>
         </div>
         <div class="roi-step-sub">Would have ordered anyway without messaging: <strong>£{{ number_format($incrementalRoi['natural_revenue'], 2) }}</strong></div>
@@ -2219,7 +2219,7 @@
       <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:12px 18px; text-align:right;">
         <span style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; display:block;">Avg Relationship Score</span>
         <strong style="font-family:'Playfair Display',serif; font-size:24px; color:#6D28D9;">
-          {{ $relationshipEngine['avg_score'] }}<span style="font-size:14px; font-family:'Poppins',sans-serif; color:var(--muted);">/100</span>
+          {{ $relationshipEngine['avg_score'] }}<span style="font-size:14px; font-family:'Plus Jakarta Sans',sans-serif; color:var(--muted);">/100</span>
         </strong>
       </div>
     </div>
@@ -2332,7 +2332,7 @@
       <div style="text-align:right;">
         <span style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; display:block;">Diagnosed At-Risk Pool</span>
         <strong style="font-family:'Playfair Display',serif; font-size:24px; color:var(--red);">
-          {{ $churnAutopsy['total_churn_risk_count'] }} <span style="font-size:13px; font-family:'Poppins',sans-serif; color:var(--muted);">Guests</span>
+          {{ $churnAutopsy['total_churn_risk_count'] }} <span style="font-size:13px; font-family:'Plus Jakarta Sans',sans-serif; color:var(--muted);">Guests</span>
         </strong>
       </div>
     </div>
@@ -2487,7 +2487,7 @@
 
       <div class="menu-quadrant-stat" style="background:#F9FAFB; border-color:#E5E7EB;">
         <span class="tier-badge-pill badge-dead">💤 Dead Weight</span>
-        <div style="font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:#4B5563; margin:6px 0 2px;">
+        <div style="font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:#4A403A; margin:6px 0 2px;">
           {{ $menuAutopsy['dead_count'] }}
         </div>
         <small style="font-size:11px; color:var(--muted);">Prune or Revamp</small>
@@ -2549,7 +2549,7 @@
       <div style="text-align:right;">
         <span style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; display:block;">Overall Guest Sentiment</span>
         <strong style="font-family:'Playfair Display',serif; font-size:24px; color:var(--green);">
-          {{ $customerVoice['sentiment_pct'] }}% <span style="font-size:14px; font-family:'Poppins',sans-serif; color:var(--muted);">Positive (★ {{ number_format($customerVoice['rating'], 1) }})</span>
+          {{ $customerVoice['sentiment_pct'] }}% <span style="font-size:14px; font-family:'Plus Jakarta Sans',sans-serif; color:var(--muted);">Positive (★ {{ number_format($customerVoice['rating'], 1) }})</span>
         </strong>
       </div>
     </div>
@@ -3006,7 +3006,7 @@
       <div style="text-align:right;">
         <span style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; display:block;">Overall Performance</span>
         <strong style="font-family:'Playfair Display',serif; font-size:22px; color:var(--green);">
-          {{ $abLearning['avg_conversion_lift'] }} <span style="font-size:13px; font-family:'Poppins',sans-serif; color:var(--muted);">Avg Lift</span>
+          {{ $abLearning['avg_conversion_lift'] }} <span style="font-size:13px; font-family:'Plus Jakarta Sans',sans-serif; color:var(--muted);">Avg Lift</span>
         </strong>
       </div>
     </div>
@@ -3138,7 +3138,7 @@
       <div style="text-align:right;">
         <span style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; display:block;">Proven Campaign Performance</span>
         <strong style="font-family:'Playfair Display',serif; font-size:24px; color:var(--green);">
-          4.46x <span style="font-size:14px; font-family:'Poppins',sans-serif; color:var(--muted);">Net ROI Multiple</span>
+          4.46x <span style="font-size:14px; font-family:'Plus Jakarta Sans',sans-serif; color:var(--muted);">Net ROI Multiple</span>
         </strong>
       </div>
     </div>
@@ -3566,9 +3566,9 @@ function executeAiDispatch() {
                   <p><strong>Status:</strong> ${data.message}</p>
                   <p>📲 <strong>Dispatched:</strong> ${data.dispatched_count} notifications via In-App & FCM Push</p>
                   <p>🛡️ <strong>Fatigue Guard:</strong> ${data.skipped_fatigue_count} customers protected (0 spam in 7 days)</p>
-                  <p style="font-size:11.5px; color:#6B7280; margin-top:8px;"><em>This cycle also runs automatically on schedule via daily background Cron (11:45, 14:15, 17:30).</em></p>
+                  <p style="font-size:11.5px; color:#8A7F77; margin-top:8px;"><em>This cycle also runs automatically on schedule via daily background Cron (11:45, 14:15, 17:30).</em></p>
                  </div>`,
-          confirmButtonColor: '#C25A2A'
+          confirmButtonColor: '#D9582B'
         });
       } else {
         alert(data.message);
@@ -3691,7 +3691,7 @@ function triggerAiManualSync() {
           icon: 'info',
           title: 'Recently Updated',
           text: data.message,
-          confirmButtonColor: '#C25A2A'
+          confirmButtonColor: '#D9582B'
         });
       } else {
         alert(data.message);
@@ -3707,7 +3707,7 @@ function triggerAiManualSync() {
         icon: 'error',
         title: 'Sync Error',
         text: err.message || 'Could not synchronize AI data. Please try again.',
-        confirmButtonColor: '#C25A2A'
+        confirmButtonColor: '#D9582B'
       });
     } else {
       alert(err.message || 'Could not synchronize AI data.');

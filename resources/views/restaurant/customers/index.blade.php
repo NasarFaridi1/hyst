@@ -11,7 +11,7 @@
     --cream:     #F6F1E8;
     --cream2:    #EDE5D4;
     --cream3:    #E0D5C0;
-    --terra:     #C25A2A;
+    --terra:     #D9582B;
     --terra-l:   #D97040;
     --terra-d:   #8C3D1A;
     --terra-bg:  rgba(194,90,42,0.08);
@@ -100,7 +100,7 @@
   .cm-btn {
     display: inline-flex; align-items: center; gap: 6px;
     background: var(--terra); color: #fff; border: none; border-radius: 9px;
-    padding: 7px 16px; font-family: 'Poppins', sans-serif;
+    padding: 7px 16px; font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none;
     transition: all .22s var(--ease); box-shadow: 0 3px 10px rgba(194,90,42,0.25);
   }
@@ -111,7 +111,7 @@
   .cm-pagination .pagination { margin: 0; }
   .cm-pagination .page-link {
     border: 1px solid var(--border2); color: var(--terra-d);
-    font-size: 13px; font-family: 'Poppins', sans-serif;
+    font-size: 13px; font-family: 'Plus Jakarta Sans', sans-serif;
   }
   .cm-pagination .page-link:hover { background: var(--terra-bg); color: var(--terra-d); }
   .cm-pagination .page-item.active .page-link {
@@ -273,7 +273,7 @@ const dishTotals = [
     @endforeach
 ];
 
-Chart.defaults.font.family = "'Poppins', sans-serif";
+Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
 
 new Chart(document.getElementById('topDishesChart').getContext('2d'), {
     type: 'bar',
@@ -283,7 +283,7 @@ new Chart(document.getElementById('topDishesChart').getContext('2d'), {
             label: 'Total Ordered',
             data: dishTotals,
             backgroundColor: [
-                '#C25A2A',
+                '#D9582B',
                 '#D97040',
                 '#3D8C5A',
                 '#2A6CC2',
@@ -301,8 +301,8 @@ new Chart(document.getElementById('topDishesChart').getContext('2d'), {
             legend: { display: false },
             tooltip: {
                 backgroundColor: '#1A1208',
-                titleFont: { family: "'Poppins', sans-serif", size: 12, weight: '600' },
-                bodyFont: { family: "'Poppins', sans-serif", size: 12 },
+                titleFont: { family: "'Plus Jakarta Sans', sans-serif", size: 12, weight: '600' },
+                bodyFont: { family: "'Plus Jakarta Sans', sans-serif", size: 12 },
                 padding: 10,
                 cornerRadius: 8
             }

@@ -24,7 +24,7 @@
     <meta name="author" content="HYST">
     <meta name="robots" content="@yield('robots', 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1')">
     <meta name="language" content="English">
-    <meta name="theme-color" content="#C25A2A">
+    <meta name="theme-color" content="#D9582B">
 
     <link rel="canonical" href="@yield('canonical', url()->current())">
 
@@ -180,8 +180,8 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="{{ asset('css/hyst-theme.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet">
     
        @laravelPWA
@@ -192,7 +192,9 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
+            background: var(--bg, #FAF6EF);
+            color: var(--ink, #1A1411);
         }
 
         h1,
@@ -201,7 +203,7 @@
         h4,
         h5,
         h6 {
-            font-family: 'Poppins', sans-serif;
+            font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
         }
 
         /* Scrollbar */
@@ -245,7 +247,7 @@
         #main-content {
             margin-left: 0;
             min-height: 100vh;
-            background: rgba(245,240,232,.95);
+            background: var(--bg, #FAF6EF);
         }
         .nav-link {
             display: flex;
@@ -255,7 +257,7 @@
             border-radius: 12px;
             font-size: 14px;
             font-weight: 500;
-            color: #9CA3AF;
+            color: var(--mute, #8A7F77);
             text-decoration: none;
             transition: all .18s;
             margin: 2px 0;
@@ -267,10 +269,10 @@
         }
 
         .nav-link.active {
-            background: #C25A2A;
+            background: var(--brand, #D9582B);
             color: #fff;
             font-weight: 600;
-            box-shadow: 0 4px 14px rgba(232, 55, 14, .35);
+            box-shadow: 0 4px 14px rgba(217, 88, 43, .3);
         }
 
         .nav-link .nav-icon {
@@ -319,7 +321,7 @@
 
         .main-inner-content {
             padding: 28px;
-            background: rgba(245, 240, 232, 0.95);
+            background: var(--bg, #FAF6EF);
             min-height: calc(100vh - 68px);
         }
 

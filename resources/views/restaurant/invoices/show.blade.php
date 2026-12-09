@@ -37,7 +37,7 @@
     <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 invoice-card">
 
         <!-- Header -->
-        <div class="{{ $isCancelled ? 'bg-gradient-to-r from-red-700 to-red-800' : 'bg-gradient-to-r from-[#C25A2A] to-[#E06B36]' }} text-white p-6 sm:p-8">
+        <div class="{{ $isCancelled ? 'bg-gradient-to-r from-red-700 to-red-800' : 'bg-gradient-to-r from-[#D9582B] to-[#E06B36]' }} text-white p-6 sm:p-8">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <!-- Brand -->
                 <div class="text-center md:text-left">
@@ -104,7 +104,7 @@
 
                 <!-- Customer Details -->
                 <div class="bg-gray-50/80 rounded-xl p-5 border border-gray-100">
-                    <div class="flex items-center gap-2 text-[#C25A2A] font-bold text-base mb-3 pb-2 border-b border-gray-200/60">
+                    <div class="flex items-center gap-2 text-[#D9582B] font-bold text-base mb-3 pb-2 border-b border-gray-200/60">
                         <i data-lucide="user" class="w-4 h-4"></i>
                         <span>Customer Details</span>
                     </div>
@@ -130,7 +130,7 @@
 
                 <!-- Restaurant Details -->
                 <div class="bg-gray-50/80 rounded-xl p-5 border border-gray-100">
-                    <div class="flex items-center gap-2 text-[#C25A2A] font-bold text-base mb-3 pb-2 border-b border-gray-200/60">
+                    <div class="flex items-center gap-2 text-[#D9582B] font-bold text-base mb-3 pb-2 border-b border-gray-200/60">
                         <i data-lucide="store" class="w-4 h-4"></i>
                         <span>Restaurant Details</span>
                     </div>
@@ -152,7 +152,7 @@
 
                 <!-- Order & Invoice Info -->
                 <div class="bg-gray-50/80 rounded-xl p-5 border border-gray-100">
-                    <div class="flex items-center gap-2 text-[#C25A2A] font-bold text-base mb-3 pb-2 border-b border-gray-200/60">
+                    <div class="flex items-center gap-2 text-[#D9582B] font-bold text-base mb-3 pb-2 border-b border-gray-200/60">
                         <i data-lucide="file-text" class="w-4 h-4"></i>
                         <span>Order & Status Details</span>
                     </div>
@@ -261,7 +261,7 @@
                                                         @foreach($addons as $addon)
                                                             <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-900 border border-amber-200/80 px-2 py-0.5 rounded-full text-[11px] font-medium">
                                                                 <span>{{ $addon->addon_name }}</span>
-                                                                <span class="font-bold text-[#C25A2A]">+£{{ number_format($addon->price, 2) }}</span>
+                                                                <span class="font-bold text-[#D9582B]">+£{{ number_format($addon->price, 2) }}</span>
                                                             </span>
                                                         @endforeach
                                                     </div>
@@ -363,7 +363,7 @@
 
                     <div class="border-t border-gray-300 pt-3 mt-2 flex justify-between items-center">
                         <span class="text-base sm:text-lg font-extrabold text-gray-900">Total Amount</span>
-                        <span class="text-xl sm:text-2xl font-extrabold text-[#C25A2A]">£{{ number_format($order->total_amount, 2) }}</span>
+                        <span class="text-xl sm:text-2xl font-extrabold text-[#D9582B]">£{{ number_format($order->total_amount, 2) }}</span>
                     </div>
 
                 </div>

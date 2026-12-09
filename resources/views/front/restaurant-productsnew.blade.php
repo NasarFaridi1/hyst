@@ -10,7 +10,7 @@
     * { box-sizing: border-box; }
 
     body {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         color: #1A1A1A;
         background: #F6F6F6;
     }
@@ -72,7 +72,7 @@
     .res-category-bar-inner::-webkit-scrollbar { display: none; }
 
     .cat-tab {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 14px;
         font-weight: 600;
         padding: 16px 20px;
@@ -175,7 +175,7 @@
 
     .veg-dot-wrap.veg   { border: 1.5px solid #1E7A45; }
     .veg-dot-wrap.nonveg { border: 1.5px solid #A93A2C; }
-    .veg-dot-wrap.bev   { border: 1.5px solid #C25A2A; }
+    .veg-dot-wrap.bev   { border: 1.5px solid #D9582B; }
 
     .veg-dot-wrap span {
         width: 7px;
@@ -186,7 +186,7 @@
 
     .veg-dot-wrap.veg span   { background: #1E7A45; }
     .veg-dot-wrap.nonveg span { background: #A93A2C; }
-    .veg-dot-wrap.bev span   { background: #C25A2A; }
+    .veg-dot-wrap.bev span   { background: #D9582B; }
 
     .menu-item-name {
         font-size: 16px;
@@ -289,7 +289,7 @@
         justify-content: center;
         line-height: 1;
         z-index: 1;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     .btn-add-item:hover { background: #333; }
@@ -310,7 +310,7 @@
     }
 
     .item-qty-stepper button {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         width: 32px;
         height: 32px;
         border: none;
@@ -413,7 +413,7 @@
     }
 
     .cart-row-stepper button {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         width: 28px;
         height: 28px;
         border: none;
@@ -469,7 +469,7 @@
     }
 
     .btn-checkout {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         width: 100%;
         padding: 14px 18px;
         border: none;
@@ -581,7 +581,7 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: #C25A2A;
+        color: #D9582B;
         margin-bottom: 4px;
         display: flex;
         align-items: center;
@@ -590,7 +590,7 @@
 
     .modal-desc-text {
         font-size: 13.5px;
-        color: #4B5563;
+        color: #4A403A;
         line-height: 1.6;
         word-break: break-word;
         max-height: 140px;
@@ -618,7 +618,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: linear-gradient(135deg, #C25A2A 0%, #EA580C 100%);
+        background: linear-gradient(135deg, #D9582B 0%, #EA580C 100%);
         color: #ffffff;
         font-size: 11px;
         font-weight: 800;
@@ -666,7 +666,7 @@
     .res-welcome-marquee-item {
         display: inline-flex;
         align-items: center;
-        font-family: 'DM Sans', 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans', sans-serif;
         font-size: 13.5px;
         font-weight: 600;
         color: #7C2D12;
@@ -710,7 +710,7 @@
     }
 
     .modal-qty-stepper button {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         width: 42px;
         height: 42px;
         border: none;
@@ -732,7 +732,7 @@
 
     .btn-add-to-order {
         flex: 1;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 15px;
         font-weight: 700;
         background: #000;
@@ -812,7 +812,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: #0D0D0D;
+        background: #1A1411;
         color: #fff;
         padding: 10px 18px;
         border-radius: 12px;
@@ -821,7 +821,7 @@
         transition: background .2s;
         cursor: pointer;
         border: none;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     .btn-black:hover { background: #2a2a2a; }
@@ -840,7 +840,7 @@
         transition: background .2s;
         border: none;
         cursor: pointer;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     .btn-primary:hover { background: #333; }
@@ -852,7 +852,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 13px;
         font-weight: 600;
         padding: 8px 14px;
@@ -906,7 +906,7 @@
         font-size: 14px;
         color: #1A1A1A;
         font-weight: 500;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     .search-wrap input:focus { outline: none; background: #EFEFEF; }
@@ -929,7 +929,7 @@
     ============================================================ */
     .exclusive-offer-card {
         background: #fff;
-        border: 1px solid #F0F0EC;
+        border: 1px solid #E8DFD2;
         border-left: 5px solid #1A1A1A;
         border-radius: 20px;
         padding: 22px;
@@ -1073,7 +1073,7 @@
         font-size: 14px;
         font-weight: 600;
         cursor: pointer;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         transition: all .15s;
     }
 
@@ -1208,7 +1208,7 @@
     .menu-card-name {
         font-size: 14px;
         font-weight: 700;
-        color: #0D0D0D;
+        color: #1A1411;
         letter-spacing: -.1px;
         line-height: 1.35;
         display: -webkit-box;
@@ -1224,7 +1224,7 @@
     /* ── Description ── */
     .menu-card-desc {
         font-size: 12px;
-        color: #6B7280;
+        color: #8A7F77;
         line-height: 1.4;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -1250,7 +1250,7 @@
         font-size: 10px; color: #9CA3AF; font-weight: 600;
         border-bottom: 1px dotted #D1D5DB; line-height: 1; white-space: nowrap;
     }
-    .details-link:hover { color: #374151; }
+    .details-link:hover { color: #4A403A; }
     .tooltip-content {
         position: absolute; bottom: 100%; left: 0; margin-bottom: 6px;
         width: 200px; max-width: calc(100vw - 20px);
@@ -1259,7 +1259,7 @@
     }
     .info-tooltip:hover .tooltip-content { display: block; }
     .tooltip-content h6 { margin: 0 0 3px; font-size: 11px; font-weight: 700; color: #111827; }
-    .tooltip-content p, .tooltip-content li { font-size: 11px; color: #6B7280; line-height: 1.4; margin: 0 0 3px; }
+    .tooltip-content p, .tooltip-content li { font-size: 11px; color: #8A7F77; line-height: 1.4; margin: 0 0 3px; }
 
     /* ── Price + Add row ── */
     .menu-card-footer {
@@ -1275,7 +1275,7 @@
     .menu-card-price {
         font-size: 14px;
         font-weight: 800;
-        color: #0D0D0D;
+        color: #1A1411;
         white-space: nowrap;
     }
 
@@ -1285,7 +1285,7 @@
         height: 32px;
         border-radius: 50%;
         border: none;
-        background: #C25A2A;
+        background: #D9582B;
         color: #fff;
         font-size: 20px;
         font-weight: 300;
@@ -1295,7 +1295,7 @@
         justify-content: center;
         line-height: 1;
         flex-shrink: 0;
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         transition: background .2s, transform .15s;
         box-shadow: 0 3px 8px rgba(194,90,42,.35);
     }
@@ -1312,11 +1312,11 @@
     }
     .veg-dot-wrap.veg    { border: 1.5px solid #1E7A45; }
     .veg-dot-wrap.nonveg { border: 1.5px solid #A93A2C; }
-    .veg-dot-wrap.bev    { border: 1.5px solid #C25A2A; }
+    .veg-dot-wrap.bev    { border: 1.5px solid #D9582B; }
     .veg-dot-wrap span   { width: 7px; height: 7px; border-radius: 50%; display: block; }
     .veg-dot-wrap.veg span    { background: #1E7A45; }
     .veg-dot-wrap.nonveg span { background: #A93A2C; }
-    .veg-dot-wrap.bev span    { background: #C25A2A; }
+    .veg-dot-wrap.bev span    { background: #D9582B; }
 
     /* ── Popular badge ── */
     .popular-badge {
@@ -1359,7 +1359,7 @@
     }
     .special-spotlight-desc {
         font-size: 13px;
-        color: #6B7280;
+        color: #8A7F77;
         margin: 2px 0 0 0;
     }
     .special-spotlight-buttons {
@@ -1435,7 +1435,7 @@
     .special-filter-btn.reset-btn {
         border-color: #E5E7EB;
         background: #F3F4F6;
-        color: #4B5563;
+        color: #4A403A;
     }
     .special-filter-btn.reset-btn:hover {
         background: #E5E7EB;
@@ -1597,7 +1597,7 @@
              style="position:absolute; inset:0; width:100%; height:100%; object-fit:fill;">
         <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 100%);"></div>
     @else
-        <div style="position:absolute; inset:0; background:linear-gradient(135deg,#0D0D0D 0%,#222 100%);"></div>
+        <div style="position:absolute; inset:0; background:linear-gradient(135deg,#1A1411 0%,#222 100%);"></div>
     @endif
 
     {{-- Hero content --}}
@@ -1636,7 +1636,7 @@
 
             @auth
                 <button onclick="saveFavorite()" id="favoriteToggleBtn"
-                    style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.12); border:1.5px solid rgba(255,255,255,.25); color:#fff; padding:9px 16px; border-radius:14px; font-family:'DM Sans',sans-serif; font-weight:600; font-size:13px; cursor:pointer;">
+                    style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.12); border:1.5px solid rgba(255,255,255,.25); color:#fff; padding:9px 16px; border-radius:14px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; font-size:13px; cursor:pointer;">
                     <span id="favoriteToggleIcon">{{ (auth()->check() && \App\Models\RestaurantFavorite::where('restaurant_id', $restaurant->id)->where('user_id', auth()->id())->exists()) ? '★' : '☆' }}</span>
                     <span id="favoriteToggleLabel">{{ (auth()->check() && \App\Models\RestaurantFavorite::where('restaurant_id', $restaurant->id)->where('user_id', auth()->id())->exists()) ? 'Saved' : 'Save' }}</span>
                 </button>
@@ -1690,7 +1690,7 @@
 </div>
 
 @if(!($restaurant->is_open ?? true))
-<div style="padding:16px 32px; background:#FEF2F2; border-bottom:1px solid #FECACA; color:#991B1B; font-family:'DM Sans',sans-serif; display:flex; align-items:center; gap:12px; font-weight:600; font-size:14px;">
+<div style="padding:16px 32px; background:#FEF2F2; border-bottom:1px solid #FECACA; color:#991B1B; font-family:'Plus Jakarta Sans',sans-serif; display:flex; align-items:center; gap:12px; font-weight:600; font-size:14px;">
     <span style="font-size:20px;">🔴</span>
     <div>
         <div><strong>Store Currently Closed</strong> — {{ $restaurant->name }} is not accepting orders at the moment.</div>
@@ -1722,7 +1722,7 @@
 
             <div style="
                 min-width:320px;
-                border:2px dashed #C25A2A;
+                border:2px dashed #D9582B;
                 border-radius:18px;
                 background:#FFF8F4;
                 padding:18px;
@@ -1737,7 +1737,7 @@
                 ">
 
                     <span style="
-                        background:#C25A2A;
+                        background:#D9582B;
                         color:white;
                         padding:6px 12px;
                         border-radius:999px;
@@ -1931,7 +1931,7 @@ function copyCoupon(button, code) {
                     style="display:{{ request()->filled('search') ? 'inline-flex' : 'none' }}; padding:9px 16px;">
                 Clear
             </button>
-            <span id="productCount" style="background:#F0F0EC; padding:6px 16px; border-radius:999px; font-size:13px; font-weight:600; color:#6B7280; white-space:nowrap;">
+            <span id="productCount" style="background:#E8DFD2; padding:6px 16px; border-radius:999px; font-size:13px; font-weight:600; color:#8A7F77; white-space:nowrap;">
                 {{ $products->count() }} {{ Str::plural('item', $products->count()) }}
             </span>
         </div>
@@ -2023,7 +2023,7 @@ function copyCoupon(button, code) {
      MOBILE CART BAR
      ════════════════════════════════════════════ --}}
 <div class="mobile-cart-bar" id="mobileCartBar" style="display:none;">
-    <a href="{{ route('cart.index') }}" style="font-family:'DM Sans',sans-serif; width:100%; padding:16px 20px; border:none; background:#000; color:#fff; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:space-between; text-decoration:none;">
+    <a href="{{ route('cart.index') }}" style="font-family:'Plus Jakarta Sans',sans-serif; width:100%; padding:16px 20px; border:none; background:#000; color:#fff; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:space-between; text-decoration:none;">
         <span id="mobileCartCountBadge" style="background:#fff; color:#000; width:26px; height:26px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;">0</span>
         <span>View cart</span>
         <span id="mobileCartTotalBadge">£0.00</span>
@@ -2102,11 +2102,11 @@ function copyCoupon(button, code) {
         <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
             <div>
                 <h3 style="margin:0 0 4px; font-size:20px; font-weight:700;">Customise your order</h3>
-                <div id="variantModalProductName" style="font-size:13.5px; font-weight:700; color:#C25A2A;"></div>
+                <div id="variantModalProductName" style="font-size:13.5px; font-weight:700; color:#D9582B;"></div>
             </div>
             <button type="button" onclick="closeVariantModal()" style="border:none; background:#F3F4F6; width:32px; height:32px; border-radius:50%; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#555; transition:background .2s;" onmouseover="this.style.background='#E5E7EB'" onmouseout="this.style.background='#F3F4F6'">✕</button>
         </div>
-        <div id="variantModalProductDesc" style="display:none; font-size:12.5px; color:#4B5563; line-height:1.5; margin-bottom:14px; padding:10px 12px; background:#FFFBF8; border:1px solid #FED7AA; border-radius:10px;"></div>
+        <div id="variantModalProductDesc" style="display:none; font-size:12.5px; color:#4A403A; line-height:1.5; margin-bottom:14px; padding:10px 12px; background:#FFFBF8; border:1px solid #FED7AA; border-radius:10px;"></div>
         <div id="variantOptions"></div>
         <div class="variant-modal-actions">
             <button onclick="closeVariantModal()" class="btn-black" style="flex:1;">Cancel</button>
@@ -2136,8 +2136,8 @@ function copyCoupon(button, code) {
      ════════════════════════════════════════════ --}}
 <div id="favoriteModal">
     <div class="fav-modal-box">
-        <h2 style="font-size:22px; font-weight:800; margin-bottom:10px; color:#0D0D0D;">⭐ Save to Favourites</h2>
-        <p style="color:#6B7280; margin-bottom:24px; font-size:14px;">Add this restaurant to your favourites?</p>
+        <h2 style="font-size:22px; font-weight:800; margin-bottom:10px; color:#1A1411;">⭐ Save to Favourites</h2>
+        <p style="color:#8A7F77; margin-bottom:24px; font-size:14px;">Add this restaurant to your favourites?</p>
         <div style="display:flex; gap:12px;">
             <button onclick="saveFavorite()" class="btn-primary" style="flex:1;">Yes, save it</button>
             <button onclick="closeFavoritePopup()" class="btn-black" style="flex:1;">No thanks</button>
@@ -2649,8 +2649,8 @@ function buildVariantAddonModal(form) {
                     name:  this.dataset.name,
                     price: this.dataset.price
                 });
-                this.style.borderColor = '#C25A2A';
-                this.style.background  = '#FFF5F0';
+                this.style.borderColor = '#D9582B';
+                this.style.background  = '#FBE9E1';
             }
         };
     });
@@ -2721,21 +2721,21 @@ function showElegantCartToast(itemName) {
     ];
     const phrase = compliments[Math.floor(Math.random() * compliments.length)];
     const titleText = itemName ? "Added to your feast!" : "Added to your cart!";
-    const itemHighlight = itemName ? `<div style="font-size:13.5px; font-weight:700; color:#C25A2A; margin-bottom:3px;">${escapeHtml(itemName)}</div>` : '';
+    const itemHighlight = itemName ? `<div style="font-size:13.5px; font-weight:700; color:#D9582B; margin-bottom:3px;">${escapeHtml(itemName)}</div>` : '';
 
     if (typeof Swal !== 'undefined') {
         Swal.fire({
             toast: true,
             position: 'top-end',
             icon: 'success',
-            iconColor: '#C25A2A',
+            iconColor: '#D9582B',
             html: `
-                <div style="text-align:left; font-family:'DM Sans','Poppins',sans-serif; padding-right:6px;">
+                <div style="text-align:left; font-family:'Plus Jakarta Sans','Plus Jakarta Sans',sans-serif; padding-right:6px;">
                     <div style="font-size:14px; font-weight:800; color:#111827; margin-bottom:2px; display:flex; align-items:center; gap:5px;">
                         <span>🛒</span> <span>${titleText}</span>
                     </div>
                     ${itemHighlight}
-                    <div style="font-size:12px; color:#4B5563; line-height:1.45;">
+                    <div style="font-size:12px; color:#4A403A; line-height:1.45;">
                         ${phrase}
                     </div>
                 </div>
@@ -2893,7 +2893,7 @@ function renderCartSidebar(data) {
                             </span>
 
                             <span style="
-                                color:#C25A2A;
+                                color:#D9582B;
                                 font-size:12px;
                                 font-weight:600;
                             ">
@@ -2950,7 +2950,7 @@ function renderCartSidebar(data) {
                 <div class="item-line-total" style="
                     font-size:16px;
                     font-weight:700;
-                    color:#C25A2A;
+                    color:#D9582B;
                 ">
                     £${parseFloat(item.line_total).toFixed(2)}
                 </div>

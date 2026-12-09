@@ -10,7 +10,7 @@
         </h2>
 
         <a href="{{ route('restaurant.coupons.index') }}"
-           class="inline-flex items-center px-4 py-2 bg-[#C25A2A] hover:bg-[#A54A1F] text-white rounded-lg transition">
+           class="inline-flex items-center px-4 py-2 bg-[#D9582B] hover:bg-[#A54A1F] text-white rounded-lg transition">
             <i class="fas fa-arrow-left mr-2"></i>
             Back
         </a>
@@ -275,7 +275,7 @@
 
                     <button
                         type="submit"
-                        class="inline-flex items-center px-6 py-3 bg-[#C25A2A] hover:bg-[#A54A1F] text-white font-medium rounded-lg transition">
+                        class="inline-flex items-center px-6 py-3 bg-[#D9582B] hover:bg-[#A54A1F] text-white font-medium rounded-lg transition">
 
                         <i class="fas fa-save mr-2"></i>
 

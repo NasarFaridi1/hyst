@@ -23,7 +23,7 @@
         .od-card {
             background: #fff;
             border-radius: 20px;
-            border: 1px solid #E8E6E0;
+            border: 1px solid #E8DFD2;
             overflow: hidden;
             margin-bottom: 20px;
         }
@@ -72,7 +72,7 @@
             position: absolute;
             top: 18px; left: 0; right: 0;
             height: 3px;
-            background: #E8E6E0;
+            background: #E8DFD2;
             border-radius: 10px;
             z-index: 0;
         }
@@ -106,7 +106,7 @@
             justify-content: center;
             font-size: 13px;
             font-weight: 700;
-            border: 3px solid #E8E6E0;
+            border: 3px solid #E8DFD2;
             background: #fff;
             color: #ccc;
             transition: all .3s;
@@ -266,7 +266,7 @@
         .review-display { padding: 22px 28px; }
         .review-display h3 { font-size: 16px; font-weight: 700; color: #111; margin: 0 0 10px; }
         .review-stars { font-size: 20px; margin-bottom: 12px; }
-        .review-text  { color: #4B5563; font-size: 14px; line-height: 1.7; margin: 0 0 14px; }
+        .review-text  { color: #4A403A; font-size: 14px; line-height: 1.7; margin: 0 0 14px; }
         .review-submitted {
             display: inline-flex;
             align-items: center;
@@ -346,7 +346,7 @@
         .r-label { display: block; font-size: 13px; font-weight: 600; color: #111; margin: 0 0 10px; }
         .r-textarea {
             width: 100%;
-            border: 1.5px solid #E8E6E0;
+            border: 1.5px solid #E8DFD2;
             border-radius: 14px;
             padding: 14px 16px;
             font-size: 14px;
@@ -357,7 +357,7 @@
             box-sizing: border-box;
             transition: border-color .2s;
         }
-        .r-textarea:focus { border-color: #E63946; background: #fff; }
+        .r-textarea:focus { border-color: #D9582B; background: #fff; }
         .rmodal-footer {
             display: flex;
             justify-content: flex-end;
@@ -490,7 +490,7 @@
             margin-top:12px;
             font-size:13px;
             font-weight:600;
-            color:#6B7280;
+            color:#8A7F77;
         }
 
         .order-flow-status{
@@ -682,7 +682,7 @@
                                 </h3>
 
                                 <p style="
-                                    color:#6B7280;
+                                    color:#8A7F77;
                                     font-size:13px;
                                     margin:0;
                                 ">
@@ -1229,7 +1229,7 @@
                                         Order Cancelled
                                     </h3>
 
-                                    <p style="font-size:13px;color:#6B7280;margin-bottom:18px;">
+                                    <p style="font-size:13px;color:#8A7F77;margin-bottom:18px;">
                                         This order has been cancelled.
                                     </p>
 
@@ -1238,7 +1238,7 @@
                                             Cancellation Reason
                                         </div>
 
-                                        <div style="font-size:14px;color:#374151;">
+                                        <div style="font-size:14px;color:#4A403A;">
                                             ${data.cancel_reason ?? 'No reason provided.'}
                                         </div>
                                     </div>
@@ -1359,7 +1359,7 @@
                                 </h3>
 
                                 <p style="
-                                    color:#6B7280;
+                                    color:#8A7F77;
                                     font-size:13px;
                                     line-height:1.7;
                                     margin:0;
@@ -1561,7 +1561,7 @@
 
                                 <div style="
                                     text-align:center;
-                                    color:#6B7280;
+                                    color:#8A7F77;
                                     padding:30px;
                                 ">
                                     No complaints found.
@@ -1795,7 +1795,7 @@
 
                                     <p style="
                                         font-size:13px;
-                                        color:#6B7280;
+                                        color:#8A7F77;
                                         line-height:1.7;
                                         margin:0 0 14px;
                                         max-width:620px;
@@ -1877,7 +1877,7 @@
 
                                 <p style="
                                     font-size:13px;
-                                    color:#6B7280;
+                                    color:#8A7F77;
                                     line-height:1.7;
                                     margin-bottom:18px;
                                 ">
@@ -1902,7 +1902,7 @@
 
                                     <div style="
                                         font-size:14px;
-                                        color:#374151;
+                                        color:#4A403A;
                                         line-height:1.7;
                                     ">
                                         {{ $order->cancel_reason ?? 'No reason provided.' }}
@@ -2130,7 +2130,7 @@
                             padding:16px;
                             border-radius:14px;
                             line-height:1.8;
-                            color:#374151;
+                            color:#4A403A;
                         ">
                             {{ $customerEvidence->description }}
                         </div>
@@ -2195,7 +2195,7 @@
 
                                 <p style="
                                     margin:0;
-                                    color:#4B5563;
+                                    color:#4A403A;
                                     line-height:1.8;
                                     font-size:15px;
                                 ">
@@ -2287,7 +2287,7 @@
             @endif
 
             {{-- ORDERED ITEMS --}}
-            <div class="od-card" style="background:#ffffff; border-radius:20px; border:1px solid #E8E6E0; overflow:hidden; margin-bottom:20px;">
+            <div class="od-card" style="background:#ffffff; border-radius:20px; border:1px solid #E8DFD2; overflow:hidden; margin-bottom:20px;">
                 <div class="items-header" style="padding:22px 28px; border-bottom:1px solid #F0EDE8;">
                     <h2 style="font-size:18px; font-weight:700; color:#111111; margin:0;">Ordered Items</h2>
                 </div>
@@ -2312,7 +2312,7 @@
                                         {{ $item->product->name ?? 'Product' }}
                                     </div>
                                     @if(!empty($item->variant_name))
-                                        <div style="font-size:13px; color:#6B7280; margin-bottom:6px; font-weight:500;">
+                                        <div style="font-size:13px; color:#8A7F77; margin-bottom:6px; font-weight:500;">
                                             Variant: {{ $item->variant_name }}
                                         </div>
                                     @endif
@@ -2323,15 +2323,15 @@
                                         @endphp
                                         <div style="margin-top:8px; margin-bottom:8px;">
                                             @foreach($groupedAddons as $category => $addons)
-                                                <div style="font-size:12px; font-weight:700; color:#374151; margin-bottom:6px;">
+                                                <div style="font-size:12px; font-weight:700; color:#4A403A; margin-bottom:6px;">
                                                     {{ $category ?: 'Common Addons' }}
                                                 </div>
                                                 <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                                                     @foreach($addons as $addon)
-                                                        <div style="display:inline-flex; align-items:center; gap:6px; background:#FFF7F5; border:1px solid #FCD34D; border-radius:50px; padding:4px 12px; font-size:12px; font-weight:600; color:#374151;">
-                                                            <span style="width:6px; height:6px; border-radius:50%; background:#C25A2A; display:inline-block;"></span>
+                                                        <div style="display:inline-flex; align-items:center; gap:6px; background:#FFF7F5; border:1px solid #FCD34D; border-radius:50px; padding:4px 12px; font-size:12px; font-weight:600; color:#4A403A;">
+                                                            <span style="width:6px; height:6px; border-radius:50%; background:#D9582B; display:inline-block;"></span>
                                                             <span>{{ $addon->addon_name }}</span>
-                                                            <span style="color:#C25A2A; font-weight:700;">+£{{ number_format($addon->price, 2) }}</span>
+                                                            <span style="color:#D9582B; font-weight:700;">+£{{ number_format($addon->price, 2) }}</span>
                                                         </div>
                                                     @endforeach
                                                 </div>
@@ -2344,7 +2344,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="item-total" style="font-size:16px; font-weight:700; color:#C25A2A; white-space:nowrap; text-align:right; margin-top:2px;">
+                            <div class="item-total" style="font-size:16px; font-weight:700; color:#D9582B; white-space:nowrap; text-align:right; margin-top:2px;">
                                 £{{ number_format($itemTotal, 2) }}
                             </div>
                         </div>
@@ -2354,14 +2354,14 @@
                 {{-- Subtotal --}}
                 <div class="items-total-row" style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
                     <span class="items-total-label" style="font-size:15px; font-weight:700; color:#111827;">Subtotal</span>
-                    <span class="item-total" style="font-size:15px; font-weight:700; color:#C25A2A;">£{{ number_format($itemsSubtotal, 2) }}</span>
+                    <span class="item-total" style="font-size:15px; font-weight:700; color:#D9582B;">£{{ number_format($itemsSubtotal, 2) }}</span>
                 </div>
 
                 {{-- Delivery Fee --}}
                 @if($order->delivery_charge > 0)
                 <div class="items-total-row" style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
                     <span class="items-total-label" style="font-size:15px; font-weight:700; color:#111827;">Delivery Fee</span>
-                    <span class="item-total" style="font-size:15px; font-weight:700; color:#C25A2A;">£{{ number_format($order->delivery_charge, 2) }}</span>
+                    <span class="item-total" style="font-size:15px; font-weight:700; color:#D9582B;">£{{ number_format($order->delivery_charge, 2) }}</span>
                 </div>
                 @endif
 
@@ -2370,16 +2370,16 @@
                     @if($order->order_type === 'takeaway' && $order->hyst_charge > 3.99)
                         <div class="items-total-row" style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
                             <span class="items-total-label" style="font-size:15px; font-weight:700; color:#111827;">Operation Charge</span>
-                            <span class="item-total" style="font-size:15px; font-weight:700; color:#C25A2A;">£3.99</span>
+                            <span class="item-total" style="font-size:15px; font-weight:700; color:#D9582B;">£3.99</span>
                         </div>
                         <div class="items-total-row" style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
                             <span class="items-total-label" style="font-size:15px; font-weight:700; color:#111827;">Handling Charge</span>
-                            <span class="item-total" style="font-size:15px; font-weight:700; color:#C25A2A;">£{{ number_format($order->hyst_charge - 3.99, 2) }}</span>
+                            <span class="item-total" style="font-size:15px; font-weight:700; color:#D9582B;">£{{ number_format($order->hyst_charge - 3.99, 2) }}</span>
                         </div>
                     @else
                         <div class="items-total-row" style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
                             <span class="items-total-label" style="font-size:15px; font-weight:700; color:#111827;">Operation Charge</span>
-                            <span class="item-total" style="font-size:15px; font-weight:700; color:#C25A2A;">£{{ number_format($order->hyst_charge, 2) }}</span>
+                            <span class="item-total" style="font-size:15px; font-weight:700; color:#D9582B;">£{{ number_format($order->hyst_charge, 2) }}</span>
                         </div>
                     @endif
                 @endif
@@ -2387,7 +2387,7 @@
                 {{-- Offer Discount --}}
                 @if(($order->offer_discount ?? 0) > 0)
                 <div class="items-total-row" style="display:flex; justify-content:space-between; align-items:center; padding:18px 28px; border-top:1px solid #F0EDE8;">
-                    <span class="items-total-label" style="font-size:15px; font-weight:700; color:#C25A2A; display:flex; align-items:center; gap:6px;">
+                    <span class="items-total-label" style="font-size:15px; font-weight:700; color:#D9582B; display:flex; align-items:center; gap:6px;">
                         <span>🎉 Offer Discount</span>
                         @if(!empty($order->offer_title))
                             <span style="font-size:12px; font-weight:600; color:#854D0E;">({{ $order->offer_title }})</span>
@@ -2425,9 +2425,9 @@
                 @endif
 
                 {{-- Order Total --}}
-                <div class="items-total-row" style="display:flex; justify-content:space-between; align-items:center; padding:22px 28px; border-top:2px solid #E8E6E0; background:#FAFAFA;">
+                <div class="items-total-row" style="display:flex; justify-content:space-between; align-items:center; padding:22px 28px; border-top:2px solid #E8DFD2; background:#FAFAFA;">
                     <span class="items-total-label" style="font-size:18px; font-weight:800; color:#111827;">Order Total</span>
-                    <span class="items-total-amount" style="font-size:24px; font-weight:800; color:#C25A2A;">£{{ number_format($order->total_amount, 2) }}</span>
+                    <span class="items-total-amount" style="font-size:24px; font-weight:800; color:#D9582B;">£{{ number_format($order->total_amount, 2) }}</span>
                 </div>
             </div>
 

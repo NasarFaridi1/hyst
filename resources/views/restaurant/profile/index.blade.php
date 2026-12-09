@@ -28,7 +28,7 @@
             <!-- 1. BASIC INFORMATION CARD -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
                 <div class="flex items-center gap-3 pb-5 mb-6 border-b border-gray-100">
-                    <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#C25A2A] flex items-center justify-center font-bold">
+                    <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#D9582B] flex items-center justify-center font-bold">
                         🏪
                     </div>
                     <div>
@@ -44,7 +44,7 @@
                             Restaurant Name
                         </label>
                         <input type="text" name="name" value="{{ old('name', $restaurant->name) }}" required
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-gray-50/50 focus:bg-white">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-gray-50/50 focus:bg-white">
                     </div>
 
                     <!-- Email -->
@@ -63,7 +63,7 @@
                             Phone Number
                         </label>
                         <input type="text" name="phone" value="{{ old('phone', $restaurant->phone) }}" required
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-gray-50/50 focus:bg-white">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-gray-50/50 focus:bg-white">
                     </div>
 
                     <!-- Description -->
@@ -72,13 +72,13 @@
                             Description
                         </label>
                         <textarea name="description" rows="3" required placeholder="Describe your restaurant cuisines, specialties..."
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-gray-50/50 focus:bg-white resize-y">{{ old('description', $restaurant->description) }}</textarea>
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-gray-50/50 focus:bg-white resize-y">{{ old('description', $restaurant->description) }}</textarea>
                     </div>
 
                     <!-- Welcome / Announcement Marquee Message -->
                     <div class="md:col-span-2 bg-gradient-to-r from-orange-50/60 to-amber-50/40 p-5 rounded-2xl border border-orange-200/70">
                         <div class="flex items-center justify-between mb-2">
-                            <label class="block text-xs font-bold text-[#C25A2A] uppercase tracking-wider">
+                            <label class="block text-xs font-bold text-[#D9582B] uppercase tracking-wider">
                                 ✨ Customer Welcome / Announcement Message (Menu Marquee)
                             </label>
                             <span class="text-[11px] font-semibold text-orange-600 bg-orange-100/80 px-2 py-0.5 rounded-full">
@@ -90,11 +90,11 @@
                         </p>
                         <textarea name="welcome_message" id="welcomeMessageInput" rows="2"
                             placeholder="e.g. Welcome to {{ $restaurant->name }}! Discover our chef-crafted gourmet menu prepared fresh daily with the finest ingredients. Enjoy genuine menu prices & speedy delivery!"
-                            class="w-full border border-orange-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-white resize-y">{{ old('welcome_message', $restaurant->welcome_message) }}</textarea>
+                            class="w-full border border-orange-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-white resize-y">{{ old('welcome_message', $restaurant->welcome_message) }}</textarea>
                         
                         <!-- Live preview box -->
                         <div class="mt-3 p-2.5 bg-white/90 border border-orange-200 rounded-xl flex items-center gap-2 overflow-hidden text-xs text-gray-700">
-                            <span class="inline-flex items-center gap-1 font-bold text-[#C25A2A] flex-shrink-0 bg-orange-100 px-2 py-0.5 rounded-md text-[10.5px]">
+                            <span class="inline-flex items-center gap-1 font-bold text-[#D9582B] flex-shrink-0 bg-orange-100 px-2 py-0.5 rounded-md text-[10.5px]">
                                 📢 PREVIEW:
                             </span>
                             <span id="welcomeMessagePreview" class="truncate italic text-gray-600">
@@ -123,16 +123,16 @@
                             $savedDietary = old('dietary_categories', $restaurant->dietary_categories ?? []);
                         @endphp
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 border border-gray-200 rounded-xl bg-orange-50/30">
-                            <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-white cursor-pointer hover:border-[#C25A2A] transition">
-                                <input type="checkbox" name="dietary_categories[]" value="halal" {{ in_array('halal', $savedDietary) ? 'checked' : '' }} class="w-4 h-4 text-[#C25A2A] rounded border-gray-300 focus:ring-[#C25A2A]">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-white cursor-pointer hover:border-[#D9582B] transition">
+                                <input type="checkbox" name="dietary_categories[]" value="halal" {{ in_array('halal', $savedDietary) ? 'checked' : '' }} class="w-4 h-4 text-[#D9582B] rounded border-gray-300 focus:ring-[#D9582B]">
                                 <span class="text-sm font-semibold text-gray-800">🌙 Halal</span>
                             </label>
-                            <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-white cursor-pointer hover:border-[#C25A2A] transition">
-                                <input type="checkbox" name="dietary_categories[]" value="vegan" {{ in_array('vegan', $savedDietary) ? 'checked' : '' }} class="w-4 h-4 text-[#C25A2A] rounded border-gray-300 focus:ring-[#C25A2A]">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-white cursor-pointer hover:border-[#D9582B] transition">
+                                <input type="checkbox" name="dietary_categories[]" value="vegan" {{ in_array('vegan', $savedDietary) ? 'checked' : '' }} class="w-4 h-4 text-[#D9582B] rounded border-gray-300 focus:ring-[#D9582B]">
                                 <span class="text-sm font-semibold text-gray-800">🌱 Vegan</span>
                             </label>
-                            <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-white cursor-pointer hover:border-[#C25A2A] transition">
-                                <input type="checkbox" name="dietary_categories[]" value="vegetarian" {{ (in_array('vegetarian', $savedDietary) || in_array('vegetable', $savedDietary)) ? 'checked' : '' }} class="w-4 h-4 text-[#C25A2A] rounded border-gray-300 focus:ring-[#C25A2A]">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 bg-white cursor-pointer hover:border-[#D9582B] transition">
+                                <input type="checkbox" name="dietary_categories[]" value="vegetarian" {{ (in_array('vegetarian', $savedDietary) || in_array('vegetable', $savedDietary)) ? 'checked' : '' }} class="w-4 h-4 text-[#D9582B] rounded border-gray-300 focus:ring-[#D9582B]">
                                 <span class="text-sm font-semibold text-gray-800">🥗 Vegetarian</span>
                             </label>
                         </div>
@@ -144,7 +144,7 @@
             <!-- 2. LOCATION & ADDRESS CARD -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
                 <div class="flex items-center gap-3 pb-5 mb-6 border-b border-gray-100">
-                    <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#C25A2A] flex items-center justify-center font-bold">
+                    <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#D9582B] flex items-center justify-center font-bold">
                         📍
                     </div>
                     <div>
@@ -156,7 +156,7 @@
                 <!-- Leaflet Map Search -->
                 <div class="mb-6 bg-orange-50/40 p-5 rounded-2xl border border-orange-100">
                     <label class="font-bold text-gray-800 block mb-2 flex items-center gap-2 text-sm">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C25A2A" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9582B" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
                         Search Address on Map
                     </label>
                     <div class="relative">
@@ -165,7 +165,7 @@
                             id="leafletSearchInput"
                             value="{{ $restaurant->location }}"
                             placeholder="Type to search area, street name, postcode..."
-                            class="w-full border border-gray-200 rounded-xl p-3.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A] bg-white text-gray-800 shadow-sm"
+                            class="w-full border border-gray-200 rounded-xl p-3.5 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B] bg-white text-gray-800 shadow-sm"
                             autocomplete="off"
                         >
                         <div id="leafletSearchResults" class="absolute left-0 right-0 top-full bg-white border border-gray-200 rounded-xl mt-1 max-h-60 overflow-y-auto z-[9999] shadow-xl hidden"></div>
@@ -173,7 +173,7 @@
                     <div id="restaurantMapContainer" class="mt-4 rounded-xl border border-gray-200 overflow-hidden shadow-inner" style="height: 240px;">
                         <div id="restaurantMap" style="width: 100%; height: 100%;"></div>
                     </div>
-                    <p class="text-xs text-[#C25A2A] mt-2 font-medium">💡 Drag marker on map or search above to auto-fill address coordinates.</p>
+                    <p class="text-xs text-[#D9582B] mt-2 font-medium">💡 Drag marker on map or search above to auto-fill address coordinates.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -183,7 +183,7 @@
                             Address (Full Location)
                         </label>
                         <input type="text" name="location" value="{{ old('location', $restaurant->location) }}" required
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-gray-50/50 focus:bg-white">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-gray-50/50 focus:bg-white">
                     </div>
 
                     <!-- City -->
@@ -192,7 +192,7 @@
                             City
                         </label>
                         <input type="text" name="city" value="{{ old('city', $restaurant->city) }}" required
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-gray-50/50 focus:bg-white">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-gray-50/50 focus:bg-white">
                     </div>
 
                     <!-- State -->
@@ -201,7 +201,7 @@
                             State
                         </label>
                         <input type="text" name="state" value="{{ old('state', $restaurant->state) }}" required
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-gray-50/50 focus:bg-white">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-gray-50/50 focus:bg-white">
                     </div>
 
                     <!-- Country -->
@@ -210,7 +210,7 @@
                             Country
                         </label>
                         <input type="text" name="country" value="{{ old('country', $restaurant->country) }}" required
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-gray-50/50 focus:bg-white">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-gray-50/50 focus:bg-white">
                     </div>
 
                     <!-- Postal Code -->
@@ -219,7 +219,7 @@
                             Postal Code
                         </label>
                         <input type="text" name="postcode" value="{{ old('postcode', $restaurant->postcode) }}" required
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-gray-50/50 focus:bg-white">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-gray-50/50 focus:bg-white">
                     </div>
 
                     <!-- Latitude -->
@@ -228,7 +228,7 @@
                             Latitude
                         </label>
                         <input type="text" name="latitude" id="latitude" value="{{ old('latitude', $restaurant->latitude) }}" required
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-gray-50/50 focus:bg-white">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-gray-50/50 focus:bg-white">
                     </div>
 
                     <!-- Longitude -->
@@ -237,7 +237,7 @@
                             Longitude
                         </label>
                         <input type="text" name="longitude" id="longitude" value="{{ old('longitude', $restaurant->longitude) }}" required
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] focus:border-[#C25A2A] outline-none transition bg-gray-50/50 focus:bg-white">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] focus:border-[#D9582B] outline-none transition bg-gray-50/50 focus:bg-white">
                     </div>
                 </div>
             </div>
@@ -245,7 +245,7 @@
             <!-- 3. OPERATING HOURS & DELIVERY OPTIONS CARD -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
                 <div class="flex items-center gap-3 pb-5 mb-6 border-b border-gray-100">
-                    <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#C25A2A] flex items-center justify-center font-bold">
+                    <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#D9582B] flex items-center justify-center font-bold">
                         🕒
                     </div>
                     <div>
@@ -264,7 +264,7 @@
                             <p class="text-xs text-gray-500 mt-0.5">Specify custom opening & closing times for each day of the week</p>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <button type="button" onclick="copyMondayToWeekdays()" class="px-3 py-1.5 text-xs font-semibold text-[#C25A2A] bg-orange-50 hover:bg-orange-100 rounded-lg border border-orange-200 transition">
+                            <button type="button" onclick="copyMondayToWeekdays()" class="px-3 py-1.5 text-xs font-semibold text-[#D9582B] bg-orange-50 hover:bg-orange-100 rounded-lg border border-orange-200 transition">
                                 Copy Mon &rarr; Mon-Fri
                             </button>
                             <button type="button" onclick="copyMondayToAll()" class="px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg border border-gray-200 transition">
@@ -300,7 +300,7 @@
                                     <input type="checkbox" name="opening_hours[{{ $day }}][enabled]" value="1" id="day_check_{{ strtolower($day) }}"
                                         {{ $isEnabled ? 'checked' : '' }}
                                         onchange="toggleDayRow('{{ strtolower($day) }}')"
-                                        class="w-4 h-4 text-[#C25A2A] rounded border-gray-300 focus:ring-[#C25A2A] cursor-pointer">
+                                        class="w-4 h-4 text-[#D9582B] rounded border-gray-300 focus:ring-[#D9582B] cursor-pointer">
                                     <label for="day_check_{{ strtolower($day) }}" class="text-sm font-bold text-gray-800 cursor-pointer select-none">
                                         {{ $day }}
                                     </label>
@@ -310,13 +310,13 @@
                                     <div class="flex-1">
                                         <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Opens At</label>
                                         <input type="time" name="opening_hours[{{ $day }}][open]" value="{{ old('opening_hours.'.$day.'.open', $openVal) }}" id="open_time_{{ strtolower($day) }}"
-                                            class="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
+                                            class="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
                                     </div>
                                     <span class="text-gray-400 font-bold text-xs mt-4">to</span>
                                     <div class="flex-1">
                                         <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Closes At</label>
                                         <input type="time" name="opening_hours[{{ $day }}][close]" value="{{ old('opening_hours.'.$day.'.close', $closeVal) }}" id="close_time_{{ strtolower($day) }}"
-                                            class="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
+                                            class="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
                                     </div>
                                 </div>
 
@@ -383,7 +383,7 @@
                             <label class="block text-xs font-bold text-gray-600 mb-1.5">
                                 🍽️ Dine In
                             </label>
-                            <select name="dine_in" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
+                            <select name="dine_in" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
                                 <option value="1" {{ $restaurant->dine_in ? 'selected' : '' }}>Enable</option>
                                 <option value="0" {{ !$restaurant->dine_in ? 'selected' : '' }}>Disable</option>
                             </select>
@@ -393,7 +393,7 @@
                             <label class="block text-xs font-bold text-gray-600 mb-1.5">
                                 🪑 Table Booking
                             </label>
-                            <select name="table_book" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
+                            <select name="table_book" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
                                 <option value="1" {{ $restaurant->table_book ? 'selected' : '' }}>Enable</option>
                                 <option value="0" {{ !$restaurant->table_book ? 'selected' : '' }}>Disable</option>
                             </select>
@@ -403,7 +403,7 @@
                             <label class="block text-xs font-bold text-gray-600 mb-1.5">
                                 🚚 Home Delivery
                             </label>
-                            <select name="home_delivery" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
+                            <select name="home_delivery" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
                                 <option value="1" {{ $restaurant->home_delivery ? 'selected' : '' }}>Enable</option>
                                 <option value="0" {{ !$restaurant->home_delivery ? 'selected' : '' }}>Disable</option>
                             </select>
@@ -413,7 +413,7 @@
                             <label class="block text-xs font-bold text-gray-600 mb-1.5">
                                 ⚡ ASAP Delivery
                             </label>
-                            <select name="allow_asap" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
+                            <select name="allow_asap" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
                                 <option value="1" {{ ($restaurant->allow_asap ?? true) ? 'selected' : '' }}>Enable</option>
                                 <option value="0" {{ !($restaurant->allow_asap ?? true) ? 'selected' : '' }}>Disable</option>
                             </select>
@@ -423,7 +423,7 @@
                             <label class="block text-xs font-bold text-gray-600 mb-1.5">
                                 📅 Schedule Delivery
                             </label>
-                            <select name="allow_schedule" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
+                            <select name="allow_schedule" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
                                 <option value="1" {{ ($restaurant->allow_schedule ?? true) ? 'selected' : '' }}>Enable</option>
                                 <option value="0" {{ !($restaurant->allow_schedule ?? true) ? 'selected' : '' }}>Disable</option>
                             </select>
@@ -438,7 +438,7 @@
                             <label class="block text-xs font-bold text-gray-600 mb-1.5">
                                 Select Ringtone Sound
                             </label>
-                            <select name="notification_sound" id="notification_sound_select" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
+                            <select name="notification_sound" id="notification_sound_select" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
                                 <option value="hyst_notification.mp3" {{ ($restaurant->notification_sound ?? 'hyst_notification.mp3') == 'hyst_notification.mp3' ? 'selected' : '' }}>Default Chime 🔔</option>
                                 <option value="hyst_voice.mp3" {{ ($restaurant->notification_sound ?? '') == 'hyst_voice.mp3' ? 'selected' : '' }}>HYST Voice ("HYST Notification") 🗣️</option>
                                 <option value="hyst_voice_order.mp3" {{ ($restaurant->notification_sound ?? '') == 'hyst_voice_order.mp3' ? 'selected' : '' }}>HYST Voice ("New Order Received") 📢</option>
@@ -448,7 +448,7 @@
                             </select>
                         </div>
                         <div class="flex flex-wrap sm:flex-nowrap gap-2 lg:col-span-2">
-                            <button type="button" onclick="previewRingtoneSound()" class="w-full sm:w-auto px-4 py-3 bg-gray-900 hover:bg-[#C25A2A] text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
+                            <button type="button" onclick="previewRingtoneSound()" class="w-full sm:w-auto px-4 py-3 bg-gray-900 hover:bg-[#D9582B] text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
                                 <span>▶</span> Test & Preview
                             </button>
                             
@@ -526,7 +526,7 @@
             <!-- 4. MEDIA & HYGIENE CERTIFICATION CARD -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
                 <div class="flex items-center gap-3 pb-5 mb-6 border-b border-gray-100">
-                    <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#C25A2A] flex items-center justify-center font-bold">
+                    <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#D9582B] flex items-center justify-center font-bold">
                         🛡️
                     </div>
                     <div>
@@ -548,7 +548,7 @@
                             </div>
                         @endif
                         <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp"
-                            class="w-full text-xs text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-orange-50 file:text-[#C25A2A] hover:file:bg-orange-100 border border-gray-200 rounded-xl p-2 cursor-pointer">
+                            class="w-full text-xs text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-orange-50 file:text-[#D9582B] hover:file:bg-orange-100 border border-gray-200 rounded-xl p-2 cursor-pointer">
                     </div>
 
                     <!-- Hygiene Rating & Certificate -->
@@ -559,20 +559,20 @@
                             </label>
                             <input type="number" name="hygiene_rating" step="0.1" min="0" max="5"
                                 value="{{ old('hygiene_rating', $restaurant->hygiene_rating) }}"
-                                class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
+                                class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2 flex items-center justify-between">
                                 <span>Hygiene Certificate</span>
                                 @if($restaurant->hygiene_certificate)
-                                    <a href="{{ asset($restaurant->hygiene_certificate) }}" class="text-xs text-[#C25A2A] hover:underline font-semibold" target="_blank">
+                                    <a href="{{ asset($restaurant->hygiene_certificate) }}" class="text-xs text-[#D9582B] hover:underline font-semibold" target="_blank">
                                         View Current File 📄
                                     </a>
                                 @endif
                             </label>
                             <input type="file" name="hygiene_certificate" accept=".pdf,.jpg,.jpeg,.png"
-                                class="w-full text-xs text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-orange-50 file:text-[#C25A2A] hover:file:bg-orange-100 border border-gray-200 rounded-xl p-2 cursor-pointer">
+                                class="w-full text-xs text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-orange-50 file:text-[#D9582B] hover:file:bg-orange-100 border border-gray-200 rounded-xl p-2 cursor-pointer">
                         </div>
                     </div>
                 </div>
@@ -580,7 +580,7 @@
 
             <!-- Submit Button -->
             <div class="flex justify-end pt-2">
-                <button type="submit" class="w-full md:w-auto bg-[#C25A2A] hover:bg-[#A84B22] text-white font-bold text-base px-10 py-4 rounded-xl shadow-lg hover:shadow-xl transition transform active:scale-95 flex items-center justify-center gap-2">
+                <button type="submit" class="w-full md:w-auto bg-[#D9582B] hover:bg-[#B8431B] text-white font-bold text-base px-10 py-4 rounded-xl shadow-lg hover:shadow-xl transition transform active:scale-95 flex items-center justify-center gap-2">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
                     Update Profile
                 </button>
@@ -612,7 +612,7 @@
                             name="current_password"
                             required
                             placeholder="••••••••"
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none @error('current_password') border-red-500 @enderror">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none @error('current_password') border-red-500 @enderror">
                         @error('current_password')
                             <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
                         @enderror
@@ -627,7 +627,7 @@
                             name="new_password"
                             required
                             placeholder="Min. 8 characters"
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none @error('new_password') border-red-500 @enderror">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none @error('new_password') border-red-500 @enderror">
                         @error('new_password')
                             <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
                         @enderror
@@ -642,7 +642,7 @@
                             name="new_password_confirmation"
                             required
                             placeholder="Re-enter password"
-                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none">
                     </div>
                 </div>
 
