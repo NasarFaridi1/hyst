@@ -2,339 +2,467 @@
 @php
     $isAdmin = auth()->check() &&
         in_array(auth()->user()->role, ['super_admin', 'restaurant_admin']);
-    $isRestaurant = auth()->check() && auth()->user()->role == 'restaurant_admin';
-    $isSuperAdmin = auth()->check() && auth()->user()->role == 'super_admin';
-    session(['login_redirect' => request()->getRequestUri()]);
-    $cartCount = collect(session('cart', []))->sum('quantity');
-    $currentLocationLabel = session('user_postcode', 'Hounslow, London TW3');
+    $isRestaurant = auth()->check() && auth()->user()->role == 'restaurant_admin'; 
+    $isSuperAdmin = auth()->check() && auth()->user()->role == 'super_admin';   
 @endphp
+@php
+    session([
+        'login_redirect' => request()->getRequestUri()
+    ]);
+@endphp
+<header style="background:rgba(245, 240, 232, 0.95); box-shadow:0 1px 0 #F0F0EC; position:sticky; top:0; z-index:100;">
+    <div style=" margin:0 auto; padding:0 24px;" class="mx-auto max-w-7xl">
+        <div style="display:flex; align-items:center; justify-content:space-between; height:68px;">
 
-<style>
-    .hd {
-        position: sticky;
-        top: env(safe-area-inset-top, 0px);
-        z-index: 100;
-        background: var(--white, #FFFFFF);
-        border-bottom: 1px solid var(--line, #E8DFD2);
-    }
-    .hd .w {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        height: 68px;
-    }
-    .hl {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        min-width: 0;
-    }
-    .loc {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        border: 1px solid var(--line, #E8DFD2);
-        background: var(--bg, #FAF6EF);
-        border-radius: 8px;
-        padding: 6px 12px;
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--ink, #1A1411);
-        text-decoration: none;
-        white-space: nowrap;
-        cursor: pointer;
-        transition: border-color 0.15s;
-    }
-    .loc:hover {
-        border-color: var(--brand, #D9582B);
-    }
-    .loc svg {
-        color: var(--brand, #D9582B);
-    }
-    .hd-nav {
-        display: flex;
-        gap: 28px;
-        font-size: 14px;
-        font-weight: 500;
-        color: var(--ink, #1A1411);
-    }
-    .hd-nav a {
-        color: inherit;
-        text-decoration: none;
-        transition: color 0.15s;
-        white-space: nowrap;
-    }
-    .hd-nav a.on {
-        color: var(--brand, #D9582B);
-        font-weight: 700;
-    }
-    .hd-nav a:hover {
-        color: var(--brand, #D9582B);
-    }
-    .ha {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 14px;
-        font-weight: 600;
-    }
-    .ha .pb {
-        color: var(--ink2, #4A403A);
-        background: none;
-        border: none;
-        font: 600 14px var(--font, 'Plus Jakarta Sans', sans-serif);
-        cursor: pointer;
-        padding: 6px 8px;
-        white-space: nowrap;
-        transition: color 0.15s;
-    }
-    .ha .pb:hover {
-        color: var(--brand, #D9582B);
-    }
-    .hd-menu-btn {
-        display: none;
-        border: 1px solid var(--line, #E8DFD2);
-        background: var(--white, #FFFFFF);
-        color: var(--ink, #1A1411);
-        border-radius: 10px;
-        padding: 9px;
-        cursor: pointer;
-        align-items: center;
-        justify-content: center;
-    }
-    .hd-user-btn {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--bg, #FAF6EF);
-        border: 1px solid var(--line, #E8DFD2);
-        padding: 5px 12px 5px 6px;
-        border-radius: 10px;
-        cursor: pointer;
-        transition: border-color 0.15s;
-    }
-    .hd-user-btn:hover {
-        border-color: var(--brand, #D9582B);
-    }
-    .hd-user-drop {
-        display: none;
-        position: absolute;
-        right: 0;
-        top: calc(100% + 8px);
-        width: 220px;
-        background: var(--white, #FFFFFF);
-        border-radius: 16px;
-        box-shadow: 0 16px 40px rgba(26, 20, 17, 0.14);
-        overflow: hidden;
-        z-index: 200;
-        border: 1px solid var(--line, #E8DFD2);
-    }
-    .hd-user-drop a {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 16px;
-        text-decoration: none;
-        color: var(--ink, #1A1411);
-        font-size: 13px;
-        font-weight: 600;
-        transition: background 0.15s;
-    }
-    .hd-user-drop a:hover {
-        background: var(--bg, #FAF6EF);
-        color: var(--brand, #D9582B);
-    }
-    .hd-mobile-menu {
-        display: none;
-        background: var(--white, #FFFFFF);
-        border-top: 1px solid var(--line, #E8DFD2);
-        padding: 12px 16px 20px;
-    }
-    .hd-mobile-menu.active {
-        display: block;
-    }
-    .hd-mobile-menu a,
-    .hd-mobile-menu button.mob-link {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 4px;
-        text-decoration: none;
-        color: var(--ink, #1A1411);
-        border-bottom: 1px solid var(--line, #E8DFD2);
-        font-weight: 600;
-        font-size: 14px;
-        background: none;
-        border-left: 0;
-        border-right: 0;
-        border-top: 0;
-        width: 100%;
-        text-align: left;
-        cursor: pointer;
-        font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
-    }
-    .hd-mobile-menu a:last-child {
-        border-bottom: none;
-    }
-    @media (max-width: 1100px) {
-        .hd-nav { display: none; }
-        .hd-menu-btn { display: inline-flex; }
-    }
-    @media (max-width: 760px) {
-        .ha .pb, .ha .si, .loc, .ha .hd-user-wrap { display: none; }
-    }
-</style>
-
-<header class="hd">
-    <div class="w">
-        <div class="hl">
-            <a class="lg" href="{{ url('/') }}" aria-label="HYST Home">
-                <svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="#fff" stroke="#fff"/></svg>
-                HYST
-            </a>
-            <a href="{{ url('/locations/hounslow') }}" class="loc" title="Browse local restaurants">
-                <svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>{{ $currentLocationLabel }}</span>
-            </a>
-        </div>
-
-        <nav class="hd-nav" aria-label="Main">
-            <a class="{{ request()->is('/') ? 'on' : '' }}" href="{{ url('/') }}">Home</a>
-            <a class="{{ request()->is('restaurants*') ? 'on' : '' }}" href="{{ url('/restaurants') }}">Explore Restaurants</a>
-            <a class="{{ request()->is('cuisine*') ? 'on' : '' }}" href="{{ url('/cuisine') }}">Cuisines</a>
-            <a class="{{ request()->is('community*') ? 'on' : '' }}" href="{{ route('front.community.index') }}">Foodie Circle</a>
-        </nav>
-
-        <div class="ha">
-            <button type="button" class="pb" onclick="openPartnerModal()">Become a Partner</button>
-
-            @guest
-                <a class="btn btn-o btn-s si" href="{{ route('login') }}">Sign In</a>
-            @endguest
-
-            @auth
-                <div class="hd-user-wrap" style="position:relative;" id="userDropdownWrapper">
-                    <button type="button" class="hd-user-btn" onclick="toggleUserDropdown(event)">
-                        <div class="avatar" style="width:30px; height:30px; font-size:13px;">
-                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                        </div>
-                        <span style="font-size:13px; font-weight:700; color:var(--ink); max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-                            {{ auth()->user()->name }}
-                        </span>
-                        <svg class="i" viewBox="0 0 24 24" style="width:14px; height:14px; color:var(--mute);"><path d="m6 9 6 6 6-6"/></svg>
-                    </button>
-
-                    <div id="userDropdown" class="hd-user-drop">
-                        @if($isSuperAdmin)
-                            <a href="/admin/dashboard">
-                                <i data-lucide="layout-dashboard" style="width:15px; height:15px; color:var(--brand);"></i> Admin Dashboard
-                            </a>
-                        @endif
-                        @if($isRestaurant)
-                            <a href="/restaurant/dashboard">
-                                <i data-lucide="layout-dashboard" style="width:15px; height:15px; color:var(--brand);"></i> Restaurant Dashboard
-                            </a>
-                        @endif
-                        @if(!$isAdmin)
-                            <a href="/dashboard">
-                                <i data-lucide="layout-dashboard" style="width:15px; height:15px; color:var(--brand);"></i> Dashboard
-                            </a>
-                            <a href="/profile">
-                                <i data-lucide="user" style="width:15px; height:15px; color:var(--brand);"></i> My Profile
-                            </a>
-                            <a href="/my-orders">
-                                <i data-lucide="package" style="width:15px; height:15px; color:var(--brand);"></i> My Orders
-                            </a>
-                            <a href="{{ route('favorite.restaurants') }}">
-                                <i data-lucide="heart" style="width:15px; height:15px; color:var(--brand);"></i> Favorite Restaurants
-                            </a>
-                            <a href="/cart">
-                                <i data-lucide="shopping-cart" style="width:15px; height:15px; color:var(--brand);"></i> Cart
-                                <span style="margin-left:auto; background:var(--brand); color:#fff; border-radius:999px; font-size:11px; padding:1px 7px;">{{ $cartCount }}</span>
-                            </a>
-                        @endif
-                        <div style="border-top:1px solid var(--line);"></div>
-                        <form method="POST" action="/logout">
-                            @csrf
-                            <button type="submit" style="display:flex; align-items:center; gap:10px; padding:12px 16px; width:100%; background:none; border:none; cursor:pointer; font-size:13px; font-weight:700; color:var(--brand); font-family:var(--font);">
-                                <i data-lucide="log-out" style="width:15px; height:15px;"></i> Logout
-                            </button>
-                        </form>
-                    </div>
+            <!-- LOGO -->
+            <a href="/" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+                <div
+                    style="width:38px; height:38px; background:#C25A2A; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <i data-lucide="utensils" style="color:#fff; width:20px; height:20px;"></i>
                 </div>
-            @endauth
+                <span
+                    style="font-family:'Poppins',sans-serif; font-weight:800; font-size:20px; color:#0D0D0D; letter-spacing:-.3px;">
+                    HYST
+                </span>
+            </a>
 
-            @if(!$isAdmin)
-                <a class="btn btn-p btn-s" href="{{ url('/cart') }}">
-                    <svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
-                    Cart (<span id="cartCount">{{ $cartCount }}</span>)
+            <!-- DESKTOP NAV -->
+            <nav class="desktop-nav" style="align-items:center; gap:4px;">
+                <a href="/"
+                    style="padding:8px 15px; border-radius:10px; font-weight:500; font-size:14px; color:#0D0D0D; text-decoration:none; transition:background .18s;"
+                    onmouseover="this.style.background='#F5F5F0'"
+                    onmouseout="this.style.background='transparent'">Home</a>
+
+                <a href="{{ route('front.community.index') }}"
+                    style="padding:8px 15px; border-radius:10px; font-weight:600; font-size:14px; color:#C25A2A; text-decoration:none; display:flex; align-items:center; gap:6px; transition:background .18s;"
+                    onmouseover="this.style.background='#F5F5F0'"
+                    onmouseout="this.style.background='transparent'">
+                    <i data-lucide="users" style="width:16px; height:16px;"></i> Foodie Circle
                 </a>
-            @endif
 
-            <button class="hd-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Open menu">
-                <svg class="i" viewBox="0 0 24 24" style="width:20px; height:20px"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-            </button>
+                {{-- <a href="/restaurants"
+                    style="padding:8px 15px; border-radius:10px; font-weight:500; font-size:14px; color:#0D0D0D; text-decoration:none; display:flex; align-items:center; gap:6px; transition:background .18s;"
+                    onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='transparent'">
+                    <i data-lucide="utensils" style="width:16px; height:16px;"></i> Restaurants
+                </a> --}}
+
+                {{-- <a href="/cuisine"
+                    style="padding:8px 15px; border-radius:10px; font-weight:500; font-size:14px; color:#0D0D0D; text-decoration:none; display:flex; align-items:center; gap:6px; transition:background .18s;"
+                    onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='transparent'">
+                    <i data-lucide="grid" style="width:16px; height:16px;"></i> Cuisines
+                </a> --}}
+
+                {{-- <a href="/locations/hounslow"
+                    style="padding:8px 15px; border-radius:10px; font-weight:500; font-size:14px; color:#0D0D0D; text-decoration:none; display:flex; align-items:center; gap:6px; transition:background .18s;"
+                    onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='transparent'">
+                    <i data-lucide="map-pin" style="width:16px; height:16px;"></i> Hounslow
+                </a> --}}
+
+
+
+
+                @auth
+                @if(!$isAdmin)
+                    <a href="/cart"
+                        
+                        style="padding:8px 15px; border-radius:10px; font-weight:500; font-size:14px; color:#0D0D0D; text-decoration:none; display:flex; align-items:center; gap:6px; transition:background .18s;"
+                        onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='transparent'">
+                        <i data-lucide="shopping-cart" style="width:16px; height:16px;"></i> Cart
+                        <span id="cartCount" style="
+                        background:#C25A2A;
+                        color:white;
+                        padding:2px 8px;
+                        border-radius:20px;
+                        font-size:12px;
+                        margin-left:5px;
+                        ">
+
+                            {{ collect(session('cart', []))->sum('quantity') }}
+
+                        </span>
+                    </a>
+                    <a href="/my-orders"
+                        style="padding:8px 15px; border-radius:10px; font-weight:500; font-size:14px; color:#0D0D0D; text-decoration:none; display:flex; align-items:center; gap:6px; transition:background .18s;"
+                        onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='transparent'">
+                        <i data-lucide="package" style="width:16px; height:16px;"></i> Orders
+                    </a>
+
+                @endif
+
+
+                    <!-- USER DROPDOWN -->
+                    <div style="position:relative;" id="userDropdownWrapper">
+
+                        <button
+                            onclick="toggleUserDropdown(event)"
+                            style="display:flex; align-items:center; gap:9px; background:#F5F5F0; border:none; padding:7px 13px 7px 7px; border-radius:12px; cursor:pointer; transition:background .18s;"
+                            onmouseover="this.style.background='#EBEBEB'"
+                            onmouseout="this.style.background='#F5F5F0'">
+
+                            <div class="avatar" style="width:34px; height:34px; font-size:14px;">
+                                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                            </div>
+
+                            <div style="text-align:left;">
+                                <p style="font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; margin:0; line-height:1.3;">
+                                    {{ auth()->user()->name }}
+                                </p>
+
+                                <p style="font-size:10px; color:#6B7280; margin:0; text-transform:capitalize;">
+                                    {{ auth()->user()->role }}
+                                </p>
+                            </div>
+
+                            <i data-lucide="chevron-down" style="width:14px; height:14px; color:#6B7280;"></i>
+                        </button>
+
+                        
+
+                
+
+                            <div id="userDropdown"
+                                style="display:none; position:absolute; right:0; top:100%; margin-top:8px; width:210px; background:#fff; border-radius:16px; box-shadow:0 16px 48px rgba(0,0,0,.14); overflow:hidden; z-index:200; border:1px solid #F0F0EC;">
+                            
+                            @if($isSuperAdmin)    
+                            <a href="/admin/dashboard"
+                                style="display:flex; align-items:center; gap:10px; padding:13px 17px; text-decoration:none; color:#0D0D0D; font-size:13px; font-weight:500; transition:background .15s;"
+                                onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='#fff'">
+                                <i data-lucide="layout-dashboard" style="width:15px; height:15px; color:#C25A2A;"></i>
+                                Dashboard
+                            </a>
+                            @endif
+                            @if($isRestaurant)    
+                            <a href="/restaurant/dashboard"
+                                style="display:flex; align-items:center; gap:10px; padding:13px 17px; text-decoration:none; color:#0D0D0D; font-size:13px; font-weight:500; transition:background .15s;"
+                                onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='#fff'">
+                                <i data-lucide="layout-dashboard" style="width:15px; height:15px; color:#C25A2A;"></i>
+                                Dashboard
+                            </a>
+                            @endif
+                            @if(!$isAdmin)    
+                            <a href="/dashboard"
+                                style="display:flex; align-items:center; gap:10px; padding:13px 17px; text-decoration:none; color:#0D0D0D; font-size:13px; font-weight:500; transition:background .15s;"
+                                onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='#fff'">
+                                <i data-lucide="layout-dashboard" style="width:15px; height:15px; color:#C25A2A;"></i>
+                                Dashboard
+                            </a>
+                            
+                            <a href="/profile"
+                                style="display:flex; align-items:center; gap:10px; padding:13px 17px; text-decoration:none; color:#0D0D0D; font-size:13px; font-weight:500; transition:background .15s;"
+                                onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='#fff'">
+                                <i data-lucide="user" style="width:15px; height:15px; color:#C25A2A;"></i> My Profile
+                            </a>
+                            <a href="/my-orders"
+                                style="display:flex; align-items:center; gap:10px; padding:13px 17px; text-decoration:none; color:#0D0D0D; font-size:13px; font-weight:500; transition:background .15s;"
+                                onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='#fff'">
+                                <i data-lucide="package" style="width:15px; height:15px; color:#C25A2A;"></i> My Orders
+                            </a>
+                            <a href="{{ route('favorite.restaurants') }}"
+                                 style="display:flex; align-items:center; gap:10px; padding:13px 17px; text-decoration:none; color:#0D0D0D; font-size:13px; font-weight:500; transition:background .15s;"
+                                onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='#fff'">
+                                <i data-lucide="heart" style="width:15px; height:15px; color:#C25A2A;"></i>
+                                Favorite Restaurants
+                            </a>
+
+                            <a href="/cart"
+                                style="
+                                    display:flex;
+                                    align-items:center;
+                                    gap:10px;
+                                    padding:13px 17px;
+                                    text-decoration:none;
+                                    color:#0D0D0D;
+                                    font-size:13px;
+                                    font-weight:500;
+                                    transition:background .15s;
+                                "
+                                onmouseover="this.style.background='#F5F5F0'"
+                                onmouseout="this.style.background='#fff'">
+
+                                <i data-lucide="shopping-cart"
+                                    style="width:15px; height:15px; color:#C25A2A;">
+                                </i>
+
+                                <span>Cart</span>
+
+                                <span id="cartCount"
+                                    style="
+                                        background:#C25A2A;
+                                        color:white;
+                                        min-width:20px;
+                                        height:20px;
+                                        border-radius:999px;
+                                        display:flex;
+                                        align-items:center;
+                                        justify-content:center;
+                                        font-size:11px;
+                                        font-weight:700;
+                                        margin-left:auto;
+                                        padding:0 6px;
+                                    ">
+
+                                    {{ collect(session('cart', []))->sum('quantity') }}
+
+
+                                </span>
+
+                            </a>
+                            @endif
+                            <div style="border-top:1px solid #F0F0EC; margin:4px 0;"></div>
+                            <form method="POST" action="/logout">
+                                @csrf
+                                <button
+                                    style="display:flex; align-items:center; gap:10px; padding:13px 17px; width:100%; background:none; border:none; cursor:pointer; font-size:13px; font-weight:600; color:#C25A2A; transition:background .15s; font-family:'Poppins',sans-serif;"
+                                    onmouseover="this.style.background='#FFF0EC'"
+                                    onmouseout="this.style.background='transparent'">
+                                    <i data-lucide="log-out" style="width:15px; height:15px;"></i> Logout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <button onclick="openPartnerModal()" type="button"
+                        style="padding:8px 15px; border-radius:10px; font-weight:600; font-size:14px; color:#C25A2A; background:#FFF5F0; border:1px solid #FCD9C8; cursor:pointer; display:flex; align-items:center; gap:6px; transition:all .18s; font-family:'Poppins',sans-serif; margin-left:6px;"
+                        onmouseover="this.style.background='#C25A2A'; this.style.color='#ffffff';"
+                        onmouseout="this.style.background='#FFF5F0'; this.style.color='#C25A2A';">
+                        <i data-lucide="handshake" style="width:16px; height:16px;"></i> Become a partner
+                    </button>
+                @endauth
+
+                @guest
+                    <a href="/cart"
+                        
+                        style="padding:8px 15px; border-radius:10px; font-weight:500; font-size:14px; color:#0D0D0D; text-decoration:none; display:flex; align-items:center; gap:6px; transition:background .18s;"
+                        onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='transparent'">
+                        <i data-lucide="shopping-cart" style="width:16px; height:16px;"></i> Cart
+                        <span id="cartCount" style="
+                        background:#C25A2A;
+                        color:white;
+                        padding:2px 8px;
+                        border-radius:20px;
+                        font-size:12px;
+                        margin-left:5px;
+                        ">
+
+                            {{ collect(session('cart', []))->sum('quantity') }}
+
+                        </span>
+                    </a>
+                        
+                    <a href="{{ route('login') }}" class="btn-black"
+                        style="padding:9px 18px; font-size:13px; margin-left:4px; display:flex; align-items:center; gap:7px; text-decoration:none;">
+                        <i data-lucide="log-in" style="width:15px; height:15px;"></i> Login/Register
+                    </a>
+
+                    <button onclick="openPartnerModal()" type="button"
+                        style="padding:8px 15px; border-radius:10px; font-weight:600; font-size:14px; color:#C25A2A; background:#FFF5F0; border:1px solid #FCD9C8; cursor:pointer; display:flex; align-items:center; gap:6px; transition:all .18s; font-family:'Poppins',sans-serif; margin-left:6px;"
+                        onmouseover="this.style.background='#C25A2A'; this.style.color='#ffffff';"
+                        onmouseout="this.style.background='#FFF5F0'; this.style.color='#C25A2A';">
+                        <i data-lucide="handshake" style="width:16px; height:16px;"></i> Become a partner
+                    </button>
+                @endguest
+            </nav>
+
+            @php
+                $cartCount = collect(session('cart', []))->sum('quantity');
+            @endphp
+            <style>
+                .mob-nav-item svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+                .mob-nav-item.active { color: #E63946; }
+                .mob-nav-item .mob-dot {
+                    width: 5px; height: 5px;
+                    border-radius: 50%;
+                    background: #E63946;
+                    display: none;
+                }
+                .mobile-toggle-nav {
+                    display: none;
+                }
+
+                .mob-nav-item {
+                    display: none;
+                }
+                @media(max-width:992px) {
+                    .mobile-toggle-nav {
+                        display: flex !important;
+                        align-items:center; gap:4px;
+                    }
+                    .mob-nav-item {
+                        display: flex;
+                        align-items:center; gap:4px;
+                    }
+                }
+            </style>
+
+            <!-- MOBILE TOGGLE -->
+            <div class="mobile-toggle-nav">
+                <a href="/cart" class="mob-nav-item {{ request()->is('cart') ? 'active' : '' }}">
+    
+                    <span style="position:relative; display:inline-block;">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 001.98 1.61h9.72a2 2 0 001.95-1.56L23 6H6"/>
+                        </svg>
+
+                        <span id="mobileToggleCartCount" class="cart-count-badge"
+                            style="
+                                position:absolute;
+                                top:-8px;
+                                right:-10px;
+                                min-width:18px;
+                                height:18px;
+                                background:#C25A2A;
+                                color:#fff;
+                                border-radius:50%;
+                                display: {{ $cartCount > 0 ? 'flex' : 'none' }};
+                                align-items:center;
+                                justify-content:center;
+                                font-size:10px;
+                                font-weight:700;
+                                line-height:1;
+                                padding:0 4px;
+                                border:2px solid #fff;
+                            ">
+                            {{ $cartCount }}
+                        </span>
+                    </span>
+
+                </a>
+                <button class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="Menu">
+                    <i data-lucide="menu" style="width:22px; height:22px;"></i>
+                </button>
+            </div>
         </div>
     </div>
 
     <!-- MOBILE MENU -->
-    <div class="hd-mobile-menu" id="mobileMenu">
-        <a href="{{ url('/') }}">Home</a>
-        <a href="{{ url('/restaurants') }}">Explore Restaurants</a>
-        <a href="{{ url('/cuisine') }}">Cuisines</a>
-        <a href="{{ route('front.community.index') }}">Foodie Circle</a>
+    <div class="mobile-menu" id="mobileMenu">
+        {{-- <a href="/"><i data-lucide="home" style="width:18px; height:18px; color:#C25A2A;"></i> Home</a> --}}
+        {{-- <a href="/restaurants"><i data-lucide="package" style="width:18px; height:18px; color:#C25A2A;"></i>
+            Restaurants</a> --}}
 
         @auth
-            @if($isSuperAdmin)
-                <a href="/admin/dashboard">Admin Dashboard</a>
+            @if($isSuperAdmin)    
+                <a href="/admin/dashboard"
+                    style="display:flex; align-items:center; gap:10px; padding:13px 17px; text-decoration:none; color:#0D0D0D; font-size:13px; font-weight:500; transition:background .15s;"
+                    onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='#fff'">
+                    <i data-lucide="layout-dashboard" style="width:15px; height:15px; color:#C25A2A;"></i>
+                    Dashboard
+                </a>
             @endif
-            @if($isRestaurant)
-                <a href="/restaurant/dashboard">Restaurant Dashboard</a>
+            @if($isRestaurant)    
+                <a href="/restaurant/dashboard"
+                    style="display:flex; align-items:center; gap:10px; padding:13px 17px; text-decoration:none; color:#0D0D0D; font-size:13px; font-weight:500; transition:background .15s;"
+                    onmouseover="this.style.background='#F5F5F0'" onmouseout="this.style.background='#fff'">
+                    <i data-lucide="layout-dashboard" style="width:15px; height:15px; color:#C25A2A;"></i>
+                    Dashboard
+                </a>
             @endif
-            @if(!$isAdmin)
-                <a href="/dashboard">Dashboard</a>
-                <a href="/my-orders">My Orders</a>
-                <a href="{{ route('favorite.restaurants') }}">Favorite Restaurants</a>
-                <a href="/profile">My Profile</a>
-                <a href="/cart">Cart (<span id="mobileCartCount">{{ $cartCount }}</span>)</a>
-            @endif
-            <form method="POST" action="/logout">
-                @csrf
-                <button type="submit" class="mob-link" style="color:var(--brand);">Logout</button>
-            </form>
+
+            @if(!$isSuperAdmin && !$isRestaurant)
+
+                    <a href="/cart" style="
+                        display:flex;
+                        align-items:center;
+                        gap:10px;
+                        position:relative;
+                        ">
+
+                        <i data-lucide="shopping-cart" style="
+                        width:18px;
+                        height:18px;
+                        color:#C25A2A;
+                        ">
+                        </i>
+
+                        Cart
+
+                        <span id="mobileCartCount" style="
+                        background:#C25A2A;
+                        color:#fff;
+                        min-width:22px;
+                        height:22px;
+                        padding:0 7px;
+                        border-radius:999px;
+
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+
+                        font-size:11px;
+                        font-weight:700;
+                        margin-left:auto;
+                        ">
+
+                            {{ collect(session('cart', []))->sum('quantity') }}
+
+                        </span>
+
+                    </a>
+                    <a href="/my-orders"><i data-lucide="package" style="width:18px; height:18px; color:#C25A2A;"></i> My Orders</a>
+                    <a href="/dashboard"><i data-lucide="layout-dashboard" style="width:18px; height:18px; color:#C25A2A;"></i>
+                        Dashboard</a>
+                    <a href="/profile"><i data-lucide="user" style="width:18px; height:18px; color:#C25A2A;"></i> My Profile</a>
+                    {{-- <a href="https://business.hyst.uk/"><i data-lucide="building-2" style="width:18px; height:18px; color:#C25A2A;"></i>Main Website</a>
+                    <a href="{{ route('front.banners.index') }}"><i data-lucide="building-2" style="width:18px; height:18px; color:#C25A2A;"></i>Business</a> --}}
+
+
+                    <form method="POST" action="/logout" style="border-bottom:none;">
+                        @csrf
+                        <button
+                            style="display:flex; align-items:center; gap:10px; width:100%; background:none; border:none; padding:13px 0; font-size:14px; font-weight:600; color:#C25A2A; cursor:pointer; font-family:'Poppins',sans-serif; border-bottom:none;">
+                            <i data-lucide="log-out" style="width:18px; height:18px;"></i> Logout
+                        </button>
+                    </form>
+            @endif        
         @endauth
 
         @guest
-            <a href="{{ route('login') }}" style="color:var(--brand);">Sign In / Register</a>
+            <a href="/login"><i data-lucide="log-in" style="width:18px; height:18px; color:#C25A2A;"></i> Login/Register</a>
         @endguest
 
-        <button type="button" class="mob-link" style="color:var(--brand); border-bottom:none;" onclick="openPartnerModal(); toggleMobileMenu();">
-            Become a Partner
+        <button onclick="openPartnerModal(); toggleMobileMenu();" type="button"
+            style="display:flex; align-items:center; gap:10px; width:100%; background:none; border:none; padding:13px 0; font-size:14px; font-weight:600; color:#C25A2A; cursor:pointer; font-family:'Poppins',sans-serif; text-align:left; border-top:1px solid #F0F0EC; margin-top:4px;">
+            <i data-lucide="handshake" style="width:18px; height:18px; color:#C25A2A;"></i> Become a partner
         </button>
     </div>
 </header>
 
+{{-- <script>
+    function toggleMobileMenu() {
+        document.getElementById('mobileMenu').classList.toggle('active');
+    }
+</script> --}}
+
 <script>
     function toggleMobileMenu() {
-        const menu = document.getElementById('mobileMenu');
-        if (menu) menu.classList.toggle('active');
+        document.getElementById('mobileMenu').classList.toggle('active');
     }
 
     function toggleUserDropdown(event) {
         event.stopPropagation();
+
         const dropdown = document.getElementById('userDropdown');
-        if (!dropdown) return;
-        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+
+        if (dropdown.style.display === 'block') {
+            dropdown.style.display = 'none';
+        } else {
+            dropdown.style.display = 'block';
+        }
     }
 
+    // Close dropdown when clicking outside
     document.addEventListener('click', function (event) {
+
         const wrapper = document.getElementById('userDropdownWrapper');
-        const dropdown = document.getElementById('userDropdown');
-        if (wrapper && dropdown && !wrapper.contains(event.target)) {
-            dropdown.style.display = 'none';
+
+        if (wrapper && !wrapper.contains(event.target)) {
+            document.getElementById('userDropdown').style.display = 'none';
         }
     });
+
+   
 </script>
 
 
@@ -369,7 +497,7 @@
         position: relative;
         animation: modalFadeIn 0.25s ease-out;
         margin: auto;           /* centres when scrollable */
-        font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
+        font-family: 'Poppins', sans-serif;
     }
     
     /* ── Header ── */
@@ -378,25 +506,25 @@
         align-items: center;
         justify-content: space-between;
         padding: 18px 20px;
-        border-bottom: 1px solid var(--line, #E8DFD2);
-        background: var(--bg, #FAF6EF);
+        border-bottom: 1px solid #F0F0EC;
+        background: #FAF9F6;
     }
     .pm-header h3 {
         font-size: 17px;
-        font-weight: 800;
-        color: var(--ink, #1A1411);
+        font-weight: 700;
+        color: #0D0D0D;
         margin: 0;
     }
     .pm-header p  {
         font-size: 12px;
-        color: var(--mute, #8A7F77);
+        color: #6B7280;
         margin: 2px 0 0;
     }
     .pm-close-btn {
         background: none;
         border: none;
         cursor: pointer;
-        color: #8A7F77;
+        color: #6B7280;
         padding: 6px;
         border-radius: 8px;
         display: flex;
@@ -405,7 +533,7 @@
         transition: color .15s, background .15s;
         flex-shrink: 0;
     }
-    .pm-close-btn:hover { color:#1A1411; background:#E8DFD2; }
+    .pm-close-btn:hover { color:#0D0D0D; background:#F0F0EC; }
     
     /* ── Body / form ── */
     .pm-body { padding: 20px; }
@@ -431,7 +559,7 @@
         border-radius: 12px;
         border: 2px solid #E5E7EB;
         background: #fff;
-        color: #4A403A;
+        color: #4B5563;
         font-weight: 600;
         font-size: 13px;
         cursor: pointer;
@@ -440,19 +568,19 @@
         align-items: center;
         gap: 6px;
         transition: all .18s;
-        font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
+        font-family: 'Poppins', sans-serif;
         line-height: 1.3;
         text-align: center;
     }
     .pm-type-btn.active {
-        border-color: var(--brand, #D9582B);
-        background: var(--brand-t, #FBE9E1);
-        color: var(--brand, #D9582B);
+        border-color: #C25A2A;
+        background: #FFF5F0;
+        color: #C25A2A;
     }
     .pm-type-btn:hover:not(.active) {
-        border-color: var(--brand, #D9582B);
-        background: var(--brand-t, #FBE9E1);
-        color: var(--brand, #D9582B);
+        border-color: #C25A2A;
+        background: #FFF5F0;
+        color: #C25A2A;
     }
     
     /* ── Field group ── */
@@ -461,7 +589,7 @@
         display: block;
         font-size: 11.5px;
         font-weight: 600;
-        color: #4A403A;
+        color: #374151;
         margin-bottom: 5px;
         letter-spacing: .04em;
     }
@@ -469,23 +597,23 @@
         width: 100%;
         padding: 10px 14px;
         border-radius: 10px;
-        border: 1px solid var(--line, #E8DFD2);
+        border: 1.5px solid #D1D5DB;
         font-size: 14px;
-        font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
+        font-family: 'Poppins', sans-serif;
         outline: none;
         box-sizing: border-box;
         transition: border-color .18s, background .18s;
-        background: var(--bg, #FAF6EF);
-        color: var(--ink, #1A1411);
+        background: #FDFAF7;
+        color: #0D0D0D;
     }
-    .pm-input::placeholder { color: var(--mute, #8A7F77); }
-    .pm-input:focus   { border-color: var(--brand, #D9582B); background: #fff; }
-    .pm-input.pm-ok   { border-color: var(--green, #1F7A4D); background: #F6FDF9; }
-    .pm-input.pm-err  { border-color: #B91C1C; background: #FFF8F8; }
+    .pm-input::placeholder { color: #BFBAB3; }
+    .pm-input:focus   { border-color: #C25A2A; background: #fff; }
+    .pm-input.pm-ok   { border-color: #2E9E6B; background: #F6FDF9; }
+    .pm-input.pm-err  { border-color: #E24B4A; background: #FFF8F8; }
     
     .pm-field-error {
         font-size: 11.5px;
-        color: #B91C1C;
+        color: #E24B4A;
         margin-top: 4px;
         display: none;
     }
@@ -495,20 +623,20 @@
         width: 100%;
         padding: 12px;
         border-radius: 12px;
-        background: var(--brand, #D9582B);
+        background: #C25A2A;
         color: #fff;
         border: none;
         font-size: 14px;
         font-weight: 700;
         cursor: pointer;
-        font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
+        font-family: 'Poppins', sans-serif;
         transition: background .18s, opacity .2s;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
     }
-    .pm-submit:hover:not(:disabled) { background: var(--brand-d, #B8431B); }
+    .pm-submit:hover:not(:disabled) { background: #A84B22; }
     .pm-submit:disabled {
         background: #D9C9BF;
         cursor: not-allowed;
@@ -519,10 +647,10 @@
     .pm-wa-wrap {
         margin-top: 14px;
         padding-top: 14px;
-        border-top: 1px solid #E8DFD2;
+        border-top: 1px solid #F0F0EC;
         text-align: center;
     }
-    .pm-wa-label { font-size: 12px; color: #8A7F77; margin: 0 0 9px; }
+    .pm-wa-label { font-size: 12px; color: #6B7280; margin: 0 0 9px; }
     .pm-wa-btn {
         width: 100%;
         display: flex;
@@ -538,7 +666,7 @@
         border: none;
         cursor: pointer;
         transition: background .18s;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         box-sizing: border-box;
     }
     .pm-wa-btn:hover { background: #20BA5A; }

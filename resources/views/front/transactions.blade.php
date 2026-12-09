@@ -3,13 +3,13 @@
 @section('content')
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 /* =============================================
    TRANSACTIONS PAGE — RESPONSIVE
    ============================================= */
 .txn-page {
-    background: #FAF6EF;
+    background: #FAF7F2;
     min-height: 100vh;
     padding: 40px 16px 100px;
 }
@@ -23,10 +23,10 @@
 }
 .mob-page-title {
     display: none;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 22px;
     font-weight: 800;
-    color: #1A1411;
+    color: #0D0D0D;
     margin-bottom: 16px;
     letter-spacing: -.3px;
 }
@@ -35,7 +35,7 @@
 .txn-card {
     background: #fff;
     border-radius: 22px;
-    border: 1px solid #E8DFD2;
+    border: 1px solid #F0F0EC;
     box-shadow: 0 2px 10px rgba(13,13,13,0.03);
     overflow: hidden;
 }
@@ -43,7 +43,7 @@
 /* HEADER */
 .txn-header {
     padding: 26px 28px;
-    border-bottom: 1px solid #E8DFD2;
+    border-bottom: 1px solid #F0F0EC;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -51,7 +51,7 @@
     gap: 14px;
 }
 .txn-eyebrow {
-    color: #D9582B;
+    color: #C25A2A;
     font-weight: 700;
     font-size: 11px;
     letter-spacing: .1em;
@@ -63,10 +63,10 @@
 }
 .txn-eyebrow svg { width: 13px; height: 13px; }
 .txn-header h1 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 22px;
     font-weight: 800;
-    color: #1A1411;
+    color: #0D0D0D;
     margin: 0 0 4px;
     letter-spacing: -.3px;
 }
@@ -75,12 +75,12 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #FAF6EF;
+    background: #FAF7F2;
     border: 1px solid #F0E4D8;
-    color: #D9582B;
+    color: #C25A2A;
     padding: 10px 20px;
     border-radius: 14px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
@@ -102,10 +102,10 @@
     white-space: nowrap;
 }
 .txn-table tbody tr {
-    border-top: 1px solid #E8DFD2;
+    border-top: 1px solid #F0F0EC;
     transition: background .15s;
 }
-.txn-table tbody tr:hover { background: #FAF6EF; }
+.txn-table tbody tr:hover { background: #FAF7F2; }
 .txn-table tbody td {
     padding: 15px 18px;
     font-size: 13px;
@@ -125,17 +125,17 @@
     white-space: nowrap;
 }
 .badge svg { width: 11px; height: 11px; }
-.badge-online   { background: #FDEDE4; color: #D9582B; }
+.badge-online   { background: #FDEDE4; color: #C25A2A; }
 .badge-cod      { background: #DBEAFE; color: #1D4ED8; }
 .badge-paid     { background: #ECFDF5; color: #065F46; }
 .badge-pending  { background: #FEF9C3; color: #A16207; }
 
-.txn-id    { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: #4A403A; font-size: 13px; }
-.txn-link  { color: #D9582B; font-weight: 600; text-decoration: none; font-size: 13px; }
+.txn-id    { font-family: 'Poppins', sans-serif; font-weight: 700; color: #374151; font-size: 13px; }
+.txn-link  { color: #C25A2A; font-weight: 600; text-decoration: none; font-size: 13px; }
 .txn-link:hover { text-decoration: underline; }
-.txn-amount { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: #1A1411; font-size: 14px; }
+.txn-amount { font-family: 'Poppins', sans-serif; font-weight: 700; color: #0D0D0D; font-size: 14px; }
 .txn-date   { color: #9CA3AF; font-size: 12px; }
-.txn-restaurant { font-size: 13px; color: #4A403A; }
+.txn-restaurant { font-size: 13px; color: #374151; }
 
 /* EMPTY STATE */
 .empty-state {
@@ -145,14 +145,14 @@
 .empty-state-icon-wrap {
     width: 72px; height: 72px;
     border-radius: 50%;
-    background: #FAF6EF;
+    background: #FAF7F2;
     display: flex; align-items: center; justify-content: center;
     margin: 0 auto 18px;
 }
-.empty-state-icon-wrap svg { width: 32px; height: 32px; color: #D9582B; }
+.empty-state-icon-wrap svg { width: 32px; height: 32px; color: #C25A2A; }
 .empty-state h3 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 17px; font-weight: 700; color: #1A1411; margin: 0 0 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px; font-weight: 700; color: #0D0D0D; margin: 0 0 6px;
 }
 .empty-state p  { color: #9CA3AF; font-size: 13px; margin: 0; }
 
@@ -160,7 +160,7 @@
 .txn-mob-list { display: none; }
 .txn-mob-item {
     padding: 16px 18px;
-    border-top: 1px solid #E8DFD2;
+    border-top: 1px solid #F0F0EC;
     transition: background .15s;
 }
 .txn-mob-item:first-child { border-top: none; }
@@ -177,12 +177,12 @@
     gap: 8px;
     flex-wrap: wrap;
 }
-.tmob-id { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #1A1411; }
-.tmob-amount { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: #1A1411; }
+.tmob-id { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: #0D0D0D; }
+.tmob-amount { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: #0D0D0D; }
 .tmob-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tmob-restaurant { font-size: 12px; color: #8A7F77; }
+.tmob-restaurant { font-size: 12px; color: #6B7280; }
 .tmob-date { font-size: 11px; color: #9CA3AF; }
-.tmob-order-link { font-size: 12px; color: #D9582B; text-decoration: none; font-weight: 600; }
+.tmob-order-link { font-size: 12px; color: #C25A2A; text-decoration: none; font-weight: 600; }
 
 @media(max-width: 900px) {
     .txn-wrap { grid-template-columns: 1fr; }

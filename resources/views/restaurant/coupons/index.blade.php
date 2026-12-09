@@ -16,7 +16,7 @@
         </h2>
 
         <a href="{{ route('restaurant.coupons.create') }}"
-           class="inline-flex items-center px-4 py-2 bg-[#D9582B] hover:bg-[#A54A1F] text-white rounded-lg transition shadow-sm text-sm">
+           class="inline-flex items-center px-4 py-2 bg-[#C25A2A] hover:bg-[#A54A1F] text-white rounded-lg transition shadow-sm text-sm">
             <i class="fas fa-plus mr-2"></i>
             Add Coupon
         </a>
@@ -177,7 +177,7 @@
                             <div class="flex items-center justify-center gap-2">
 
                                 <a href="{{ route('restaurant.coupons.edit',$coupon->id) }}"
-                                   class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#D9582B] text-white hover:bg-[#A54A1F]">
+                                   class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#C25A2A] text-white hover:bg-[#A54A1F]">
 
                                     <i class="fas fa-edit"></i>
 
@@ -192,7 +192,7 @@
                                     <button
                                         type="submit"
                                         onclick="return confirm('Delete this coupon?')"
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#D9582B] text-white hover:bg-[#A54A1F]">
+                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#C25A2A] text-white hover:bg-[#A54A1F]">
 
                                         <i class="fas fa-trash"></i>
 

@@ -15,7 +15,7 @@
         display: block;
         font-size: 12px;
         font-weight: 700;
-        color: #4A403A;
+        color: #374151;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         margin-bottom: 6px;
@@ -36,19 +36,19 @@
     }
 
     .ref-input:focus, .ref-select:focus {
-        border-color: #D9582B !important;
+        border-color: #C25A2A !important;
         box-shadow: 0 0 0 3.5px rgba(194, 90, 42, 0.15) !important;
     }
 
     .ref-help {
         font-size: 12px;
-        color: #8A7F77;
+        color: #6B7280;
         margin-top: 4px;
         display: block;
     }
 
     .ref-btn-primary {
-        background-color: #D9582B;
+        background-color: #C25A2A;
         color: #ffffff;
         font-weight: 700;
         font-size: 14px;
@@ -82,7 +82,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #FBE9E1;
+        background: #FFF5F0;
         border: 1.5px solid #FAD7C8;
         padding: 16px 20px;
         border-radius: 14px;
@@ -96,7 +96,7 @@
 
     .switch-label-desc {
         font-size: 12.5px;
-        color: #8A7F77;
+        color: #6B7280;
         margin-top: 2px;
     }
 
@@ -129,7 +129,7 @@
     }
 
     .toggle-checkbox:checked + .toggle-switch {
-        background-color: #D9582B;
+        background-color: #C25A2A;
     }
 
     .toggle-checkbox:checked + .toggle-switch::after {
@@ -141,11 +141,11 @@
 
     <!-- Page Header -->
     <div style="margin-bottom: 24px;">
-        <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: #111827; margin: 0; display: flex; align-items: center; gap: 10px;">
-            <span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #FBE9E1; border-radius: 10px; color: #D9582B;">🎁</span>
+        <h2 style="font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 800; color: #111827; margin: 0; display: flex; align-items: center; gap: 10px;">
+            <span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #FFF5F0; border-radius: 10px; color: #C25A2A;">🎁</span>
             Restaurant Referral Program Settings
         </h2>
-        <p style="font-size: 14px; color: #8A7F77; margin-top: 6px;">
+        <p style="font-size: 14px; color: #6B7280; margin-top: 6px;">
             Configure how your customers refer their friends to order from your restaurant. Set referee discounts, minimum order requirements, and referrer rewards!
         </p>
     </div>
@@ -163,7 +163,7 @@
         <!-- Form Card (Left Column) -->
         <div class="ref-card">
             <div style="border-bottom: 1px solid #E5E7EB; padding-bottom: 16px; margin-bottom: 20px;">
-                <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700; color: #111827; margin: 0; display: flex; align-items: center; gap: 8px;">
+                <h3 style="font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 700; color: #111827; margin: 0; display: flex; align-items: center; gap: 8px;">
                     ⚙️ Referral Settings & Rules
                 </h3>
             </div>
@@ -238,31 +238,31 @@
         <!-- Sidebar Summary Cards (Right Column) -->
         <div style="display: flex; flex-direction: column; gap: 20px;">
             <div class="ref-card">
-                <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: #111827; margin: 0 0 16px 0; text-transform: uppercase; letter-spacing: 0.03em;">
+                <h4 style="font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: #111827; margin: 0 0 16px 0; text-transform: uppercase; letter-spacing: 0.03em;">
                     📊 Referral Overview
                 </h4>
                 
                 <div style="display: flex; flex-direction: column; gap: 12px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #F9FAFB; border-radius: 10px;">
-                        <span style="font-size: 13px; color: #4A403A; font-weight: 600;">Completed Referrals</span>
-                        <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: #111827;">{{ number_format($stats['completed_count'] ?? 0) }}</span>
+                        <span style="font-size: 13px; color: #4B5563; font-weight: 600;">Completed Referrals</span>
+                        <span style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 800; color: #111827;">{{ number_format($stats['completed_count'] ?? 0) }}</span>
                     </div>
 
                     <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #FEF3C7; border-radius: 10px;">
                         <span style="font-size: 13px; color: #92400E; font-weight: 600;">Pending Referrals</span>
-                        <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: #D97706;">{{ number_format($stats['pending_count'] ?? 0) }}</span>
+                        <span style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 800; color: #D97706;">{{ number_format($stats['pending_count'] ?? 0) }}</span>
                     </div>
 
                     <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #ECFDF5; border-radius: 10px;">
                         <span style="font-size: 13px; color: #065F46; font-weight: 600;">Total Rewards Granted</span>
-                        <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: #059669;">£{{ number_format($stats['total_rewards'] ?? 0, 2) }}</span>
+                        <span style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 800; color: #059669;">£{{ number_format($stats['total_rewards'] ?? 0, 2) }}</span>
                     </div>
                 </div>
             </div>
 
             <!-- How It Works Helper Card -->
             <div style="background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 16px; padding: 20px;">
-                <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #92400E; margin: 0 0 10px 0; display: flex; align-items: center; gap: 6px;">
+                <h4 style="font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: #92400E; margin: 0 0 10px 0; display: flex; align-items: center; gap: 6px;">
                     💡 How It Works For Customers
                 </h4>
                 <ol style="font-size: 12.5px; color: #78350F; margin: 0; padding-left: 18px; line-height: 1.6;">
@@ -278,7 +278,7 @@
     <!-- Recent Referral Activity Table -->
     <div class="ref-card" style="margin-top: 28px; padding: 0; overflow: hidden;">
         <div style="padding: 18px 24px; border-bottom: 1px solid #E5E7EB; background: #F9FAFB;">
-            <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: #111827; margin: 0;">
+            <h3 style="font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; color: #111827; margin: 0;">
                 📋 Recent Referral Log
             </h3>
         </div>
@@ -286,7 +286,7 @@
         <div style="overflow-x: auto;">
             <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13.5px;">
                 <thead>
-                    <tr style="background: #F3F4F6; color: #4A403A; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">
+                    <tr style="background: #F3F4F6; color: #4B5563; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">
                         <th style="padding: 12px 20px;">Referrer</th>
                         <th style="padding: 12px 20px;">Referred Friend</th>
                         <th style="padding: 12px 20px;">Order ID</th>
@@ -313,7 +313,7 @@
                                     <span style="display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #FEE2E2; color: #991B1B;">Cancelled</span>
                                 @endif
                             </td>
-                            <td style="padding: 14px 20px; font-size: 12px; color: #8A7F77;">{{ $usage->created_at->format('M d, Y H:i') }}</td>
+                            <td style="padding: 14px 20px; font-size: 12px; color: #6B7280;">{{ $usage->created_at->format('M d, Y H:i') }}</td>
                         </tr>
                     @empty
                         <tr>

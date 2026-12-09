@@ -18,7 +18,7 @@
 
             <a
                 href="{{ route('restaurant.orders.create_order') }}"
-                class="bg-[#D9582B] hover:bg-[#A3451E] text-white px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold transition shadow text-xs sm:text-sm text-center flex-1 sm:flex-initial">
+                class="bg-[#C25A2A] hover:bg-[#A3451E] text-white px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-bold transition shadow text-xs sm:text-sm text-center flex-1 sm:flex-initial">
                 + Create Direct Order
             </a>
 

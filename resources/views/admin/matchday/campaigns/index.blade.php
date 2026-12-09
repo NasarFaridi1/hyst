@@ -29,7 +29,7 @@
             </a>
 
             <a href="{{ route('admin.matchday.campaigns.create') }}" 
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9582B] hover:bg-[#a94c20] text-white text-sm font-bold shadow-sm transition">
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C25A2A] hover:bg-[#a94c20] text-white text-sm font-bold shadow-sm transition">
                 <i data-lucide="plus" style="width:18px; height:18px;"></i>
                 <span>Create New Campaign</span>
             </a>

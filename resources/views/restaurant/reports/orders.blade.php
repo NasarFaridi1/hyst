@@ -9,7 +9,7 @@
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
             <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-[#D9582B]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#C25A2A]"></span>
                 <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Order & Financial Reports</h1>
             </div>
             <p class="text-xs text-gray-500 mt-1">
@@ -19,7 +19,7 @@
 
         <div class="flex items-center gap-3">
             <a href="{{ route('restaurant.order_reports.export_pdf', request()->all()) }}" target="_blank"
-               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D9582B] text-white hover:bg-[#a84c22] text-xs font-semibold shadow transition">
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C25A2A] text-white hover:bg-[#a84c22] text-xs font-semibold shadow transition">
                 <i data-lucide="printer" class="w-4 h-4"></i>
                 Print / Save PDF
             </a>
@@ -38,7 +38,7 @@
                 <div>
                     <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Date Preset</label>
                     <select name="preset" onchange="toggleCustomDates(this.value); this.form.submit();"
-                            class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50">
+                            class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50">
                         <option value="today" {{ $datePreset == 'today' ? 'selected' : '' }}>Today</option>
                         <option value="yesterday" {{ $datePreset == 'yesterday' ? 'selected' : '' }}>Yesterday</option>
                         <option value="this_week" {{ $datePreset == 'this_week' ? 'selected' : '' }}>This Week</option>
@@ -54,20 +54,20 @@
                 <div id="start_date_wrap" style="{{ $datePreset == 'custom' ? '' : 'display:none;' }}">
                     <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Start Date</label>
                     <input type="date" name="start_date" value="{{ $startDate }}"
-                           class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50">
+                           class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50">
                 </div>
 
                 <!-- 3. End Date -->
                 <div id="end_date_wrap" style="{{ $datePreset == 'custom' ? '' : 'display:none;' }}">
                     <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">End Date</label>
                     <input type="date" name="end_date" value="{{ $endDate }}"
-                           class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50">
+                           class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50">
                 </div>
 
                 <!-- 4. Order Status -->
                 <div>
                     <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Order Status</label>
-                    <select name="status" class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50">
+                    <select name="status" class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50">
                         <option value="all">All Statuses</option>
                         <option value="completed" {{ $status == 'completed' ? 'selected' : '' }}>Completed</option>
                         <option value="delivered" {{ $status == 'delivered' ? 'selected' : '' }}>Delivered</option>
@@ -82,7 +82,7 @@
                 <!-- 5. Payment Status -->
                 <div>
                     <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Payment Status</label>
-                    <select name="payment_status" class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50">
+                    <select name="payment_status" class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50">
                         <option value="all">All Payments</option>
                         <option value="paid" {{ $paymentStatus == 'paid' ? 'selected' : '' }}>Paid</option>
                         <option value="pending" {{ $paymentStatus == 'pending' ? 'selected' : '' }}>Unpaid / Pending</option>
@@ -93,7 +93,7 @@
                 <!-- 6. Order Type -->
                 <div>
                     <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Order Type</label>
-                    <select name="order_type" class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50">
+                    <select name="order_type" class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50">
                         <option value="all">All Types</option>
                         <option value="delivery" {{ $orderType == 'delivery' ? 'selected' : '' }}>Home Delivery</option>
                         <option value="takeaway" {{ $orderType == 'takeaway' ? 'selected' : '' }}>Takeaway</option>
@@ -105,7 +105,7 @@
                 <div>
                     <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Search Keyword</label>
                     <input type="text" name="search" value="{{ $search }}" placeholder="ID, Customer, Phone..."
-                           class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50">
+                           class="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50">
                 </div>
 
             </div>
@@ -161,7 +161,7 @@
         <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm relative overflow-hidden">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase text-gray-400">Average Order Value</span>
-                <span class="p-2 rounded-xl bg-orange-50 text-[#D9582B]">
+                <span class="p-2 rounded-xl bg-orange-50 text-[#C25A2A]">
                     <i data-lucide="trending-up" class="w-4 h-4"></i>
                 </span>
             </div>
@@ -262,7 +262,7 @@
                             <span>{{ $pct }}% of total</span>
                         </div>
                         <div class="w-full bg-gray-200 h-1.5 rounded-full overflow-hidden mt-2">
-                            <div class="bg-[#D9582B] h-full" style="width: {{ $pct }}%"></div>
+                            <div class="bg-[#C25A2A] h-full" style="width: {{ $pct }}%"></div>
                         </div>
                     </div>
                 @empty
@@ -328,7 +328,7 @@
                                 @elseif(($order->order_type ?? '') == 'takeaway')
                                     <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">🛍️ Takeaway</span>
                                 @else
-                                    <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold bg-orange-50 text-[#D9582B] border border-orange-200">🛵 Delivery</span>
+                                    <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold bg-orange-50 text-[#C25A2A] border border-orange-200">🛵 Delivery</span>
                                 @endif
                             </td>
                             <td class="p-4 text-center">
@@ -357,7 +357,7 @@
                             </td>
                             <td class="p-4 text-center">
                                 <button type="button" onclick='openPaymentHistoryModal(@json($order))'
-                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#D9582B] border border-orange-200 text-xs font-bold transition shadow-sm">
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#C25A2A] border border-orange-200 text-xs font-bold transition shadow-sm">
                                     <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
                                     Payment History
                                 </button>

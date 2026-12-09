@@ -9,14 +9,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { font-family: 'Poppins', sans-serif; }
 
         .card-top-bar {
             height: 6px;
-            background: #D9582B;
+            background: #C25A2A;
             border-radius: 24px 24px 0 0;
         }
 
@@ -27,7 +27,7 @@
             left: 14px;
             top: 50%;
             transform: translateY(-50%);
-            color: #D9582B;
+            color: #C25A2A;
             pointer-events: none;
             display: flex;
             align-items: center;
@@ -35,19 +35,19 @@
 
         .field-input {
             width: 100%;
-            border: 1.5px solid #E8DFD2;
+            border: 1.5px solid #EBE5DE;
             padding: 13px 14px 13px 42px;
             border-radius: 12px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 14px;
-            color: #1A1411;
-            background: #FAF6EF;
+            color: #0D0D0D;
+            background: #FDFAF7;
             outline: none;
             box-sizing: border-box;
             transition: border-color 0.18s, background 0.18s;
         }
         .field-input::placeholder { color: #BFBAB3; }
-        .field-input:focus { border-color: #D9582B; background: #fff; }
+        .field-input:focus { border-color: #C25A2A; background: #fff; }
 
         .pw-toggle {
             position: absolute;
@@ -63,7 +63,7 @@
             align-items: center;
             transition: color 0.15s;
         }
-        .pw-toggle:hover { color: #D9582B; }
+        .pw-toggle:hover { color: #C25A2A; }
 
         .field-label {
             display: block;
@@ -77,9 +77,9 @@
 
         .btn-primary {
             width: 100%;
-            background: #D9582B;
+            background: #C25A2A;
             color: #fff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 15px;
             font-weight: 700;
             border: none;
@@ -93,7 +93,7 @@
             gap: 8px;
             transition: background 0.16s, transform 0.12s;
         }
-        .btn-primary:hover { background: #B8431B; transform: scale(1.01); }
+        .btn-primary:hover { background: #A84B22; transform: scale(1.01); }
 
         .divider {
             display: flex;
@@ -101,17 +101,17 @@
             gap: 10px;
             margin: 1.25rem 0;
         }
-        .divider-line { flex: 1; height: 1px; background: #E8DFD2; }
+        .divider-line { flex: 1; height: 1px; background: #EBE5DE; }
         .divider-text { font-size: 12px; color: #BBB; font-weight: 500; }
 
         /* .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } */
 
         .btn-social {
-            border: 1.5px solid #E8DFD2;
+            border: 1.5px solid #EBE5DE;
             border-radius: 10px;
             background: #fff;
             padding: 10px 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-size: 13px;
             font-weight: 600;
             color: #444;
@@ -122,7 +122,7 @@
             gap: 7px;
             transition: border-color 0.16s, background 0.16s, color 0.16s;
         }
-        .btn-social:hover { border-color: #D9582B; background: #FDF5F0; color: #D9582B; }
+        .btn-social:hover { border-color: #C25A2A; background: #FDF5F0; color: #C25A2A; }
     </style>
 </head>
 
@@ -140,14 +140,14 @@
 
                 {{-- Logo --}}
                 <a href="/" style="display:flex; align-items:center; gap:9px; text-decoration:none; margin-bottom:1.5rem;">
-                    <div style="width:36px; height:36px; background:#D9582B; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <div style="width:36px; height:36px; background:#C25A2A; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                         <i data-lucide="utensils" style="color:#fff; width:18px; height:18px;"></i>
                     </div>
-                    <span style="font-weight:800; font-size:19px; color:#1A1411; letter-spacing:-0.4px;">HYST</span>
+                    <span style="font-weight:800; font-size:19px; color:#0D0D0D; letter-spacing:-0.4px;">HYST</span>
                 </a>
 
                 {{-- Heading --}}
-                <h1 style="font-size:22px; font-weight:700; color:#1A1411; margin:0 0 4px; line-height:1.25;">
+                <h1 style="font-size:22px; font-weight:700; color:#0D0D0D; margin:0 0 4px; line-height:1.25;">
                     Welcome back
                 </h1>
                 <p style="font-size:13px; color:#888; margin:0 0 1.75rem;">
@@ -197,7 +197,7 @@
 
                     {{-- Forgot password --}}
                     <div class="mb-6" style="text-align:right;">
-                        <a href="/forgot-password" style="color:#D9582B; font-size:13px; font-weight:600; text-decoration:none;">
+                        <a href="/forgot-password" style="color:#C25A2A; font-size:13px; font-weight:600; text-decoration:none;">
                             Forgot password?
                         </a>
                     </div>
@@ -235,20 +235,20 @@
 
                 {{-- Register link --}}
                 <div class="text-center mt-5">
-                    <a href="/register" style="color:#D9582B; font-weight:600; font-size:13px; text-decoration:none;">
+                    <a href="/register" style="color:#C25A2A; font-weight:600; font-size:13px; text-decoration:none;">
                         Don't have an account? <span style="text-decoration:underline;">Sign up</span>
                     </a>
                 </div>
                 <div class="text-center mt-5">
-                    <a href="/ambassador/register" style="color:#D9582B; font-weight:600; font-size:13px; text-decoration:none;">
+                    <a href="/ambassador/register" style="color:#C25A2A; font-weight:600; font-size:13px; text-decoration:none;">
                         Are you an ambassador? <span style="text-decoration:underline;">Ambassador Sign up</span>
                     </a>
                 </div>
 
                 <p style="text-align:center; font-size:11.5px; color:#BBB; margin-top:1rem; line-height:1.6;">
                     By logging in you agree to our
-                    <a href="#" style="color:#D9582B; text-decoration:none;">Terms</a> and
-                    <a href="#" style="color:#D9582B; text-decoration:none;">Privacy Policy</a>.
+                    <a href="#" style="color:#C25A2A; text-decoration:none;">Terms</a> and
+                    <a href="#" style="color:#C25A2A; text-decoration:none;">Privacy Policy</a>.
                 </p>
 
             </div>
@@ -263,7 +263,7 @@
                 icon: @json(session('type', 'success')),
                 title: @json(ucfirst(session('type', 'success'))),
                 text: @json(session('message')),
-                confirmButtonColor: '#D9582B'
+                confirmButtonColor: '#C25A2A'
             });
         });
     </script>

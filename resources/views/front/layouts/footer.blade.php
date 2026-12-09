@@ -1,196 +1,275 @@
-<style>
-    .ft {
-        background: var(--white, #FFFFFF);
-        border-top: 1px solid var(--line, #E8DFD2);
-        color: var(--ink, #1A1411);
-        margin-top: 48px;
-    }
-    .ft .w {
-        display: grid;
-        grid-template-columns: 1.6fr repeat(4, 1fr) 1.2fr;
-        gap: 36px;
-        padding-top: 48px;
-        padding-bottom: 40px;
-    }
-    .ft h4 {
-        margin: 0 0 12px;
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--ink, #1A1411);
-    }
-    .ft ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        gap: 9px;
-        font-size: 13px;
-        color: var(--ink2, #4A403A);
-        font-weight: 500;
-    }
-    .ft a {
-        color: inherit;
-        text-decoration: none;
-        transition: color 0.15s;
-    }
-    .ft a:hover {
-        color: var(--brand, #D9582B);
-    }
-    .ft .ab p {
-        font-size: 13px;
-        color: var(--ink2, #4A403A);
-        font-weight: 500;
-        margin: 12px 0;
-        line-height: 1.6;
-    }
-    .ft .soc {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 14px;
-    }
-    .ft .soc a {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        background: var(--sand, #F2EADD);
-        display: grid;
-        place-items: center;
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--ink2, #4A403A);
-        transition: background 0.15s, color 0.15s;
-    }
-    .ft .soc a:hover {
-        background: var(--brand-t, #FBE9E1);
-        color: var(--brand, #D9582B);
-    }
-    .ft .pay {
-        display: flex;
-        gap: 6px;
-        flex-wrap: wrap;
-        margin-bottom: 10px;
-    }
-    .ft .pay span {
-        background: var(--sand, #F2EADD);
-        color: var(--ink, #1A1411);
-        border-radius: 6px;
-        padding: 5px 10px;
-        font-size: 11px;
-        font-weight: 700;
-    }
-    .ft .copy {
-        font-size: 11.5px;
-        color: var(--mute, #8A7F77);
-        font-weight: 500;
-        line-height: 1.5;
-    }
-    .ft-notify-btn {
-        background: var(--brand-t, #FBE9E1);
-        color: var(--brand, #D9582B);
-        border: 1px solid #F2C4B1;
-        border-radius: 10px;
-        padding: 8px 13px;
-        font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: background 0.15s, color 0.15s;
-    }
-    .ft-notify-btn:hover {
-        background: var(--brand, #D9582B);
-        color: #fff;
-    }
-    @media (max-width: 1100px) {
-        .ft .w { grid-template-columns: repeat(3, 1fr); }
-        .ft .ab { grid-column: 1 / -1; }
-    }
-    @media (max-width: 760px) {
-        .ft .w { grid-template-columns: 1fr 1fr; gap: 24px; }
-    }
-</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<footer style="background:#0D0D0D; color:#fff; margin-top:80px;">
+    <div style="max-width:1280px; margin:0 auto; padding:60px 24px 36px;">
 
-@php
-    $restaurantSlug = (isset($restaurant) && !empty($restaurant->slug))
-        ? $restaurant->slug
-        : (request()->routeIs(['restaurant.*', 'policy']) ? request()->route('slug') : null);
-@endphp
+        <div class="footer-grid" style="display:grid; grid-template-columns: 1.8fr 1fr 1fr 1.2fr 1.2fr; gap:36px; margin-bottom:48px;">
 
-<footer class="ft">
-    <div class="w">
-        <div class="ab">
-            <a class="lg" href="{{ url('/') }}" style="font-size:22px;">
-                <svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3" fill="#fff" stroke="#fff"/></svg>
-                HYST
-            </a>
-            <p>Order directly from your local restaurants at true menu prices. A marketplace built to help independent food businesses grow.</p>
-            <div class="soc">
-                <a href="https://www.facebook.com/profile.php?id=61592088563196" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
-                <a href="https://www.tiktok.com/@hyst829" target="_blank" rel="noopener noreferrer" aria-label="TikTok">tk</a>
-                <a href="https://www.instagram.com/hyst722/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
-                <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+            <!-- BRAND -->
+            <div>
+                <a href="/" style="display:flex; align-items:center; gap:10px; text-decoration:none; margin-bottom:16px;">
+                    <div style="width:38px; height:38px; background:#C25A2A; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i data-lucide="utensils" style="color:#fff; width:20px; height:20px;"></i>
+                    </div>
+                    <span style="font-family:'Poppins',sans-serif; font-weight:800; font-size:20px; letter-spacing:-.3px;">
+                        HYST
+                    </span>
+                </a>
+                <p style="color:#9CA3AF; line-height:1.8; font-size:14px; max-width:260px; margin-bottom:24px;">
+                    Premium food delivery from the best restaurants. Fresh, fast, and always delicious.
+                </p>
+                <div style="display:flex; gap:10px;">
+                    <a href="https://www.instagram.com/hyst722/" target="_blank" rel="noopener noreferrer"
+                    style="width:38px;height:38px;border:1px solid #2A2A2A;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                        <i class="fa-brands fa-instagram" style="color:#9CA3AF;font-size:16px;"></i>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@hyst829" target="_blank" rel="noopener noreferrer"
+                    style="width:38px;height:38px;border:1px solid #2A2A2A;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                        <i class="fa-brands fa-tiktok" style="color:#9CA3AF;font-size:16px;"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/profile.php?id=61592088563196" target="_blank"
+                    style="width:38px;height:38px;border:1px solid #2A2A2A;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                        <i class="fa-brands fa-facebook-f" style="color:#9CA3AF;font-size:16px;"></i>
+                    </a>
+
+                    <a href="https://linkedin.com/" target="_blank"
+                    style="width:38px;height:38px;border:1px solid #2A2A2A;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                        <i class="fa-brands fa-linkedin-in" style="color:#9CA3AF;font-size:16px;"></i>
+                    </a>
+                </div>
+
+                <div style="margin-top:20px;">
+                    <button id="btnFooterPushRefresh" onclick="refreshAndSaveNotificationToken(this)"
+                            style="
+                                background: linear-gradient(135deg, #C25A2A 0%, #E8570E 100%);
+                                color: #ffffff;
+                                border: none;
+                                border-radius: 12px;
+                                padding: 10px 16px;
+                                font-family: 'Poppins', sans-serif;
+                                font-size: 13px;
+                                font-weight: 700;
+                                cursor: pointer;
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 8px;
+                                box-shadow: 0 4px 14px rgba(194, 90, 42, 0.35);
+                                transition: all 0.2s ease;
+                            ">
+                        <i data-lucide="bell-ring" style="width:16px; height:16px;"></i>
+                        <span>Enable Notifications & Refresh Token</span>
+                    </button>
+                </div>
             </div>
-            <button id="btnFooterPushRefresh" type="button" class="ft-notify-btn" onclick="if(typeof refreshAndSaveNotificationToken==='function'){refreshAndSaveNotificationToken(this);}">
-                <svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                <span>Enable Notifications</span>
-            </button>
-        </div>
 
-        <div>
-            <h4>Discover</h4>
-            <ul>
-                <li><a href="{{ url('/restaurants') }}">Restaurants</a></li>
-                <li><a href="{{ url('/cuisine') }}">Cuisines</a></li>
-                <li><a href="{{ route('front.community.index') }}">Foodie Circle</a></li>
-                <li><a href="{{ url('/locations/hounslow') }}">Hounslow</a></li>
-                <li><a href="{{ route('front.blogs.index') }}">Blogs</a></li>
-            </ul>
-        </div>
+            <!-- QUICK LINKS -->
+            <div>
+                <h3 style="font-family:'Poppins',sans-serif; font-weight:700; font-size:14px; margin-bottom:20px; color:#fff; letter-spacing:.02em;">Quick Links</h3>
+                <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:12px;">
+                    <li><a href="/" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="chevron-right" style="width:13px; height:13px;"></i> Home
+                    </a></li>
+                    <li><a href="/restaurants" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="utensils" style="width:13px; height:13px;"></i> Restaurants
+                    </a></li>
+                    <li><a href="/cuisine" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="grid" style="width:13px; height:13px;"></i> Cuisines & Categories
+                    </a></li>
+                    <li><a href="/locations/hounslow" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="map-pin" style="width:13px; height:13px;"></i> Hounslow Restaurants
+                    </a></li>
+                    <li><a href="/about" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="info" style="width:13px; height:13px;"></i> About HYST
+                    </a></li>
+                    <li><a href="/contact" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="phone" style="width:13px; height:13px;"></i> Contact Us
+                    </a></li>
+                    <li><a href="{{ route('front.blogs.index') }}" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="newspaper" style="width:13px; height:13px;"></i> Blogs & Articles
+                    </a></li>
 
-        <div>
-            <h4>Business</h4>
-            <ul>
-                <li><a href="{{ route('front.become.partner.page') }}">Become a Restaurant Partner</a></li>
-                <li><a href="{{ route('front.become.ambassador') }}">Ambassador Programme</a></li>
-                <li><a href="{{ route('login') }}">Partner Login</a></li>
-                <li><a href="{{ url('/offers') }}">Special Offers</a></li>
-            </ul>
-        </div>
-
-        <div>
-            <h4>Support</h4>
-            <ul>
-                <li><a href="{{ url('/contact') }}">Contact Us</a></li>
-                <li><a href="{{ route('faqs') }}">FAQs</a></li>
-                <li><a href="{{ url('/about') }}">About HYST</a></li>
-                <li><a href="tel:+447879175585">+44 7879 175585</a></li>
-            </ul>
-        </div>
-
-        <div>
-            <h4>Legal</h4>
-            <ul>
-                <li><a href="{{ url('/privacy-policy') }}">Privacy Policy</a></li>
-                <li><a href="{{ url('/terms-and-conditions') }}">Terms &amp; Conditions</a></li>
-                <li><a href="{{ url('/refund-and-cancellation-policy') }}">Refund Policy</a></li>
-                @if($restaurantSlug)
-                    <li><a href="{{ route('policy', $restaurantSlug) }}">Restaurant Privacy</a></li>
-                    <li><a href="{{ route('restaurant.terms', $restaurantSlug) }}">Restaurant Terms</a></li>
-                @endif
-            </ul>
-        </div>
-
-        <div>
-            <h4>Secure payments</h4>
-            <div class="pay">
-                <span>Worldpay</span>
-                <span>Visa</span>
-                <span>Mastercard</span>
+                    
+                </ul>
             </div>
-            <p class="copy">© {{ date('Y') }} HYST. All rights reserved.</p>
-            <p class="copy" style="margin-top:4px;">Hounslow, London TW3 2DX</p>
+
+            <!-- ACCOUNT -->
+            <div>
+                <h3 style="font-family:'Poppins',sans-serif; font-weight:700; font-size:14px; margin-bottom:20px; color:#fff; letter-spacing:.02em;">Account</h3>
+                <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:12px;">
+                    <li><a href="/login" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="chevron-right" style="width:13px; height:13px;"></i> Login
+                    </a></li>
+                    <li><a href="/register" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="chevron-right" style="width:13px; height:13px;"></i> Register
+                    </a></li>
+                    <li><a href="/dashboard" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="chevron-right" style="width:13px; height:13px;"></i> Dashboard
+                    </a></li>
+                    <li><a href="/profile" style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                           onmouseover="this.style.color='#C25A2A'" onmouseout="this.style.color='#9CA3AF'">
+                        <i data-lucide="chevron-right" style="width:13px; height:13px;"></i> Profile
+                    </a></li>
+                    <li>
+                        <a href="{{ route('faqs') }}"
+                            style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                            onmouseover="this.style.color='#C25A2A'"
+                            onmouseout="this.style.color='#9CA3AF'">
+                            <i data-lucide="circle-help" style="width:13px; height:13px;"></i>
+                            FAQs
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- PARTNERSHIPS -->
+            <div>
+                <h3 style="font-family:'Poppins',sans-serif; font-weight:700; font-size:14px; margin-bottom:20px; color:#fff; letter-spacing:.02em;">Partner With Us</h3>
+                <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:12px;">
+                    <li>
+                        <a href="{{ route('front.become.partner.page') }}"
+                            style="color:#C25A2A; font-weight:700; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                            onmouseover="this.style.color='#fff'"
+                            onmouseout="this.style.color='#C25A2A'">
+                            <i data-lucide="store" style="width:14px; height:14px;"></i>
+                            Become Restaurant Partner
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('front.become.ambassador') }}"
+                            style="color:#C25A2A; font-weight:700; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                            onmouseover="this.style.color='#fff'"
+                            onmouseout="this.style.color='#C25A2A'">
+                            <i data-lucide="award" style="width:14px; height:14px;"></i>
+                            HYST Ambassador Programme
+                        </a>
+                    </li>
+                    @php
+                        $restaurantSlug = (isset($restaurant) && !empty($restaurant->slug)) 
+                            ? $restaurant->slug 
+                            : (request()->routeIs(['restaurant.*', 'policy']) ? request()->route('slug') : null);
+                    @endphp
+
+                    @if($restaurantSlug)
+                        <li>
+                            <a href="{{ route('policy', $restaurantSlug) }}"
+                            style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                            onmouseover="this.style.color='#C25A2A'"
+                            onmouseout="this.style.color='#9CA3AF'">
+                                <i data-lucide="chevron-right" style="width:13px; height:13px;"></i>
+                                Restaurant Privacy Policy
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('restaurant.terms', $restaurantSlug) }}"
+                            style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                            onmouseover="this.style.color='#C25A2A'"
+                            onmouseout="this.style.color='#9CA3AF'">
+                                <i data-lucide="chevron-right" style="width:13px; height:13px;"></i>
+                                Restaurant Terms & Conditions
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('restaurant.refund-policy', $restaurantSlug) }}"
+                            style="color:#9CA3AF; text-decoration:none; font-size:14px; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                            onmouseover="this.style.color='#C25A2A'"
+                            onmouseout="this.style.color='#9CA3AF'">
+                                <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+                                Restaurant Refund Policy
+                            </a>
+                        </li>
+                    @endif
+                </ul>
+            </div>
+
+            <!-- CONTACT -->
+            <div>
+                <h3 style="font-family:'Poppins',sans-serif; font-weight:700; font-size:14px; margin-bottom:20px; color:#fff; letter-spacing:.02em;">Contact Us</h3>
+                <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:14px;">
+                    <li style="display:flex; align-items:flex-start; gap:10px; color:#9CA3AF; font-size:14px; line-height:1.5;">
+                        <i data-lucide="map-pin" style="width:15px; height:15px; color:#C25A2A; flex-shrink:0; margin-top:2px;"></i>
+                       Hounslow, London. UK, TW3 2DX
+                    </li>
+                    <li style="display:flex; align-items:center; gap:10px; color:#9CA3AF; font-size:14px;">
+                        <i data-lucide="phone" style="width:15px; height:15px; color:#C25A2A; flex-shrink:0;"></i>
+                       +44 7879 175585
+                    </li>
+                    <li style="display:flex; align-items:center; gap:10px; color:#9CA3AF; font-size:14px;">
+                        <i data-lucide="mail" style="width:15px; height:15px; color:#C25A2A; flex-shrink:0;"></i>
+                        info@hyst.uk
+						
+                    </li>
+                    <li style="display:flex; align-items:center; gap:10px; color:#9CA3AF; font-size:14px;">
+                        <i data-lucide="mail" style="width:15px; height:15px; color:#C25A2A; flex-shrink:0;"></i>
+                        media@hyst.uk
+                    </li>
+                </ul>
+            </div>
         </div>
+
+        <!-- DIVIDER -->
+        <div style="border-top:1px solid #1F1F1F; padding-top:28px;">
+            {{-- <div class="footer-bottom" style="display:flex; justify-content:space-between; align-items:center;">
+                <p style="color:#4B5563; font-size:13px; margin:0;">© {{ date('Y') }} HYST. All rights reserved.</p>
+                
+                <p style="color:#4B5563; font-size:13px; margin:0; letter-spacing:.2px;">
+                    © 2026 Designed & Developed by
+                    <a href="https://www.thenexteck.com/"
+                    target="_blank"
+                    style="color:#C25A2A; text-decoration:none; font-weight:700;">
+                        Nexteck
+                    </a>
+                </p>
+            </div> --}}
+            <div class="footer-bottom"
+                style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+
+                <!-- Left -->
+                <p style="color:#4B5563;font-size:13px;margin:0;">
+                    © {{ date('Y') }} HYST. All rights reserved.
+                </p>
+
+                <!-- Center -->
+                <p style="color:#4B5563;font-size:13px;margin:0;letter-spacing:.2px;">
+                    Designed & Developed by
+                    <a href="https://www.thenexteck.com/"
+                    target="_blank"
+                    style="color:#C25A2A;text-decoration:none;font-weight:700;">
+                        Nexteck
+                    </a>
+                </p>
+
+                <!-- Right -->
+                <div style="display:flex;align-items:center;gap:10px;">
+                    {{-- <span style="color:#6B7280;font-size:13px;">We Accept</span> --}}
+
+                    <div style="background:#fff;border-radius:8px;padding:6px 12px;display:flex;align-items:center;">
+                        <img src="https://cdn.simpleicons.org/visa/1A1F71"
+                            alt="Visa Payment"
+                            loading="lazy"
+                            style="height:18px;">
+                    </div>
+
+                    <div style="background:#fff;border-radius:8px;padding:6px 12px;display:flex;align-items:center;">
+                        <img src="{{ asset('master.jpeg') }}"
+                            alt="Mastercard Payment"
+                            loading="lazy"
+                            style="height:18px;">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
     </div>
 </footer>

@@ -4,7 +4,7 @@
 <head>
     @include('partials.google-tag')
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     @if(env('BING_SITE_VERIFICATION'))
         <meta name="msvalidate.01" content="{{ env('BING_SITE_VERIFICATION') }}">
@@ -101,8 +101,8 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="{{ asset('css/hyst-theme.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{ asset('js/notification-sound.js') }}"></script>
@@ -120,42 +120,26 @@
 
     <style>
         :root {
-            --brand: #D9582B;
-            --brand-d: #B8431B;
-            --brand-t: #FBE9E1;
-            --ink: #1A1411;
-            --ink2: #4A403A;
-            --mute: #8A7F77;
-            --bg: #FAF6EF;
-            --sand: #F2EADD;
-            --hero: #F5EFE4;
-            --white: #FFFFFF;
-            --line: #E8DFD2;
-            --green: #1F7A4D;
-            --green-t: #E3F3EA;
-            --gold: #B7791F;
-            --gold-t: #FDF1D6;
-            --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            --primary: #D9582B;
-            --primary-dark: #B8431B;
-            --primary-light: #FBE9E1;
-            --black: #1A1411;
-            --gray-mid: #8A7F77;
-            --gray-light: #FAF6EF;
-            --success: #1F7A4D;
-            --success-light: #E3F3EA;
+            --primary: #C25A2A;
+            --primary-dark: #C42D0A;
+            --primary-light: #FFF0EC;
+            --black: #0D0D0D;
+            --gray-mid: #6B7280;
+            --gray-light: #F5F5F0;
+            --success: #16A34A;
+            --success-light: #DCFCE7;
         }
 
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            font-family: var(--font);
-            background: var(--bg);
-            color: var(--ink);
-            margin: 0;
-            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--gray-light);
+            color: var(--black);
         }
 
         h1,
@@ -164,39 +148,35 @@
         h4,
         h5,
         h6 {
-            font-family: var(--font);
-            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
         }
 
         .btn-primary {
-            background: var(--brand);
+            background: var(--primary);
             color: #fff;
-            font-family: var(--font);
-            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
             border-radius: 12px;
             transition: all .2s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            display: inline-block;
             cursor: pointer;
         }
 
         .btn-primary:hover {
-            background: var(--brand-d);
+            background: var(--primary-dark);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(217, 88, 43, .28);
+            box-shadow: 0 6px 20px rgba(232, 55, 14, .35);
         }
 
         .btn-black {
-            background: var(--ink);
+            background: var(--black);
             color: #fff;
-            font-family: var(--font);
-            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
             border-radius: 12px;
             transition: all .2s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            display: inline-block;
         }
 
         .btn-black:hover {
@@ -217,7 +197,7 @@
             font-size: 11px;
             font-weight: 700;
             padding: 3px 12px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             letter-spacing: .03em;
         }
 
@@ -245,7 +225,7 @@
         }
 
         .sidebar-link.active {
-            background: var(--brand);
+            background: var(--primary);
             color: #fff;
             font-weight: 700;
         }
@@ -253,22 +233,21 @@
         input,
         select,
         textarea {
-            border: 1px solid var(--line);
+            border: 1.5px solid #E5E5E0;
             border-radius: 12px;
-            padding: 12px 15px;
-            font-family: var(--font);
-            font-size: 14px;
+            padding: 13px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
             width: 100%;
             outline: none;
             transition: border .18s;
-            background: var(--white);
-            color: var(--ink);
+            background: #FAFAF8;
         }
 
         input:focus,
         select:focus,
         textarea:focus {
-            border-color: var(--brand);
+            border-color: var(--primary);
         }
 
         label {
@@ -276,25 +255,24 @@
             font-size: 13px;
             display: block;
             margin-bottom: 7px;
-            font-family: var(--font);
-            color: var(--ink);
+            font-family: 'Poppins', sans-serif;
         }
 
         th {
-            font-family: var(--font);
+            font-family: 'Poppins', sans-serif;
             font-size: 11px;
             font-weight: 700;
-            color: var(--mute);
+            color: var(--gray-mid);
             text-transform: uppercase;
             letter-spacing: .07em;
             padding: 14px 18px;
             text-align: left;
-            background: var(--sand);
+            background: var(--gray-light);
         }
 
         td {
             padding: 16px 18px;
-            border-bottom: 1px solid var(--line);
+            border-bottom: 1px solid #F0F0EC;
             font-size: 14px;
         }
 
@@ -311,7 +289,7 @@
             align-items: center;
             justify-content: center;
             color: #fff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Poppins', sans-serif;
             font-weight: 800;
             font-size: 18px;
             flex-shrink: 0;
@@ -346,7 +324,7 @@
                 width: 42px;
                 height: 42px;
                 border: none;
-                background: #FAF6EF;
+                background: #F5F5F0;
                 border-radius: 12px;
                 cursor: pointer;
             }
@@ -354,7 +332,7 @@
             .mobile-menu {
                 display: none;
                 background: #fff;
-                border-top: 1px solid #E8DFD2;
+                border-top: 1px solid #F0F0EC;
                 padding: 16px 20px 20px;
             }
 
@@ -511,7 +489,7 @@
         }
 
         #notification-banner .btn-enable{
-            background: #D9582B;
+            background: #C25A2A;
             color: white;
             border: none;
             padding: 10px 15px;
@@ -674,7 +652,7 @@
 
 
     <!-- FCM NOTIFICATION PERMISSION BANNER -->
-    <div id="fcmPermissionBanner" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:99999; background:#111827; color:#fff; padding:16px 20px; border-radius:16px; box-shadow:0 10px 35px rgba(0,0,0,0.35); max-width:440px; width:calc(100% - 32px); align-items:center; justify-content:space-between; gap:12px; font-family:'Plus Jakarta Sans',sans-serif;">
+    <div id="fcmPermissionBanner" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:99999; background:#111827; color:#fff; padding:16px 20px; border-radius:16px; box-shadow:0 10px 35px rgba(0,0,0,0.35); max-width:440px; width:calc(100% - 32px); align-items:center; justify-content:space-between; gap:12px; font-family:'Poppins',sans-serif;">
         <div style="display:flex; align-items:center; gap:12px;">
             <span style="font-size:26px; line-height:1;">🔔</span>
             <div>
@@ -683,7 +661,7 @@
             </div>
         </div>
         <div style="display:flex; gap:8px; flex-shrink:0;">
-            <button id="btnAllowFcm" style="background:#D9582B; color:#fff; font-weight:700; border:none; padding:9px 16px; border-radius:10px; font-size:13px; cursor:pointer; box-shadow:0 4px 12px rgba(194,90,42,0.4);">Enable</button>
+            <button id="btnAllowFcm" style="background:#C25A2A; color:#fff; font-weight:700; border:none; padding:9px 16px; border-radius:10px; font-size:13px; cursor:pointer; box-shadow:0 4px 12px rgba(194,90,42,0.4);">Enable</button>
             <button id="btnCloseFcm" style="background:transparent; color:#9CA3AF; border:none; padding:8px; font-size:13px; cursor:pointer;">Later</button>
         </div>
     </div>
@@ -795,7 +773,7 @@
                             icon: 'success',
                             title: 'Notifications Enabled! 🔔',
                             text: 'You will now receive instant order updates & sound alerts.',
-                            confirmButtonColor: '#D9582B'
+                            confirmButtonColor: '#C25A2A'
                         });
                     }
                 } else {
@@ -842,7 +820,7 @@
                             icon: 'success',
                             title: 'Token Refreshed & Saved! 🔔',
                             text: 'Your device FCM token has been updated and saved to your account.',
-                            confirmButtonColor: '#D9582B'
+                            confirmButtonColor: '#C25A2A'
                         });
                     } else {
                         alert('Notifications enabled and token refreshed successfully!');
@@ -952,7 +930,7 @@
                     text: body,
                     showConfirmButton: true,
                     confirmButtonText: 'View',
-                    confirmButtonColor: '#D9582B',
+                    confirmButtonColor: '#C25A2A',
                     timer: 8000
                 }).then((result) => {
                     if (result.isConfirmed) {
@@ -996,7 +974,7 @@
             </p>
 
             <button id="installBtn" style="
-                background:#D9582B;
+                background:#C25A2A;
                 color:white;
                 padding:14px 30px;
                 border:none;
@@ -1023,27 +1001,27 @@
 
     <!-- iOS INSTALLATION GUIDE MODAL -->
     <div id="iosInstallGuide" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(0,0,0,0.7); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:20px;">
-        <div style="background:#fff; border-radius:24px; padding:30px; max-width:400px; width:100%; text-align:center; position:relative; font-family:'Plus Jakarta Sans',sans-serif; box-shadow:0 20px 50px rgba(0,0,0,0.25);">
+        <div style="background:#fff; border-radius:24px; padding:30px; max-width:400px; width:100%; text-align:center; position:relative; font-family:'Poppins',sans-serif; box-shadow:0 20px 50px rgba(0,0,0,0.25);">
             <button onclick="document.getElementById('iosInstallGuide').style.display='none'" style="position:absolute; top:16px; right:16px; border:none; background:#F3F4F6; width:32px; height:32px; border-radius:50%; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;">✕</button>
             <div style="font-size:42px; margin-bottom:10px;">📲</div>
             <h3 style="font-size:20px; font-weight:800; color:#111827; margin-bottom:8px;">Install HYST App on iPhone</h3>
-            <p style="font-size:13px; color:#8A7F77; margin-bottom:20px; line-height:1.5;">Install HYST on your home screen for a fast, app-like experience:</p>
+            <p style="font-size:13px; color:#6B7280; margin-bottom:20px; line-height:1.5;">Install HYST on your home screen for a fast, app-like experience:</p>
             
             <div style="background:#FFF7F3; border:1.5px solid #FFD8C9; border-radius:16px; padding:16px; text-align:left; margin-bottom:12px; display:flex; align-items:center; gap:14px;">
-                <div style="width:36px; height:36px; border-radius:10px; background:#D9582B; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+                <div style="width:36px; height:36px; border-radius:10px; background:#C25A2A; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
                 <div style="font-size:13px; color:#1F2937; line-height:1.4;">
                     Tap the <strong>Share button</strong> <span style="font-size:18px;">⎋</span> at the bottom of Safari
                 </div>
             </div>
 
             <div style="background:#FFF7F3; border:1.5px solid #FFD8C9; border-radius:16px; padding:16px; text-align:left; margin-bottom:20px; display:flex; align-items:center; gap:14px;">
-                <div style="width:36px; height:36px; border-radius:10px; background:#D9582B; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+                <div style="width:36px; height:36px; border-radius:10px; background:#C25A2A; color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
                 <div style="font-size:13px; color:#1F2937; line-height:1.4;">
                     Scroll down & tap <strong>"Add to Home Screen"</strong> <span style="font-size:18px;">⊕</span>
                 </div>
             </div>
 
-            <button onclick="document.getElementById('iosInstallGuide').style.display='none'; markPwaInstalled();" style="width:100%; background:#D9582B; color:#fff; font-weight:700; padding:13px; border:none; border-radius:12px; font-size:15px; cursor:pointer; box-shadow:0 8px 20px rgba(194,90,42,0.35);">
+            <button onclick="document.getElementById('iosInstallGuide').style.display='none'; markPwaInstalled();" style="width:100%; background:#C25A2A; color:#fff; font-weight:700; padding:13px; border:none; border-radius:12px; font-size:15px; cursor:pointer; box-shadow:0 8px 20px rgba(194,90,42,0.35);">
                 Got It
             </button>
         </div>
@@ -1214,7 +1192,7 @@
             const phrase = compliments[Math.floor(Math.random() * compliments.length)];
             const titleText = itemName ? "Added to your feast!" : "Added to your cart!";
             const itemHighlight = itemName 
-                ? `<div style="font-size:13.5px; font-weight:700; color:#D9582B; margin-bottom:3px;">${String(itemName).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[m])}</div>` 
+                ? `<div style="font-size:13.5px; font-weight:700; color:#C25A2A; margin-bottom:3px;">${String(itemName).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[m])}</div>` 
                 : '';
 
             if (typeof Swal !== 'undefined') {
@@ -1222,14 +1200,14 @@
                     toast: true,
                     position: 'top-end',
                     icon: 'success',
-                    iconColor: '#D9582B',
+                    iconColor: '#C25A2A',
                     html: `
-                        <div style="text-align:left; font-family:'Plus Jakarta Sans','Plus Jakarta Sans',sans-serif; padding-right:6px;">
+                        <div style="text-align:left; font-family:'DM Sans','Poppins',sans-serif; padding-right:6px;">
                             <div style="font-size:14px; font-weight:800; color:#111827; margin-bottom:2px; display:flex; align-items:center; gap:5px;">
                                 <span>🛒</span> <span>${titleText}</span>
                             </div>
                             ${itemHighlight}
-                            <div style="font-size:12px; color:#4A403A; line-height:1.45;">
+                            <div style="font-size:12px; color:#4B5563; line-height:1.45;">
                                 ${phrase}
                             </div>
                         </div>

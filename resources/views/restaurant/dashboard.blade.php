@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('content')
 
-{{-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"> --}}
+{{-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> --}}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
 <style>
@@ -11,7 +11,7 @@
       --cream:     #F6F1E8;
       --cream2:    #EDE5D4;
       --cream3:    #E0D5C0;
-      --terra:     #D9582B;
+      --terra:     #C25A2A;
       --terra-l:   #D97040;
       --terra-d:   #8C3D1A;
       --terra-bg:  rgba(194,90,42,0.08);
@@ -48,7 +48,7 @@
     .qr-btn {
       display: flex; align-items: center; gap: 7px;
       background: var(--terra); color: #fff; border: none; border-radius: 9px;
-      padding: 9px 18px; font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 9px 18px; font-family: 'Poppins', sans-serif;
       font-size: 13px; font-weight: 600; cursor: pointer;
       transition: all .22s var(--ease);
       box-shadow: 0 3px 12px rgba(194,90,42,0.3);
@@ -488,7 +488,7 @@
     }
     .qr-url-row input {
       background: transparent; border: none; outline: none;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: var(--muted2); flex: 1; min-width: 0;
+      font-family: 'Poppins', sans-serif; font-size: 12px; color: var(--muted2); flex: 1; min-width: 0;
     }
     .copy-btn {
       background: var(--terra-bg); border: 1px solid rgba(194,90,42,0.2);
@@ -498,7 +498,7 @@
     .copy-btn:hover { background: var(--terra); color: #fff; }
     .dl-btn {
       width: 100%; background: var(--terra); color: #fff; border: none;
-      border-radius: 10px; padding: 13px; font-family: 'Plus Jakarta Sans', sans-serif;
+      border-radius: 10px; padding: 13px; font-family: 'Poppins', sans-serif;
       font-size: 14px; font-weight: 600; cursor: pointer; transition: all .22s;
       box-shadow: 0 4px 16px rgba(194,90,42,0.3);
     }
@@ -540,7 +540,7 @@
         <p class="pg-sub" id="pgDate">Loading…</p>
 
         <div class="flex justify-start sm:justify-end gap-2 sm:gap-3 items-center flex-wrap mt-3">
-            <a href="{{ route('restaurant.ai_analytics.index') }}" target="_blank" style="display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg, #1A1208, #2E2318); color:#fff; border:1px solid var(--terra); border-radius:9px; padding:9px 16px; font-family:'Plus Jakarta Sans',sans-serif; font-size:12.5px; font-weight:600; text-decoration:none; box-shadow:0 3px 12px rgba(194,90,42,0.25); transition:all .2s ease;">
+            <a href="{{ route('restaurant.ai_analytics.index') }}" target="_blank" style="display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg, #1A1208, #2E2318); color:#fff; border:1px solid var(--terra); border-radius:9px; padding:9px 16px; font-family:'Poppins',sans-serif; font-size:12.5px; font-weight:600; text-decoration:none; box-shadow:0 3px 12px rgba(194,90,42,0.25); transition:all .2s ease;">
                 <span style="font-size:15px;">🤖</span> AI Analytics & Growth Engine <span style="color:#4ADE80; font-size:12px;">↗</span>
             </a>
             <button class="qr-btn" onclick="openQrModal()">
@@ -614,11 +614,11 @@
               <!-- Today's Highlight Box -->
               <div class="mb-5 p-4 rounded-xl bg-orange-50/50 border border-orange-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <div class="flex items-center gap-3">
-                      <div class="w-10 h-10 rounded-full bg-[#D9582B] text-white flex items-center justify-center font-bold text-base">
+                      <div class="w-10 h-10 rounded-full bg-[#C25A2A] text-white flex items-center justify-center font-bold text-base">
                           🕒
                       </div>
                       <div>
-                          <p class="text-xs font-bold uppercase tracking-wider text-[#D9582B]">
+                          <p class="text-xs font-bold uppercase tracking-wider text-[#C25A2A]">
                               Today's Operating Schedule ({{ $todayName }})
                           </p>
                           <p class="text-base font-bold text-gray-900 mt-0.5">
@@ -650,10 +650,10 @@
                           }
                           $isToday = ($day === $todayName);
                       @endphp
-                      <div class="p-3 rounded-xl border text-center transition {{ $isToday ? 'border-[#D9582B] bg-white ring-2 ring-orange-100' : 'border-gray-200 bg-gray-50/50' }}">
-                          <p class="text-xs font-bold {{ $isToday ? 'text-[#D9582B]' : 'text-gray-700' }}">
+                      <div class="p-3 rounded-xl border text-center transition {{ $isToday ? 'border-[#C25A2A] bg-white ring-2 ring-orange-100' : 'border-gray-200 bg-gray-50/50' }}">
+                          <p class="text-xs font-bold {{ $isToday ? 'text-[#C25A2A]' : 'text-gray-700' }}">
                               {{ substr($day, 0, 3) }}
-                              @if($isToday)<span class="text-[10px] block font-normal text-[#D9582B]">(Today)</span>@endif
+                              @if($isToday)<span class="text-[10px] block font-normal text-[#C25A2A]">(Today)</span>@endif
                           </p>
                           @if($isDayEnabled)
                               <p class="text-[11px] font-semibold text-gray-800 mt-1.5 leading-tight">
@@ -707,7 +707,7 @@
                       @if($restaurant->deliveryCharges()->exists())
                           <div class="flex justify-end">
                               <a href="{{ route('restaurant.delivery-charges.index') }}"
-                                class="inline-flex items-center px-4 py-2 bg-[#D9582B] text-white rounded-lg hover:bg-blue-700 transition">
+                                class="inline-flex items-center px-4 py-2 bg-[#C25A2A] text-white rounded-lg hover:bg-blue-700 transition">
                                   <i data-lucide="truck" class="w-4 h-4 mr-2"></i>
                                   Manage Delivery Charges
                               </a>
@@ -722,7 +722,7 @@
 
                               <div class="mt-3">
                                   <a href="{{ route('restaurant.delivery-charges.index') }}"
-                                    class="inline-flex items-center px-4 py-2 bg-[#D9582B] text-white rounded-lg hover:bg-blue-700 transition">
+                                    class="inline-flex items-center px-4 py-2 bg-[#C25A2A] text-white rounded-lg hover:bg-blue-700 transition">
                                       <i data-lucide="truck" class="w-4 h-4 mr-2"></i>
                                       Add Delivery Charges
                                   </a>
@@ -807,7 +807,7 @@
             </div>
             <div class="donut-legend">
               <div class="legend-row">
-                <div class="legend-left"><span class="legend-dot" style="background:#D9582B"></span> Pending</div>
+                <div class="legend-left"><span class="legend-dot" style="background:#C25A2A"></span> Pending</div>
                 <div class="legend-right">{{ $pendingOrders }}</div>
               </div>
               <div class="legend-row">
@@ -1030,7 +1030,7 @@ for(let i=6;i>=0;i--){
   days.push(d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'}));
 }
 
-Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+Chart.defaults.font.family = "'Poppins', sans-serif";
 
 // Bar chart
 new Chart(document.getElementById('barChart').getContext('2d'), {
@@ -1042,7 +1042,7 @@ new Chart(document.getElementById('barChart').getContext('2d'), {
         label: 'Orders',
         data: [0,0,0,0,0,0, {{ $orders }}],
         backgroundColor: 'rgba(194,90,42,0.15)',
-        borderColor: '#D9582B',
+        borderColor: '#C25A2A',
         borderWidth: 2,
         borderRadius: 6,
         borderSkipped: false,
@@ -1100,7 +1100,7 @@ new Chart(document.getElementById('donutChart').getContext('2d'), {
     datasets: [{
       data: total > 0 ? [pending, completed, other] : [1,0,0],
       backgroundColor: ['rgba(194,90,42,0.75)','rgba(61,140,90,0.75)','rgba(194,58,42,0.6)'],
-      borderColor:     ['#D9582B','#3D8C5A','#C23A2A'],
+      borderColor:     ['#C25A2A','#3D8C5A','#C23A2A'],
       borderWidth: 2, hoverOffset: 6,
     }]
   },

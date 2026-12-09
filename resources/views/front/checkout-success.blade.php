@@ -3,7 +3,7 @@
 @section('content')
 
 <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #F5F0E8; }
+    body { font-family: 'Poppins', sans-serif; background: #F5F0E8; }
 
     .success-page-wrap {
         min-height: 100vh;
@@ -24,7 +24,7 @@
 
     .card-top-bar {
         height: 6px;
-        background: #D9582B;
+        background: #C25A2A;
     }
 
     .card-inner { padding: 2.5rem 2.5rem 2rem; }
@@ -39,20 +39,20 @@
     }
     .hyst-logo-icon {
         width: 36px; height: 36px;
-        background: #D9582B;
+        background: #C25A2A;
         border-radius: 10px;
         display: flex; align-items: center; justify-content: center;
         flex-shrink: 0;
     }
     .hyst-logo-text {
         font-weight: 800; font-size: 19px;
-        color: #1A1411; letter-spacing: -0.4px;
+        color: #0D0D0D; letter-spacing: -0.4px;
     }
 
     /* Success icon */
     .success-icon-wrap {
         width: 90px; height: 90px;
-        background: linear-gradient(135deg, #FBE9E1 0%, #fde8dc 100%);
+        background: linear-gradient(135deg, #fff5f0 0%, #fde8dc 100%);
         border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
         margin: 0 auto 1.25rem;
@@ -60,7 +60,7 @@
     }
     .success-checkmark {
         width: 38px; height: 38px;
-        stroke: #D9582B;
+        stroke: #C25A2A;
         stroke-width: 2.5;
         fill: none;
         stroke-linecap: round;
@@ -82,7 +82,7 @@
 
     .success-heading {
         font-size: 21px; font-weight: 700;
-        color: #1A1411; margin: 0 0 6px;
+        color: #0D0D0D; margin: 0 0 6px;
         text-align: center;
     }
     .success-sub {
@@ -92,7 +92,7 @@
 
     /* Divider */
     .hyst-divider {
-        height: 1px; background: #E8DFD2;
+        height: 1px; background: #EBE5DE;
         margin: 0 0 1.5rem;
     }
 
@@ -110,8 +110,8 @@
     }
 
     .detail-box {
-        background: #FAF6EF;
-        border: 1.5px solid #E8DFD2;
+        background: #FDFAF7;
+        border: 1.5px solid #EBE5DE;
         border-radius: 12px;
         padding: 14px 16px;
     }
@@ -127,7 +127,7 @@
     .detail-box-value {
         font-size: 14px;
         font-weight: 700;
-        color: #1A1411;
+        color: #0D0D0D;
         margin: 0;
         word-break: break-all;
     }
@@ -135,7 +135,7 @@
 
     /* Amount highlight box */
     .amount-box {
-        background: linear-gradient(135deg, #D9582B 0%, #B8431B 100%);
+        background: linear-gradient(135deg, #C25A2A 0%, #A84B22 100%);
         border-radius: 14px;
         padding: 18px 20px;
         display: flex;
@@ -186,16 +186,16 @@
 
     /* Countdown */
     .redirect-box {
-        background: #FAF6EF;
-        border: 1.5px solid #E8DFD2;
+        background: #FDFAF7;
+        border: 1.5px solid #EBE5DE;
         border-radius: 14px;
         padding: 20px;
         text-align: center;
     }
     .redirect-spinner {
         width: 36px; height: 36px;
-        border: 3px solid #E8DFD2;
-        border-top-color: #D9582B;
+        border: 3px solid #EBE5DE;
+        border-top-color: #C25A2A;
         border-radius: 50%;
         animation: spin 0.8s linear infinite;
         margin: 0 auto 12px;
@@ -204,7 +204,7 @@
 
     .redirect-title {
         font-size: 14px; font-weight: 700;
-        color: #1A1411; margin: 0 0 4px;
+        color: #0D0D0D; margin: 0 0 4px;
     }
     .redirect-sub {
         font-size: 12px; color: #AAA; margin: 0 0 12px;
@@ -214,7 +214,7 @@
         align-items: center; justify-content: center;
         width: 48px; height: 48px;
         border-radius: 50%;
-        background: #D9582B;
+        background: #C25A2A;
         color: #fff;
         font-size: 20px;
         font-weight: 800;

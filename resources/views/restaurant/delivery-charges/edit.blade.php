@@ -128,7 +128,7 @@
 
                 <button
                     type="submit"
-                    class="inline-flex items-center px-5 py-2.5 bg-[#D9582B] hover:bg-green-700 text-white rounded-lg transition">
+                    class="inline-flex items-center px-5 py-2.5 bg-[#C25A2A] hover:bg-green-700 text-white rounded-lg transition">
                     <i data-lucide="save" class="w-4 h-4 mr-2"></i>
                     Update Delivery Charge
                 </button>

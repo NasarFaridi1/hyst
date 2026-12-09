@@ -78,7 +78,7 @@
             <aside class="policy-sidebar" aria-label="Table of Contents">
                 <div class="sidebar-card">
                     <div class="sidebar-header">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9582B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C25A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
                         <span>Sections in this Policy</span>
                     </div>
                     <nav class="sidebar-links">
@@ -342,7 +342,7 @@
                     <div class="section-content">
                         <div class="compliance-highlight-box">
                             <div class="highlight-header">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8431B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C42D0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"></polygon><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                                 <strong>Google Play & Apple App Store Mandatory Compliance Notice</strong>
                             </div>
                             <p>
@@ -406,14 +406,14 @@
                         <div class="security-grid">
                             <div class="security-card">
                                 <div class="sec-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9582B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C25A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                                 </div>
                                 <h4>In Transit (Network Encryption)</h4>
                                 <p>All communications between your mobile device and HYST UK cloud servers are encrypted using industry-standard <strong>Transport Layer Security (HTTPS / TLS 1.2 and TLS 1.3)</strong> with strict certificate verification.</p>
                             </div>
                             <div class="security-card">
                                 <div class="sec-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9582B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C25A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                                 </div>
                                 <h4>At Rest (Storage Encryption)</h4>
                                 <p>User passwords are irreversibly hashed using secure cryptographic algorithms (Bcrypt/Argon2). Sensitive session tokens are encrypted and kept in secure, sandboxed private storage.</p>
@@ -487,7 +487,7 @@
                             <div class="contact-card">
                                 <span class="c-label">Organization</span>
                                 <span class="c-val"><strong>HYST UK</strong></span>
-                                <small style="color:#8A7F77;margin-top:4px;">London, United Kingdom</small>
+                                <small style="color:#6B7280;margin-top:4px;">London, United Kingdom</small>
                             </div>
                             <div class="contact-card">
                                 <span class="c-label">Official Website</span>
@@ -521,7 +521,7 @@
 .hyst-policy-wrapper {
     background: #FAF8F5;
     color: #1F2937;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.75;
     padding-bottom: 60px;
 }
@@ -544,11 +544,11 @@
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: #8A7F77;
+    color: #6B7280;
     margin-bottom: 18px;
 }
 .policy-breadcrumbs a {
-    color: #D9582B;
+    color: #C25A2A;
     text-decoration: none;
     font-weight: 500;
 }
@@ -559,7 +559,7 @@
     color: #D1D5DB;
 }
 .crumb-active {
-    color: #4A403A;
+    color: #374151;
     font-weight: 600;
 }
 
@@ -567,8 +567,8 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #FBE9E1;
-    color: #D9582B;
+    background: #FFF0EC;
+    color: #C25A2A;
     border: 1px solid rgba(194, 90, 42, 0.2);
     border-radius: 999px;
     padding: 4px 14px;
@@ -581,7 +581,7 @@
 .badge-dot {
     width: 8px;
     height: 8px;
-    background: #D9582B;
+    background: #C25A2A;
     border-radius: 50%;
     display: inline-block;
 }
@@ -597,7 +597,7 @@
 
 .hero-subtitle {
     font-size: 16px;
-    color: #4A403A;
+    color: #4B5563;
     max-width: 880px;
     line-height: 1.7;
     margin-bottom: 28px;
@@ -632,7 +632,7 @@
     color: #111827;
 }
 .meta-link {
-    color: #D9582B;
+    color: #C25A2A;
     text-decoration: none;
     font-weight: 600;
     font-size: 14px;
@@ -661,7 +661,7 @@
     transition: all 0.2s ease;
 }
 .action-primary {
-    background: #D9582B;
+    background: #C25A2A;
     color: #FFFFFF;
 }
 .action-primary:hover {
@@ -681,7 +681,7 @@
 }
 .action-outline {
     background: #FFFFFF;
-    color: #4A403A;
+    color: #374151;
     border: 1px solid #D1D5DB;
 }
 .action-outline:hover {
@@ -745,13 +745,13 @@
     padding: 8px 12px;
     border-radius: 8px;
     font-size: 13px;
-    color: #4A403A;
+    color: #4B5563;
     text-decoration: none;
     transition: all 0.15s ease;
 }
 .toc-link:hover {
-    background: #FBE9E1;
-    color: #D9582B;
+    background: #FFF0EC;
+    color: #C25A2A;
 }
 .toc-num {
     display: inline-flex;
@@ -761,13 +761,13 @@
     height: 22px;
     border-radius: 6px;
     background: #F3F4F6;
-    color: #4A403A;
+    color: #374151;
     font-size: 11px;
     font-weight: 700;
     flex-shrink: 0;
 }
 .toc-link:hover .toc-num {
-    background: #D9582B;
+    background: #C25A2A;
     color: #FFFFFF;
 }
 .highlight-toc {
@@ -797,14 +797,14 @@
 }
 .help-desc {
     font-size: 12px;
-    color: #8A7F77;
+    color: #6B7280;
     line-height: 1.5;
     margin-bottom: 8px;
 }
 .help-link {
     display: inline-block;
     font-size: 12px;
-    color: #D9582B;
+    color: #C25A2A;
     font-weight: 700;
     text-decoration: none;
 }
@@ -832,8 +832,8 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #D9582B;
-    background: #FBE9E1;
+    color: #C25A2A;
+    background: #FFF0EC;
     padding: 3px 10px;
     border-radius: 6px;
     margin-bottom: 12px;
@@ -850,7 +850,7 @@
     letter-spacing: -0.01em;
 }
 .section-content p {
-    color: #4A403A;
+    color: #4B5563;
     font-size: 15px;
     line-height: 1.8;
     margin-bottom: 14px;
@@ -868,7 +868,7 @@
 }
 .law-pill {
     background: #F3F4F6;
-    color: #4A403A;
+    color: #374151;
     border: 1px solid #E5E7EB;
     font-size: 12px;
     font-weight: 600;
@@ -908,8 +908,8 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: #FBE9E1;
-    color: #D9582B;
+    background: #FFF0EC;
+    color: #C25A2A;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -917,7 +917,7 @@
 }
 .feature-details {
     font-size: 14px;
-    color: #4A403A;
+    color: #4B5563;
     line-height: 1.6;
 }
 .feature-details strong {
@@ -967,7 +967,7 @@
     font-size: 11px;
     font-family: monospace;
     background: #ECE6DC;
-    color: #4A403A;
+    color: #4B5563;
     padding: 2px 6px;
     border-radius: 4px;
     display: inline-block;
@@ -975,7 +975,7 @@
 }
 .perm-desc {
     font-size: 13px !important;
-    color: #4A403A !important;
+    color: #4B5563 !important;
     line-height: 1.6 !important;
     margin-bottom: 0 !important;
 }
@@ -996,8 +996,8 @@
 .purpose-num {
     font-size: 12px;
     font-weight: 800;
-    color: #D9582B;
-    background: #FBE9E1;
+    color: #C25A2A;
+    background: #FFF0EC;
     width: 28px;
     height: 28px;
     border-radius: 8px;
@@ -1014,7 +1014,7 @@
 }
 .purpose-card p {
     font-size: 13px !important;
-    color: #4A403A !important;
+    color: #4B5563 !important;
     line-height: 1.6 !important;
     margin-bottom: 0 !important;
 }
@@ -1071,13 +1071,13 @@
     font-weight: 700;
     text-transform: uppercase;
     background: #F3F4F6;
-    color: #4A403A;
+    color: #4B5563;
     padding: 2px 7px;
     border-radius: 4px;
 }
 .provider-card p {
     font-size: 13px !important;
-    color: #4A403A !important;
+    color: #4B5563 !important;
     line-height: 1.6 !important;
     margin-bottom: 0 !important;
 }
@@ -1126,7 +1126,7 @@
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    color: #D9582B;
+    color: #C25A2A;
     margin-bottom: 6px;
 }
 .del-method-card h4 {
@@ -1137,12 +1137,12 @@
 }
 .del-method-card p {
     font-size: 13px !important;
-    color: #4A403A !important;
+    color: #4B5563 !important;
     line-height: 1.6 !important;
     margin-bottom: 0 !important;
 }
 .portal-link {
-    color: #D9582B;
+    color: #C25A2A;
     text-decoration: underline;
     font-weight: 700;
 }
@@ -1176,7 +1176,7 @@
 }
 .timeline-list li {
     font-size: 14px;
-    color: #4A403A;
+    color: #4B5563;
     line-height: 1.7;
     margin-bottom: 10px;
 }
@@ -1190,7 +1190,7 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 14px;
-    background: #FBE9E1;
+    background: #FFF0EC;
     border: 1px solid rgba(194, 90, 42, 0.25);
     border-radius: 12px;
     padding: 14px 20px;
@@ -1218,7 +1218,7 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: #FBE9E1;
+    background: #FFF0EC;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1232,7 +1232,7 @@
 }
 .security-card p {
     font-size: 13.5px !important;
-    color: #4A403A !important;
+    color: #4B5563 !important;
     line-height: 1.65 !important;
     margin-bottom: 0 !important;
 }
@@ -1260,7 +1260,7 @@
 }
 .right-item p {
     font-size: 13.5px !important;
-    color: #4A403A !important;
+    color: #4B5563 !important;
     line-height: 1.6 !important;
     margin-bottom: 0 !important;
 }
@@ -1278,13 +1278,13 @@
 .exercise-rights-callout p {
     margin: 0 !important;
     font-size: 14px !important;
-    color: #4A403A !important;
+    color: #374151 !important;
 }
 .email-badge-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #D9582B;
+    background: #C25A2A;
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 600;
@@ -1327,7 +1327,7 @@
     color: #111827;
 }
 .c-link {
-    color: #D9582B;
+    color: #C25A2A;
     text-decoration: none;
     font-weight: 700;
     font-size: 15px;
@@ -1343,13 +1343,13 @@
 }
 .footer-note p {
     font-size: 13px !important;
-    color: #8A7F77 !important;
+    color: #6B7280 !important;
     line-height: 1.6 !important;
     margin-bottom: 0 !important;
 }
 
 .text-link {
-    color: #D9582B;
+    color: #C25A2A;
     text-decoration: underline;
     font-weight: 600;
 }

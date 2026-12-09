@@ -39,7 +39,7 @@
             </form>
 
             <a href="{{ route('admin.matchday.players.create') }}" 
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9582B] hover:bg-[#a94c20] text-white text-sm font-bold shadow-sm transition">
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C25A2A] hover:bg-[#a94c20] text-white text-sm font-bold shadow-sm transition">
                 <i data-lucide="plus" style="width:18px; height:18px;"></i>
                 <span>Add New Player</span>
             </a>
@@ -90,7 +90,7 @@
                            name="search" 
                            value="{{ request('search') }}" 
                            placeholder="e.g. Kane, Saka, Palmer, Arsenal..."
-                           class="w-full border border-gray-200 rounded-xl pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                           class="w-full border border-gray-200 rounded-xl pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                     <div class="absolute left-3 top-2.5 text-gray-400">
                         <i data-lucide="search" style="width:16px; height:16px;"></i>
                     </div>
@@ -100,7 +100,7 @@
             <!-- Position Filter -->
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1">Position</label>
-                <select name="position" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                <select name="position" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                     <option value="">All Positions</option>
                     <option value="GK" {{ request('position') == 'GK' ? 'selected' : '' }}>Goalkeeper (GK)</option>
                     <option value="DEF" {{ request('position') == 'DEF' ? 'selected' : '' }}>Defender (DEF)</option>
@@ -112,7 +112,7 @@
             <!-- Rarity Filter -->
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1">Rarity</label>
-                <select name="rarity" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                <select name="rarity" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                     <option value="">All Rarities</option>
                     <option value="legendary" {{ request('rarity') == 'legendary' ? 'selected' : '' }}>Legendary</option>
                     <option value="epic" {{ request('rarity') == 'epic' ? 'selected' : '' }}>Epic</option>
@@ -124,7 +124,7 @@
             <!-- Status Filter -->
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1">Status</label>
-                <select name="status" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                <select name="status" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                     <option value="">All Statuses</option>
                     <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
                     <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
@@ -307,7 +307,7 @@
                                                 ⚡ Sync Official 23 Squad
                                             </button>
                                         </form>
-                                        <a href="{{ route('admin.matchday.players.create') }}" class="px-3.5 py-2 bg-[#D9582B] hover:bg-[#a94c20] text-white rounded-xl text-xs font-bold transition">
+                                        <a href="{{ route('admin.matchday.players.create') }}" class="px-3.5 py-2 bg-[#C25A2A] hover:bg-[#a94c20] text-white rounded-xl text-xs font-bold transition">
                                             + Add Player
                                         </a>
                                     </div>

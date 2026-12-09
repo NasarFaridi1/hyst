@@ -108,7 +108,7 @@
             @csrf
 
             <button
-                class="bg-[#D9582B] hover:bg-blue-700 text-white px-6 py-2 rounded">
+                class="bg-[#C25A2A] hover:bg-blue-700 text-white px-6 py-2 rounded">
                 Generate Authorization URL
             </button>
 
@@ -135,7 +135,7 @@
                 <a
                     href="{{ session('auth_url') }}"
                     target="_blank"
-                    class="bg-[#D9582B] hover:bg-green-700 text-white px-5 py-2 rounded">
+                    class="bg-[#C25A2A] hover:bg-green-700 text-white px-5 py-2 rounded">
 
                     Open Google Authorization
 
@@ -144,7 +144,7 @@
                 <button
                     type="button"
                     onclick="copyText('{{ session('auth_url') }}')"
-                    class="bg-[#D9582B] hover:bg-gray-800 text-white px-5 py-2 rounded">
+                    class="bg-[#C25A2A] hover:bg-gray-800 text-white px-5 py-2 rounded">
 
                     Copy URL
 
@@ -195,7 +195,7 @@
             @enderror
 
             <button
-                class="mt-5 bg-[#D9582B] hover:bg-indigo-700 text-white px-6 py-2 rounded">
+                class="mt-5 bg-[#C25A2A] hover:bg-indigo-700 text-white px-6 py-2 rounded">
 
                 Generate Refresh Token
 
@@ -224,7 +224,7 @@
             class="w-full border rounded-lg p-3 bg-gray-50">{{ session('refresh_token') }}</textarea>
 
         <button
-            class="mt-4 bg-[#D9582B] hover:bg-green-700 text-white px-5 py-2 rounded"
+            class="mt-4 bg-[#C25A2A] hover:bg-green-700 text-white px-5 py-2 rounded"
             onclick="copyRefreshToken()">
 
             Copy Refresh Token

@@ -7,7 +7,7 @@
         --cream:     #F6F1E8;
         --cream2:    #EDE5D4;
         --cream3:    #E0D5C0;
-        --terra:     #D9582B;
+        --terra:     #C25A2A;
         --terra-l:   #D97040;
         --terra-d:   #8C3D1A;
         --terra-bg:  rgba(194,90,42,0.08);

@@ -3,7 +3,7 @@
 @section('content')
 
 <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { font-family: 'Poppins', sans-serif; }
 
     .hyst-page { background: #F5F0E8; min-height: 100vh; padding: 2rem 1.5rem; }
 
@@ -15,16 +15,16 @@
         gap: 1rem;
         flex-wrap: wrap;
     }
-    .page-title { font-size: 22px; font-weight: 800; color: #1A1411; margin: 0 0 3px; letter-spacing: -0.3px; }
+    .page-title { font-size: 22px; font-weight: 800; color: #0D0D0D; margin: 0 0 3px; letter-spacing: -0.3px; }
     .page-sub { font-size: 13px; color: #999; margin: 0; font-weight: 400; }
 
     .btn-add {
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        background: #D9582B;
+        background: #C25A2A;
         color: #fff;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 13.5px;
         font-weight: 700;
         border: none;
@@ -35,7 +35,7 @@
         transition: background 0.16s, transform 0.12s;
         white-space: nowrap;
     }
-    .btn-add:hover { background: #B8431B; transform: scale(1.01); color: #fff; }
+    .btn-add:hover { background: #A84B22; transform: scale(1.01); color: #fff; }
 
     .btn-back {
         display: inline-flex;
@@ -43,10 +43,10 @@
         gap: 7px;
         background: #fff;
         color: #555;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 13.5px;
         font-weight: 600;
-        border: 1.5px solid #E8DFD2;
+        border: 1.5px solid #EBE5DE;
         border-radius: 12px;
         padding: 10px 18px;
         cursor: pointer;
@@ -54,7 +54,7 @@
         transition: border-color 0.16s, color 0.16s;
         white-space: nowrap;
     }
-    .btn-back:hover { border-color: #D9582B; color: #D9582B; }
+    .btn-back:hover { border-color: #C25A2A; color: #C25A2A; }
 
     .hyst-card {
         background: #fff;
@@ -82,34 +82,34 @@
         left: 13px;
         top: 50%;
         transform: translateY(-50%);
-        color: #D9582B;
+        color: #C25A2A;
         display: flex;
         align-items: center;
         pointer-events: none;
     }
     .search-input {
         width: 100%;
-        border: 1.5px solid #E8DFD2;
+        border: 1.5px solid #EBE5DE;
         padding: 10px 14px 10px 40px;
         border-radius: 10px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 13.5px;
-        color: #1A1411;
-        background: #FAF6EF;
+        color: #0D0D0D;
+        background: #FDFAF7;
         outline: none;
         box-sizing: border-box;
         transition: border-color 0.18s;
     }
     .search-input::placeholder { color: #BFBAB3; }
-    .search-input:focus { border-color: #D9582B; background: #fff; }
+    .search-input:focus { border-color: #C25A2A; background: #fff; }
 
     .btn-search {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #D9582B;
+        background: #C25A2A;
         color: #fff;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 13px;
         font-weight: 600;
         border: none;
@@ -118,7 +118,7 @@
         cursor: pointer;
         transition: background 0.16s;
     }
-    .btn-search:hover { background: #B8431B; }
+    .btn-search:hover { background: #A84B22; }
 
     .btn-reset {
         display: inline-flex;
@@ -126,17 +126,17 @@
         gap: 6px;
         background: #F5F0E8;
         color: #888;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 13px;
         font-weight: 600;
-        border: 1.5px solid #E8DFD2;
+        border: 1.5px solid #EBE5DE;
         border-radius: 10px;
         padding: 10px 16px;
         cursor: pointer;
         text-decoration: none;
         transition: border-color 0.16s, color 0.16s;
     }
-    .btn-reset:hover { border-color: #D9582B; color: #D9582B; }
+    .btn-reset:hover { border-color: #C25A2A; color: #C25A2A; }
 
     .hyst-table { width: 100%; border-collapse: collapse; }
     .hyst-table thead tr { background: #FDF5F0; }
@@ -144,7 +144,7 @@
         padding: 12px 16px;
         font-size: 11px;
         font-weight: 700;
-        color: #D9582B;
+        color: #C25A2A;
         text-transform: uppercase;
         letter-spacing: 0.07em;
         text-align: left;
@@ -159,14 +159,14 @@
         vertical-align: middle;
     }
     .hyst-table tbody tr:last-child td { border-bottom: none; }
-    .hyst-table tbody tr:hover { background: #FAF6EF; }
+    .hyst-table tbody tr:hover { background: #FDFAF7; }
 
     .cat-img {
         width: 48px;
         height: 48px;
         border-radius: 10px;
         object-fit: cover;
-        border: 1.5px solid #E8DFD2;
+        border: 1.5px solid #EBE5DE;
     }
     .img-placeholder {
         width: 48px;
@@ -176,8 +176,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #D9582B;
-        border: 1.5px solid #E8DFD2;
+        color: #C25A2A;
+        border: 1.5px solid #EBE5DE;
     }
 
     .badge {
@@ -210,7 +210,7 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 12px;
         font-weight: 600;
         border: none;
@@ -237,7 +237,7 @@
         align-items: center;
         justify-content: center;
         margin: 0 auto 1rem;
-        color: #D9582B;
+        color: #C25A2A;
     }
     .empty-state p { font-size: 14px; font-weight: 500; color: #999; }
 
@@ -313,7 +313,7 @@
                             </div>
                         @endif
                     </td>
-                    <td style="font-weight:600; color:#1A1411;">{{ $category->name }}</td>
+                    <td style="font-weight:600; color:#0D0D0D;">{{ $category->name }}</td>
                     <td>
                         @if(optional($category->parent)->name)
                             <span class="parent-chip">{{ $category->parent->name }}</span>

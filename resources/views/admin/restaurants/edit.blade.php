@@ -27,7 +27,7 @@
     <!-- Verifone Cloud POS Integration Banner -->
     <div class="mb-8 bg-orange-50/70 border border-orange-200 p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#D9582B] flex items-center justify-center font-bold text-lg">
+            <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#C25A2A] flex items-center justify-center font-bold text-lg">
                 📲
             </div>
             <div>
@@ -48,7 +48,7 @@
                 </p>
             </div>
         </div>
-        <a href="{{ route('admin.restaurants.verifone', $restaurant->id) }}" class="bg-[#D9582B] hover:bg-[#B8431B] text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow transition flex items-center gap-2 whitespace-nowrap">
+        <a href="{{ route('admin.restaurants.verifone', $restaurant->id) }}" class="bg-[#C25A2A] hover:bg-[#A84B22] text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow transition flex items-center gap-2 whitespace-nowrap">
             <span>⚙️</span> Add / Manage Verifone Details
         </a>
     </div>

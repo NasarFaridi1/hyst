@@ -24,18 +24,18 @@
         .logo-title {
             font-size: 24px;
             font-weight: 800;
-            color: #D9582B;
+            color: #C25A2A;
             margin: 0;
         }
         .report-subtitle {
-            color: #8A7F77;
+            color: #6B7280;
             font-size: 13px;
             margin-top: 4px;
         }
         .meta-box {
             text-align: right;
             font-size: 12px;
-            color: #4A403A;
+            color: #4B5563;
         }
 
         /* Summary Stats Cards */
@@ -55,7 +55,7 @@
             font-size: 10px;
             font-weight: 700;
             text-transform: uppercase;
-            color: #8A7F77;
+            color: #6B7280;
             letter-spacing: 0.5px;
         }
         .stat-card-val {
@@ -149,7 +149,7 @@
 <body>
 
     <div class="print-btn-bar">
-        <a href="javascript:history.back()" style="color: #8A7F77; text-decoration: none; font-weight: 600;">&larr; Back to Admin Panel</a>
+        <a href="javascript:history.back()" style="color: #6B7280; text-decoration: none; font-weight: 600;">&larr; Back to Admin Panel</a>
         <button onclick="window.print()" class="btn-print">🖨️ Print or Save as PDF</button>
     </div>
 
@@ -180,7 +180,7 @@
         <div class="stat-card">
             <div class="stat-card-title">Successful Payments</div>
             <div class="stat-card-val">£{{ number_format($paidAmount, 2) }}</div>
-            <div style="font-size:11px; color:#8A7F77; margin-top:2px;">{{ $paidCount }} Paid Orders</div>
+            <div style="font-size:11px; color:#6B7280; margin-top:2px;">{{ $paidCount }} Paid Orders</div>
         </div>
         <div class="stat-card">
             <div class="stat-card-title">Refunded Total</div>

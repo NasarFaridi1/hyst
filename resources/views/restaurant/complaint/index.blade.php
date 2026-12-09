@@ -31,7 +31,7 @@
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="Search order ID, user, status..."
-                class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#D9582B] text-sm">
+                class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#C25A2A] text-sm">
 
             <div class="flex gap-2">
                 <button

@@ -4,13 +4,13 @@
 
 @section('content')
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
 
     .f-page {
-        background: #FAF6EF;
+        background: #FAF7F2;
         min-height: 100vh;
         padding: 30px 16px 80px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'DM Sans', sans-serif;
     }
     .f-container {
         max-width: 1140px;
@@ -30,7 +30,7 @@
         box-shadow: 0 10px 30px rgba(10, 25, 47, 0.2);
     }
     .f-prize-card h1 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 26px;
         font-weight: 800;
         margin: 0 0 6px;
@@ -57,18 +57,18 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: #FAF6EF;
+        background: #FAF7F2;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-weight: 800;
         font-size: 13px;
         color: #111;
         margin-right: 14px;
     }
     .rank-1 { background: #FEF3C7; color: #B45309; }
-    .rank-2 { background: #E5E7EB; color: #4A403A; }
+    .rank-2 { background: #E5E7EB; color: #374151; }
     .rank-3 { background: #FFEDD5; color: #9A3412; }
 
     @media (max-width: 991px) {
@@ -98,7 +98,7 @@
 
             {{-- LEADERBOARD TABLE --}}
             <div class="f-leaderboard-card">
-                <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #111;">
+                <div style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #111;">
                     Top Managers Ranking
                 </div>
 
@@ -110,7 +110,7 @@
                                 {{ $rank }}
                             </div>
                             <div>
-                                <strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: #111;">
+                                <strong style="font-family: 'Poppins', sans-serif; font-size: 14px; color: #111;">
                                     {{ $mgr->name }}
                                 </strong>
                                 <div style="font-size: 12px; color: #888;">
@@ -120,7 +120,7 @@
                         </div>
 
                         <div style="text-align: right;">
-                            <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: #D9582B;">
+                            <span style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 800; color: #C25A2A;">
                                 {{ $mgr->points }} pts
                             </span>
                         </div>
@@ -128,7 +128,7 @@
                 @empty
                     <div style="text-align: center; padding: 40px; color: #9CA3AF;">
                         <p style="margin: 0 0 10px; font-size: 14px;">Season has just kicked off! Challenge friends to get on the leaderboard.</p>
-                        <a href="{{ route('matchday.challenges') }}" style="background: #D9582B; color: #fff; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 13px; text-decoration: none;">
+                        <a href="{{ route('matchday.challenges') }}" style="background: #C25A2A; color: #fff; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 13px; text-decoration: none;">
                             Start a Challenge
                         </a>
                     </div>

@@ -13,14 +13,14 @@
       <div class="flex justify-between items-center">
         <div>
           <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">Active HYST Charge</p>
-          <h3 class="text-2xl font-bold text-[#D9582B] mt-1">
+          <h3 class="text-2xl font-bold text-[#C25A2A] mt-1">
             {{ $activeCharge ? number_format($activeCharge->percentage, 2) . '%' : '0.00%' }}
           </h3>
           <p class="text-xs text-gray-400 mt-1">
             Status: {{ ($activeCharge && $activeCharge->is_active) ? 'Active' : 'Disabled' }}
           </p>
         </div>
-        <div class="w-12 h-12 bg-orange-50 rounded-full flex items-center justify-center text-[#D9582B]">
+        <div class="w-12 h-12 bg-orange-50 rounded-full flex items-center justify-center text-[#C25A2A]">
           <i data-lucide="percent" class="w-6 h-6"></i>
         </div>
       </div>
@@ -56,7 +56,7 @@
   <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
     <h2 class="text-lg font-semibold text-gray-800 mb-2">Quick Actions</h2>
     <p class="text-sm text-gray-500 mb-4">Manage the additional percentage charge applied to products on the store front.</p>
-    <a href="{{ route('system_admin.product-charges.index') }}" class="inline-flex items-center gap-2 bg-[#D9582B] text-white px-4 py-2.5 rounded-lg hover:bg-[#a84c22] transition-colors text-sm font-medium">
+    <a href="{{ route('system_admin.product-charges.index') }}" class="inline-flex items-center gap-2 bg-[#C25A2A] text-white px-4 py-2.5 rounded-lg hover:bg-[#a84c22] transition-colors text-sm font-medium">
       <i data-lucide="percent" class="w-4 h-4"></i> Manage Product Charges
     </a>
   </div>

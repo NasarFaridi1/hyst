@@ -35,7 +35,7 @@
                        name="name" 
                        value="{{ old('name', $campaign->name) }}" 
                        required 
-                       class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                       class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                 @error('name') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
             </div>
 
@@ -44,7 +44,7 @@
                 <label class="block text-xs font-bold text-gray-700 mb-1.5">Description</label>
                 <textarea name="description" 
                           rows="3" 
-                          class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">{{ old('description', $campaign->description) }}</textarea>
+                          class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">{{ old('description', $campaign->description) }}</textarea>
             </div>
 
             <!-- Parameters Grid -->
@@ -58,7 +58,7 @@
                            name="min_order_amount" 
                            value="{{ old('min_order_amount', $campaign->min_order_amount) }}" 
                            required 
-                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                     <span class="text-[11px] text-gray-400 mt-1 block">Orders equal or above this earn a card pack.</span>
                 </div>
 
@@ -70,7 +70,7 @@
                            name="choices_per_order" 
                            value="{{ old('choices_per_order', $campaign->choices_per_order) }}" 
                            min="1" max="10" required 
-                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                     <span class="text-[11px] text-gray-400 mt-1 block">Customer picks 1 player from this batch.</span>
                 </div>
 
@@ -82,7 +82,7 @@
                            name="entitlement_expiry_days" 
                            value="{{ old('entitlement_expiry_days', $campaign->entitlement_expiry_days) }}" 
                            min="1" max="365" required 
-                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                     <span class="text-[11px] text-gray-400 mt-1 block">Days customer has to open their pack.</span>
                 </div>
             </div>
@@ -94,14 +94,14 @@
                     <input type="datetime-local" 
                            name="starts_at" 
                            value="{{ old('starts_at', $campaign->starts_at ? $campaign->starts_at->format('Y-m-d\TH:i') : '') }}" 
-                           class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40">
+                           class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1.5">End Date & Time</label>
                     <input type="datetime-local" 
                            name="ends_at" 
                            value="{{ old('ends_at', $campaign->ends_at ? $campaign->ends_at->format('Y-m-d\TH:i') : '') }}" 
-                           class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40">
+                           class="w-full border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40">
                 </div>
             </div>
 
@@ -119,7 +119,7 @@
 
             <div class="flex items-center gap-3">
                 <button type="submit" 
-                        class="flex-1 bg-[#D9582B] hover:bg-[#a94c20] text-white py-3 px-6 rounded-xl font-bold text-sm shadow-md transition text-center">
+                        class="flex-1 bg-[#C25A2A] hover:bg-[#a94c20] text-white py-3 px-6 rounded-xl font-bold text-sm shadow-md transition text-center">
                     Update Campaign
                 </button>
                 <a href="{{ route('admin.matchday.campaigns.index') }}" 

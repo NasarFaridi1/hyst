@@ -1,41 +1,37 @@
-@extends('front.layouts.app')
-
-@section('content')
 <style>
     .restaurant-grid{
         display:grid;
-        grid-template-columns:repeat(3,minmax(0,1fr));
-        gap:24px;
+        grid-template-columns:repeat(4,minmax(0,1fr));
+        gap:20px;
     }
 
     .restaurant-card{
-        background:var(--white, #fff);
+        background:#fff;
         border-radius:16px;
         overflow:hidden;
-        box-shadow:0 4px 16px rgba(26,20,17,0.07);
+        box-shadow:0 2px 10px rgba(13,13,13,0.05);
         transition:transform .2s, box-shadow .2s;
-        border:1px solid var(--line, #E8DFD2);
+        border:1px solid #F0F0EC;
         cursor:pointer;
         display:flex;
         flex-direction:column;
     }
 
     .restaurant-card:hover{
-        transform:translateY(-4px);
-        box-shadow:0 16px 32px rgba(26,20,17,0.13);
+        transform:translateY(-3px);
+        box-shadow:0 12px 28px rgba(13,13,13,0.1);
     }
 
     .restaurant-image-wrap{
         position:relative;
         overflow:hidden;
-        aspect-ratio:384/165;
-        background:var(--sand, #F2EADD);
+        aspect-ratio:4/3;
     }
 
     .restaurant-image{
         width:100%;
         height:100%;
-        object-fit:cover;
+        /* object-fit:cover; */
         transition:transform .4s;
         display:block;
     }
@@ -46,36 +42,38 @@
 
     .open-badge{
         position:absolute;
-        top:12px;
-        left:12px;
-        background:var(--green-t, #E3F3EA);
-        color:var(--green, #1F7A4D);
+        top:10px;
+        left:10px;
+        background:rgba(13,13,13,0.82);
+        color:#fff;
         padding:4px 10px;
-        border-radius:999px;
+        border-radius:20px;
         font-size:11px;
-        font-weight:700;
-        font-family:var(--font, 'Plus Jakarta Sans', sans-serif);
+        font-weight:600;
+        font-family:'Poppins',sans-serif;
         display:flex;
         align-items:center;
         gap:5px;
     }
+
+    
 
     .offer-strip{
         position:absolute;
         bottom:0;
         left:0;
         right:0;
-        background:linear-gradient(0deg, rgba(26,20,17,0.78) 0%, rgba(26,20,17,0) 100%);
+        background:linear-gradient(0deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 100%);
         color:#fff;
-        padding:22px 14px 8px;
+        padding:22px 12px 8px;
         font-size:12px;
         font-weight:700;
-        font-family:var(--font, 'Plus Jakarta Sans', sans-serif);
+        font-family:'Poppins',sans-serif;
         letter-spacing:.2px;
     }
 
     .restaurant-body{
-        padding:16px;
+        padding:14px 16px 16px;
         flex:1;
         display:flex;
         flex-direction:column;
@@ -91,10 +89,10 @@
 
     .restaurant-title{
         margin:0;
-        font-size:17px;
+        font-size:16px;
         font-weight:700;
-        color:var(--ink, #1A1411);
-        font-family:var(--font, 'Plus Jakarta Sans', sans-serif);
+        color:#0D0D0D;
+        font-family:'Poppins',sans-serif;
         line-height:1.3;
         overflow:hidden;
         text-overflow:ellipsis;
@@ -106,25 +104,24 @@
         display:flex;
         align-items:center;
         gap:3px;
-        background:var(--gold-t, #FDF1D6);
-        color:var(--gold, #B7791F);
-        padding:3px 8px;
-        border-radius:8px;
+        background:#0D7D3C;
+        color:#fff;
+        padding:3px 7px;
+        border-radius:6px;
         font-size:12px;
         font-weight:700;
-        font-family:var(--font, 'Plus Jakarta Sans', sans-serif);
+        font-family:'Poppins',sans-serif;
     }
 
     .rating-pill.no-rating{
-        background:var(--sand, #F2EADD);
-        color:var(--mute, #8A7F77);
+        background:#9CA3AF;
     }
 
     .restaurant-meta-line{
-        font-size:13px;
-        color:var(--mute, #8A7F77);
-        font-family:var(--font, 'Plus Jakarta Sans', sans-serif);
-        margin:0 0 8px;
+        font-size:12.5px;
+        color:#6B7280;
+        font-family:'Poppins',sans-serif;
+        margin:0 0 6px;
         overflow:hidden;
         text-overflow:ellipsis;
         white-space:nowrap;
@@ -132,7 +129,7 @@
 
     .restaurant-meta-line .dot{
         margin:0 5px;
-        color:var(--line, #E8DFD2);
+        color:#D1D5DB;
     }
 
     .restaurant-footer{
@@ -140,31 +137,33 @@
         align-items:center;
         justify-content:space-between;
         margin-top:auto;
-        padding-top:10px;
-        border-top:1px dashed var(--line, #E8DFD2);
+        padding-top:8px;
+        border-top:1px dashed #EFEAE0;
     }
 
     .hygiene-tag{
-        font-size:11.5px;
+        font-size:11px;
         font-weight:700;
-        color:var(--green, #1F7A4D);
+        color:#065F46;
         display:flex;
         align-items:center;
         gap:4px;
     }
 
     .delivery-tag{
-        font-size:11.5px;
+        font-size:11px;
         font-weight:700;
-        color:var(--brand, #D9582B);
+        color:#16A34A;
         display:flex;
         align-items:center;
         gap:4px;
     }
 
+    /* Search bar */
+    /* Main Top Tabs */
     .main-tabs-wrap{
         display:flex;
-        gap:10px;
+        gap:12px;
         justify-content:center;
         align-items:center;
         margin-bottom:20px;
@@ -175,67 +174,69 @@
         display:flex;
         align-items:center;
         gap:8px;
-        padding:10px 22px;
-        border-radius:12px;
-        background:var(--white, #fff);
-        border:1px solid var(--line, #E8DFD2);
-        color:var(--ink2, #4A403A);
+        padding:10px 24px;
+        border-radius:999px;
+        background:#fff;
+        border:1px solid #E9E4D8;
+        color:#374151;
         font-size:14px;
         font-weight:600;
-        font-family:var(--font, 'Plus Jakarta Sans', sans-serif);
+        font-family:'Poppins',sans-serif;
         cursor:pointer;
         transition:all .2s ease;
+        box-shadow:0 2px 8px rgba(13,13,13,0.04);
         user-select:none;
     }
 
     .main-tab-btn:hover{
-        border-color:var(--brand, #D9582B);
-        color:var(--brand, #D9582B);
+        border-color:#0D0D0D;
+        color:#0D0D0D;
     }
 
     .main-tab-btn.active-main-tab{
-        background:var(--brand, #D9582B);
-        border-color:var(--brand, #D9582B);
+        background:#0D0D0D;
+        border-color:#0D0D0D;
         color:#fff;
-        box-shadow:0 4px 14px rgba(217,88,43,0.25);
+        box-shadow:0 4px 14px rgba(13,13,13,0.25);
     }
 
+    /* Search bar */
     .restaurant-search-wrap{
         display:flex;
         align-items:center;
         gap:10px;
         max-width:560px;
         margin:0 auto 28px;
-        background:var(--white, #fff);
-        border:1px solid var(--line, #E8DFD2);
-        border-radius:12px;
-        padding:6px 6px 6px 16px;
-        box-shadow:0 4px 16px rgba(26,20,17,0.05);
+        background:#fff;
+        border:1px solid #E9E4D8;
+        border-radius:14px;
+        padding:6px 6px 6px 18px;
+        box-shadow:0 4px 16px rgba(13,13,13,0.05);
     }
 
     #restaurantSearch{
         flex:1;
-        border:none !important;
-        outline:none !important;
-        box-shadow:none !important;
-        padding:10px 0 !important;
+        border:none;
+        outline:none;
+        padding:10px 0;
         font-size:14px;
         font-family:inherit;
-        color:var(--ink, #1A1411);
-        background:transparent !important;
+        color:#0D0D0D;
+        background:transparent;
     }
 
     .search-icon-btn{
         width:40px;
         height:40px;
         border-radius:10px;
-        background:var(--brand, #D9582B);
+        background:#C25A2A;
         display:flex;
         align-items:center;
         justify-content:center;
         flex-shrink:0;
     }
 
+    /* Quick filter chips */
     .filter-chips{
         display:flex;
         gap:10px;
@@ -250,30 +251,30 @@
         gap:6px;
         padding:9px 16px;
         border-radius:999px;
-        background:var(--white, #fff);
-        border:1px solid var(--line, #E8DFD2);
-        color:var(--ink2, #4A403A);
+        background:#fff;
+        border:1px solid #E9E4D8;
+        color:#374151;
         font-size:13px;
         font-weight:600;
-        font-family:var(--font, 'Plus Jakarta Sans', sans-serif);
+        font-family:'Poppins',sans-serif;
         cursor:pointer;
         transition:.2s;
         user-select:none;
     }
 
     .filter-chip:hover{
-        border-color:var(--brand, #D9582B);
-        color:var(--brand, #D9582B);
+        border-color:#C25A2A;
     }
 
     .filter-chip.active-chip{
-        background:var(--ink, #1A1411);
-        border-color:var(--ink, #1A1411);
+        background:#0D0D0D;
+        border-color:#0D0D0D;
         color:#fff;
     }
 
+    /* Category strip */
     .category-filter{
-        min-width:86px;
+        min-width:80px;
         cursor:pointer;
         text-align:center;
         transition:.2s;
@@ -284,10 +285,10 @@
         width:64px;
         height:64px;
         margin:auto;
-        border-radius:14px;
+        border-radius:50%;
         overflow:hidden;
-        border:2px solid var(--line, #E8DFD2);
-        background:var(--white, #fff);
+        border:2px solid #EFE9DF;
+        background:#fff;
         display:flex;
         align-items:center;
         justify-content:center;
@@ -304,31 +305,58 @@
     .category-filter span{
         display:block;
         margin-top:8px;
-        font-weight:700;
+        font-weight:600;
         font-size:12.5px;
-        color:var(--ink2, #4A403A);
-        font-family:var(--font, 'Plus Jakarta Sans', sans-serif);
+        color:#374151;
+        font-family:'Poppins',sans-serif;
     }
 
     .active-category .category-image{
-        border-color:var(--brand, #D9582B);
-        box-shadow:0 0 0 3px var(--brand-t, #FBE9E1);
+        border-color:#C25A2A;
+        box-shadow:0 0 0 3px rgba(194,90,42,0.15);
     }
 
     .active-category span{
-        color:var(--brand, #D9582B);
+        color:#C25A2A;
     }
 
     .category-scroll{
         display:flex;
-        gap:16px;
+        gap:18px;
         overflow-x:auto;
         overflow-y:hidden;
         padding:6px 4px 10px;
-        scrollbar-width:thin;
-        scrollbar-color:var(--line, #E8DFD2) transparent;
+        /* scrollbar-width:none;
+        -ms-overflow-style:none; */
+        /* Firefox */
+        scrollbar-width: thin;
+        scrollbar-color: #999 #f1f1f1;
     }
 
+    /* Chrome, Edge, Safari */
+    .category-scroll::-webkit-scrollbar{
+        height: 5px;   /* Thin horizontal scrollbar */
+    }
+
+    .category-scroll::-webkit-scrollbar-track{
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .category-scroll::-webkit-scrollbar-thumb{
+        background: #999;
+        border-radius: 10px;
+    }
+
+    .category-scroll::-webkit-scrollbar-thumb:hover{
+        background: #666;
+    }
+
+    /* .category-scroll::-webkit-scrollbar{
+        display:none;
+    } */
+
+    /* Tablet */
     @media(max-width:992px){
         .restaurant-grid{
             grid-template-columns:repeat(2,minmax(0,1fr));
@@ -336,52 +364,88 @@
         }
     }
 
+    /* Mobile */
     @media(max-width:768px){
-        .restaurants-container{ padding:0 16px !important; }
-        .main-tabs-wrap{
-            display:flex;
-            flex-wrap:nowrap;
-            justify-content:flex-start;
-            gap:8px;
-            overflow-x:auto;
-            padding:4px 4px 10px 4px;
-            margin-bottom:16px;
-            scrollbar-width:none;
+        .restaurants-container{
+            padding: 0 16px !important;
         }
-        .main-tabs-wrap::-webkit-scrollbar{ display:none; }
-        .main-tab-btn{ flex-shrink:0; white-space:nowrap; padding:9px 16px; font-size:13px; }
-        .restaurant-grid{ grid-template-columns:1fr; gap:14px; }
+        .main-tabs-wrap{
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 4px 4px 10px 4px;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+        }
+        .main-tabs-wrap::-webkit-scrollbar{
+            display: none;
+        }
+        .main-tab-btn{
+            flex-shrink: 0;
+            white-space: nowrap;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            gap: 6px;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .restaurant-grid{
+            grid-template-columns:1fr;
+            gap:14px;
+        }
         .page-title{ font-size:24px !important; }
         .filter-chips{ justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; padding-bottom:4px; }
     }
+
+    @media(min-width:520px) and (max-width:768px){
+        .main-tabs-wrap{
+            justify-content: center;
+        }
+    }
+
+    @media(max-width:480px){
+        .main-tab-btn{
+            padding: 8px 14px;
+            font-size: 12.5px;
+            gap: 5px;
+        }
+        .page-title{ font-size:21px !important; }
+    }
 </style>
 
-<section id="restaurants" style="background:var(--bg, #FAF6EF); padding:32px 0 48px;">
-    <div style="max-width:1200px; margin:auto; padding:0 16px;" class="restaurants-container">
+<section id="restaurants" style="background:#FAF7F2; padding:20px 0;">
 
+    <div style="max-width:1300px; margin:auto; padding:0 24px;" class="restaurants-container">
+
+        <!-- MAIN TABS -->
         <div class="main-tabs-wrap">
             <button type="button" class="main-tab-btn active-main-tab" data-main-tab="restaurant">
                 <span>🍽️</span> Restaurant
             </button>
             <button type="button" class="main-tab-btn" data-main-tab="convenience">
-                <span>🏪</span> Convenience Store
+                <span>🏪</span> Convinience store
             </button>
             <button type="button" class="main-tab-btn" data-main-tab="party">
                 <span>🎂</span> Party and Cakes
             </button>
         </div>
 
-        <div style="text-align:center; margin-bottom:20px;">
-            <h1 class="page-title" style="font-size:32px; font-weight:800; margin:0 0 8px; color:var(--ink, #1A1411); font-family:var(--font, 'Plus Jakarta Sans', sans-serif); letter-spacing:-.02em;">
+        <div style="text-align:center; margin-bottom:15px;">
+            <h1 class="page-title" style="font-size:26px; font-weight:800; margin:0 0 6px; color:#0D0D0D; font-family:'Poppins',sans-serif; letter-spacing:-.4px;">
                 Discover Restaurants in Hounslow, London
             </h1>
-            <p style="color:var(--ink2, #4A403A); font-size:15px; margin:0; line-height:1.5;">
-                Discover local restaurants in Hounslow, TW3 &amp; surrounding West London areas. Order directly at true menu prices with zero hidden markups.
+            <p style="color:#4B5563; font-size:15px; margin:0; line-height:1.5;">
+                Discover local restaurants in Hounslow, TW3 & surrounding West London areas. Order directly at true menu prices with zero hidden markups.
             </p>
         </div>
 
+        <!-- SEARCH -->
         <div class="restaurant-search-wrap">
-            <i data-lucide="search" style="width:18px; height:18px; color:var(--mute, #8A7F77); flex-shrink:0;"></i>
+            <i data-lucide="search" style="width:18px; height:18px; color:#9CA3AF; flex-shrink:0;"></i>
             <input type="text" id="restaurantSearch" placeholder="Search restaurant...">
             <div class="search-icon-btn">
                 <i data-lucide="search" style="width:16px; height:16px; color:#fff;"></i>
@@ -555,11 +619,11 @@
                     <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
                         @foreach($restaurant->dietary_categories as $dCat)
                             @if($dCat === 'halal')
-                                <span style="background:#FEF3C7; color:#92400E; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Plus Jakarta Sans',sans-serif;">🌙 Halal</span>
+                                <span style="background:#FEF3C7; color:#92400E; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Poppins',sans-serif;">🌙 Halal</span>
                             @elseif($dCat === 'vegan')
-                                <span style="background:#DCFCE7; color:#166534; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Plus Jakarta Sans',sans-serif;">🌱 Vegan</span>
+                                <span style="background:#DCFCE7; color:#166534; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Poppins',sans-serif;">🌱 Vegan</span>
                             @elseif($dCat === 'vegetable' || $dCat === 'vegetarian')
-                                <span style="background:#E0E7FF; color:#3730A3; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Plus Jakarta Sans',sans-serif;">🥗 Vegetarian</span>
+                                <span style="background:#E0E7FF; color:#3730A3; font-size:10px; font-weight:700; padding:2px 7px; border-radius:12px; font-family:'Poppins',sans-serif;">🥗 Vegetarian</span>
                             @endif
                         @endforeach
                     </div>
@@ -615,21 +679,21 @@
             style="grid-column:1/-1;text-align:center;background:#fff;padding:80px 20px;border-radius:24px;box-shadow:0 5px 20px rgba(0,0,0,0.06);">
 
             <div
-                style="width:88px;height:88px;background:#FBE9E1;border-radius:22px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;">
+                style="width:88px;height:88px;background:#FFF2EE;border-radius:22px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;">
 
                 <i data-lucide="search-x"
-                    style="width:40px;height:40px;color:#D9582B;"></i>
+                    style="width:40px;height:40px;color:#C25A2A;"></i>
 
             </div>
 
             <h2
-                style="font-size:28px;margin-bottom:10px;color:#1A1411;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;">
+                style="font-size:28px;margin-bottom:10px;color:#0D0D0D;font-family:'Poppins',sans-serif;font-weight:800;">
 
                 No Restaurants Found
 
             </h2>
 
-            <p style="color:#8A7F77;font-size:15px;margin:0;">
+            <p style="color:#6B7280;font-size:15px;margin:0;">
 
                 Restaurants will appear here soon.
 
@@ -643,15 +707,15 @@
 
         <!-- LOAD MORE BUTTON -->
         <div id="loadMoreContainer" style="display:none; text-align:center; margin-top:36px; margin-bottom:16px;">
-            <button id="loadMoreBtn" type="button" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#D9582B; color:#ffffff; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:15px; padding:14px 32px; border-radius:14px; border:none; cursor:pointer; transition:all 0.2s ease; box-shadow:0 4px 14px rgba(194,90,42,0.25);">
+            <button id="loadMoreBtn" type="button" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#C25A2A; color:#ffffff; font-family:'Poppins',sans-serif; font-weight:700; font-size:15px; padding:14px 32px; border-radius:14px; border:none; cursor:pointer; transition:all 0.2s ease; box-shadow:0 4px 14px rgba(194,90,42,0.25);">
                 <span>View All Restaurants</span>
                 <i data-lucide="chevron-down" style="width:18px; height:18px;"></i>
             </button>
         </div>
 
         <div id="noFilterResults" style="display:none; grid-column:1/-1; text-align:center; background:#fff; padding:60px 20px; border-radius:24px; box-shadow:0 5px 20px rgba(0,0,0,0.06); margin-top:28px;">
-            <h3 style="font-size:20px; margin-bottom:8px; color:#1A1411; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700;">No matches for that filter</h3>
-            <p style="color:#8A7F77; font-size:14px; margin:0;">Try a different category or clear your search.</p>
+            <h3 style="font-size:20px; margin-bottom:8px; color:#0D0D0D; font-family:'Poppins',sans-serif; font-weight:700;">No matches for that filter</h3>
+            <p style="color:#6B7280; font-size:14px; margin:0;">Try a different category or clear your search.</p>
         </div>
 
     </div>
@@ -774,4 +838,3 @@
     </script>
 
 </section>
-@endsection

@@ -54,7 +54,7 @@
                                    id="inputName" 
                                    value="{{ old('name', $player->name) }}" 
                                    required 
-                                   class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                                   class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                             @error('name') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
@@ -66,7 +66,7 @@
                                    name="display_name" 
                                    id="inputDisplayName" 
                                    value="{{ old('display_name', $player->display_name) }}" 
-                                   class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                                   class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                         </div>
                     </div>
 
@@ -80,7 +80,7 @@
                                    id="inputClub" 
                                    value="{{ old('club_name', $player->club_name) }}" 
                                    required 
-                                   class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                                   class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                             @error('club_name') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                         </div>
 
@@ -91,7 +91,7 @@
                             <input type="text" 
                                    name="nationality" 
                                    value="{{ old('nationality', $player->nationality ?: 'England') }}" 
-                                   class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                                   class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                         </div>
                     </div>
                 </div>
@@ -110,7 +110,7 @@
                             <select name="position" 
                                     id="inputPosition" 
                                     required 
-                                    class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                                    class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                                 <option value="FWD" {{ old('position', $player->position) == 'FWD' ? 'selected' : '' }}>Forward (FWD)</option>
                                 <option value="MID" {{ old('position', $player->position) == 'MID' ? 'selected' : '' }}>Midfielder (MID)</option>
                                 <option value="DEF" {{ old('position', $player->position) == 'DEF' ? 'selected' : '' }}>Defender (DEF)</option>
@@ -127,7 +127,7 @@
                                    name="sub_position" 
                                    id="inputSubPos" 
                                    value="{{ old('sub_position', $player->sub_position) }}" 
-                                   class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                                   class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                         </div>
 
                         <div>
@@ -137,7 +137,7 @@
                             <select name="rarity" 
                                     id="inputRarity" 
                                     required 
-                                    class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                                    class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                                 <option value="legendary" {{ old('rarity', $player->rarity) == 'legendary' ? 'selected' : '' }}>Legendary (Gold)</option>
                                 <option value="epic" {{ old('rarity', $player->rarity) == 'epic' ? 'selected' : '' }}>Epic (Purple)</option>
                                 <option value="rare" {{ old('rarity', $player->rarity) == 'rare' ? 'selected' : '' }}>Rare (Blue)</option>
@@ -176,7 +176,7 @@
                                    id="inputAtt" 
                                    value="{{ old('stat_attack', $player->stat_attack) }}" 
                                    min="0" max="99" required 
-                                   class="w-full bg-white border border-gray-200 rounded-xl px-2.5 py-1.5 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40">
+                                   class="w-full bg-white border border-gray-200 rounded-xl px-2.5 py-1.5 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40">
                         </div>
 
                         <div class="p-3 rounded-2xl border border-gray-200">
@@ -188,7 +188,7 @@
                                    id="inputMid" 
                                    value="{{ old('stat_midfield', $player->stat_midfield) }}" 
                                    min="0" max="99" required 
-                                   class="w-full bg-white border border-gray-200 rounded-xl px-2.5 py-1.5 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40">
+                                   class="w-full bg-white border border-gray-200 rounded-xl px-2.5 py-1.5 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40">
                         </div>
 
                         <div class="p-3 rounded-2xl border border-gray-200">
@@ -200,7 +200,7 @@
                                    id="inputDef" 
                                    value="{{ old('stat_defence', $player->stat_defence) }}" 
                                    min="0" max="99" required 
-                                   class="w-full bg-white border border-gray-200 rounded-xl px-2.5 py-1.5 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40">
+                                   class="w-full bg-white border border-gray-200 rounded-xl px-2.5 py-1.5 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40">
                         </div>
 
                         <div class="p-3 rounded-2xl border border-gray-200 col-span-2 sm:col-span-1">
@@ -212,7 +212,7 @@
                                    id="inputGk" 
                                    value="{{ old('stat_goalkeeping', $player->stat_goalkeeping) }}" 
                                    min="0" max="99" required 
-                                   class="w-full bg-white border border-gray-200 rounded-xl px-2.5 py-1.5 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40">
+                                   class="w-full bg-white border border-gray-200 rounded-xl px-2.5 py-1.5 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40">
                         </div>
                     </div>
                 </div>
@@ -258,7 +258,7 @@
                                id="inputAvatarUrl" 
                                value="{{ old('avatar_url', $player->avatar_url) }}" 
                                placeholder="https://resources.premierleague.com/... or any image link" 
-                               class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40 focus:border-[#D9582B]">
+                               class="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40 focus:border-[#C25A2A]">
                     </div>
                 </div>
 
@@ -277,7 +277,7 @@
                 <!-- Submit Button -->
                 <div class="flex items-center gap-3">
                     <button type="submit" 
-                            class="flex-1 bg-[#D9582B] hover:bg-[#a94c20] text-white py-3 px-6 rounded-xl font-bold text-sm shadow-md transition text-center">
+                            class="flex-1 bg-[#C25A2A] hover:bg-[#a94c20] text-white py-3 px-6 rounded-xl font-bold text-sm shadow-md transition text-center">
                         Update Player Details
                     </button>
                     <a href="{{ route('admin.matchday.players.index') }}" 
@@ -309,7 +309,7 @@
                     <!-- Top Ribbon: OVR & Position -->
                     <div class="flex items-center justify-between mb-3 relative z-10">
                         <div class="flex items-center gap-2">
-                            <span id="previewOvr" class="text-3xl font-black text-amber-400 font-['Plus Jakarta Sans']">{{ $player->overall_rating }}</span>
+                            <span id="previewOvr" class="text-3xl font-black text-amber-400 font-['Poppins']">{{ $player->overall_rating }}</span>
                             <div>
                                 <span id="previewPos" class="text-xs font-black px-2 py-0.5 rounded bg-white/15 text-white">{{ $player->position }}</span>
                                 <div class="text-[10px] text-gray-300 mt-0.5">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</div>
@@ -331,7 +331,7 @@
 
                     <!-- Player Name -->
                     <div class="text-center relative z-10 mt-2 mb-3">
-                        <div id="previewName" class="text-lg font-black tracking-wide text-white font-['Plus Jakarta Sans']">
+                        <div id="previewName" class="text-lg font-black tracking-wide text-white font-['Poppins']">
                             {{ $player->display_name ?: $player->name }}
                         </div>
                         <div id="previewSubPos" class="text-[11px] text-amber-300 font-semibold">

@@ -56,7 +56,7 @@
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
             <div class="flex items-center justify-between pb-5 mb-6 border-b border-gray-100">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#D9582B] flex items-center justify-center font-bold text-lg">
+                    <div class="w-10 h-10 rounded-xl bg-orange-50 text-[#C25A2A] flex items-center justify-center font-bold text-lg">
                         📲
                     </div>
                     <div>
@@ -65,7 +65,7 @@
                     </div>
                 </div>
 
-                <button type="button" onclick="testVerifoneTerminalConnection()" class="bg-orange-50 hover:bg-orange-100 text-[#D9582B] border border-orange-200 font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer">
+                <button type="button" onclick="testVerifoneTerminalConnection()" class="bg-orange-50 hover:bg-orange-100 text-[#C25A2A] border border-orange-200 font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer">
                     🔌 Test Terminal Status
                 </button>
             </div>
@@ -81,14 +81,14 @@
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" name="verifone_enabled" value="1" {{ old('verifone_enabled', $restaurant->verifone_enabled) ? 'checked' : '' }} class="sr-only peer">
-                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D9582B]"></div>
+                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#C25A2A]"></div>
                     </label>
                 </div>
 
                 <!-- Environment -->
                 <div>
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Environment</label>
-                    <select name="verifone_environment" class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50">
+                    <select name="verifone_environment" class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50">
                         <option value="sandbox" {{ old('verifone_environment', $restaurant->verifone_environment) === 'sandbox' ? 'selected' : '' }}>🧪 Sandbox (Test / CST POS)</option>
                         <option value="production" {{ old('verifone_environment', $restaurant->verifone_environment) === 'production' ? 'selected' : '' }}>🚀 Production (Live Terminal)</option>
                     </select>
@@ -98,14 +98,14 @@
                 <div>
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Terminal Serial Number *</label>
                     <input type="text" name="verifone_serial_number" id="verifoneSerialNumberInput" value="{{ old('verifone_serial_number', $restaurant->verifone_serial_number) }}" placeholder="e.g. 453-217-464"
-                        class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white font-mono">
+                        class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white font-mono">
                 </div>
 
                 <!-- Verifone User UID -->
                 <div>
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">User UID (Portal URL)</label>
                     <input type="text" name="verifone_uid" id="verifoneUidInput" value="{{ old('verifone_uid', $restaurant->verifone_uid) }}" placeholder="e.g. 777c31b3-a85f-4823-93a5-9055d1b"
-                        class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
+                        class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
                 </div>
 
                 <!-- Verifone API Key -->
@@ -113,7 +113,7 @@
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">API Key</label>
                     <div class="relative">
                         <input type="password" name="verifone_api_key" id="verifoneApiKeyInput" value="{{ old('verifone_api_key', $restaurant->verifone_api_key) }}" placeholder="cGEFFLjYuUCtmerXlhTf..."
-                            class="w-full border border-gray-200 rounded-xl p-3.5 pr-12 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white font-mono">
+                            class="w-full border border-gray-200 rounded-xl p-3.5 pr-12 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white font-mono">
                         <button type="button" 
                                 onclick="toggleApiKeyVisibility()"
                                 class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 focus:outline-none p-1.5 cursor-pointer"
@@ -150,7 +150,7 @@
                 <div class="md:col-span-2">
                     <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Sale ID (Default: RetailPOS)</label>
                     <input type="text" name="verifone_sale_id" value="{{ old('verifone_sale_id', $restaurant->verifone_sale_id ?? 'RetailPOS') }}" placeholder="RetailPOS"
-                        class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#D9582B] outline-none bg-gray-50/50 focus:bg-white">
+                        class="w-full border border-gray-200 rounded-xl p-3.5 text-sm text-gray-900 focus:ring-2 focus:ring-[#C25A2A] outline-none bg-gray-50/50 focus:bg-white">
                 </div>
             </div>
         </div>
@@ -160,7 +160,7 @@
             <a href="{{ route('admin.restaurants.index') }}" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm px-6 py-3.5 rounded-xl transition">
                 Cancel
             </a>
-            <button type="submit" class="bg-[#D9582B] hover:bg-[#B8431B] text-white font-bold text-sm px-8 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition transform active:scale-95 flex items-center gap-2">
+            <button type="submit" class="bg-[#C25A2A] hover:bg-[#A84B22] text-white font-bold text-sm px-8 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition transform active:scale-95 flex items-center gap-2">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
                 Save Verifone Settings
             </button>

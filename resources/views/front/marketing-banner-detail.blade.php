@@ -5,7 +5,7 @@
 {{-- ===========================
     HERO
 =========================== --}}
-<section style="position:relative;background:#1A1411;color:#fff;padding:70px 0 60px;overflow:hidden;">
+<section style="position:relative;background:#0D0D0D;color:#fff;padding:70px 0 60px;overflow:hidden;">
 
     <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(194,90,42,.08) 1px,transparent 1px);background-size:32px 32px;"></div>
 
@@ -13,7 +13,7 @@
 
         <a href="{{ route('front.banners.index') }}"
            style="display:inline-flex;align-items:center;gap:8px;
-                  color:#D9582B;
+                  color:#C25A2A;
                   text-decoration:none;
                   font-size:14px;
                   margin-bottom:25px;
@@ -34,10 +34,10 @@
                     border-radius:999px;">
 
             <i data-lucide="megaphone"
-               style="width:15px;height:15px;color:#D9582B;"></i>
+               style="width:15px;height:15px;color:#C25A2A;"></i>
 
             <span style="font-size:12px;
-                         color:#D9582B;
+                         color:#C25A2A;
                          font-weight:600;
                          font-family:Poppins,sans-serif;">
                 {{ $banner->category?->name }}
@@ -215,7 +215,7 @@
                                 style="
                                     width:20px;
                                     height:20px;
-                                    color:#D9582B;
+                                    color:#C25A2A;
                                 "
                             ></i>
                         </div>
@@ -260,7 +260,7 @@
                                     style="
                                         width:20px;
                                         height:20px;
-                                        color:#D9582B;
+                                        color:#C25A2A;
                                     "
                                 ></i>
                             </div>
@@ -306,7 +306,7 @@
                                     style="
                                         width:20px;
                                         height:20px;
-                                        color:#D9582B;
+                                        color:#C25A2A;
                                     "
                                 ></i>
                             </div>
@@ -351,7 +351,7 @@
                                 style="
                                     width:20px;
                                     height:20px;
-                                    color:#D9582B;
+                                    color:#C25A2A;
                                 "
                             ></i>
                         </div>
@@ -378,7 +378,7 @@
                             width:100%;
                             padding:15px;
                             border:none;
-                            background:#D9582B;
+                            background:#C25A2A;
                             color:#fff;
                             font-family:Poppins,sans-serif;
                             font-size:16px;
@@ -402,7 +402,7 @@
 
 <section
     style="
-        background:#1A1411;
+        background:#0D0D0D;
         padding:70px 0;
         text-align:center;
     "
@@ -440,7 +440,7 @@
             onclick="openContactModal()"
             style="
                 padding:16px 40px;
-                background:#D9582B;
+                background:#C25A2A;
                 color:#fff;
                 border:none;
                 border-radius:12px;
@@ -531,7 +531,7 @@
     >
         <div
             style="
-                background:#1A1411;
+                background:#0D0D0D;
                 padding:28px;
                 display:flex;
                 justify-content:space-between;
@@ -740,7 +740,7 @@
 
     .form-group input:focus,
     .form-group textarea:focus {
-        border-color: #D9582B;
+        border-color: #C25A2A;
         box-shadow: 0 0 0 3px rgba(194, 90, 42, .15);
     }
 
@@ -753,7 +753,7 @@
 
     .submit-btn {
         flex: 1;
-        background: #D9582B;
+        background: #C25A2A;
         border: none;
         padding: 15px;
         border-radius: 12px;

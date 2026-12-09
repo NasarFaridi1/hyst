@@ -19,7 +19,7 @@
     .orders-card {
         background: #fff;
         border-radius: 24px;
-        border: 1px solid #E8DFD2;
+        border: 1px solid #E8E6E0;
         overflow: hidden;
     }
     .orders-card-header {
@@ -87,7 +87,7 @@
     .badge-accepted { background:#DBEAFE; color:#1D4ED8; }
     .badge-completed{ background:#DCFCE7; color:#15803D; }
     .badge-cancelled{ background:#FEE2E2; color:#B91C1C; }
-    .badge-default  { background:#F3F4F6; color:#4A403A; }
+    .badge-default  { background:#F3F4F6; color:#374151; }
 
     .view-btn {
         display: inline-flex;
@@ -192,7 +192,7 @@
                                 @elseif($order->order_type === 'takeaway')
                                     <span class="badge" style="background:#DBEAFE; color:#1D4ED8;">🥡 Takeaway</span>
                                 @elseif($order->order_type === 'dine_in')
-                                    <span class="badge" style="background:#F3F4F6; color:#4A403A;">🍽️ Dine In</span>
+                                    <span class="badge" style="background:#F3F4F6; color:#374151;">🍽️ Dine In</span>
                                 @else
                                     <span class="badge" style="background:#FFEDD5; color:#C2410C;">🚚 Delivery</span>
                                 @endif

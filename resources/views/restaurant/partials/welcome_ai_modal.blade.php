@@ -14,7 +14,7 @@
     <div id="hyst-welcome-card" class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden transform scale-95 opacity-0 transition-all duration-300 ease-out z-10 my-8">
         
         <!-- Top Gradient Accent Strip -->
-        <div class="h-2.5 w-full bg-gradient-to-r from-[#D9582B] via-[#D97040] to-[#E59866]"></div>
+        <div class="h-2.5 w-full bg-gradient-to-r from-[#C25A2A] via-[#D97040] to-[#E59866]"></div>
 
         <!-- Close Button (Top Right) -->
         <button type="button" onclick="closeWelcomeModal()" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 bg-stone-100 hover:bg-stone-200 p-2 rounded-full transition-colors duration-150 focus:outline-none" title="Close">
@@ -27,16 +27,16 @@
             
             <!-- Header Section -->
             <div class="flex items-start gap-4 mb-5">
-                <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#D9582B] to-[#8C3D1A] flex items-center justify-center text-white shadow-lg shadow-[#D9582B]/30 flex-shrink-0">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#C25A2A] to-[#8C3D1A] flex items-center justify-center text-white shadow-lg shadow-[#C25A2A]/30 flex-shrink-0">
                     <span class="text-2xl sm:text-3xl">👋</span>
                 </div>
                 <div class="pr-8">
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-[11px] font-bold text-amber-800 tracking-wider uppercase mb-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#D9582B] animate-pulse"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#C25A2A] animate-pulse"></span>
                         Welcome Back
                     </div>
                     <h2 class="text-xl sm:text-2xl font-extrabold text-[#1A1208] leading-tight">
-                        Great to see you, <span class="text-[#D9582B]">{{ $restaurantName }}</span>!
+                        Great to see you, <span class="text-[#C25A2A]">{{ $restaurantName }}</span>!
                     </h2>
                     <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
                         Your dashboard is loaded and ready. Let's make today your most profitable day yet!
@@ -47,7 +47,7 @@
             <!-- Spotlight Card: AI Analytics Feature -->
             <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-stone-900 via-stone-900 to-[#2A1810] text-white border border-stone-800 shadow-inner relative overflow-hidden mb-6">
                 <!-- Background decorative glowing shapes -->
-                <div class="absolute -right-8 -top-8 w-40 h-40 bg-[#D9582B]/20 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -right-8 -top-8 w-40 h-40 bg-[#C25A2A]/20 rounded-full blur-2xl pointer-events-none"></div>
                 <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
                 <div class="relative z-10">
@@ -71,7 +71,7 @@
                     <!-- Feature Bullet Points -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <div class="bg-white/5 hover:bg-white/10 transition-colors border border-white/10 rounded-xl p-3">
-                            <div class="w-7 h-7 rounded-lg bg-[#D9582B]/30 border border-[#D9582B]/50 flex items-center justify-center text-amber-300 text-sm mb-2">
+                            <div class="w-7 h-7 rounded-lg bg-[#C25A2A]/30 border border-[#C25A2A]/50 flex items-center justify-center text-amber-300 text-sm mb-2">
                                 🎯
                             </div>
                             <div class="font-semibold text-xs text-white mb-0.5">Win-Back Dormant</div>
@@ -102,7 +102,7 @@
                 <button type="button" onclick="closeWelcomeModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-stone-300 text-stone-700 hover:text-stone-900 hover:bg-stone-100 font-semibold text-xs sm:text-sm transition-all focus:outline-none">
                     Continue to Dashboard
                 </button>
-                <a href="{{ route('restaurant.ai_analytics.index') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#D9582B] to-[#D97040] hover:from-[#B04E20] hover:to-[#D9582B] text-white font-bold text-xs sm:text-sm shadow-lg shadow-[#D9582B]/30 hover:shadow-xl hover:shadow-[#D9582B]/40 transform hover:-translate-y-0.5 transition-all text-center">
+                <a href="{{ route('restaurant.ai_analytics.index') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#C25A2A] to-[#D97040] hover:from-[#B04E20] hover:to-[#C25A2A] text-white font-bold text-xs sm:text-sm shadow-lg shadow-[#C25A2A]/30 hover:shadow-xl hover:shadow-[#C25A2A]/40 transform hover:-translate-y-0.5 transition-all text-center">
                     <span>Explore AI Analytics</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>

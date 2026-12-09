@@ -3,19 +3,19 @@
 @section('content')
 
 <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { font-family: 'Poppins', sans-serif; }
     .hyst-page { background: #F5F0E8; min-height: 100vh; padding: 2rem 1.5rem; }
     .page-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.75rem; gap:1rem; flex-wrap:wrap; }
-    .page-title { font-size:22px; font-weight:800; color:#1A1411; margin:0 0 3px; letter-spacing:-0.3px; }
+    .page-title { font-size:22px; font-weight:800; color:#0D0D0D; margin:0 0 3px; letter-spacing:-0.3px; }
     .page-sub { font-size:13px; color:#999; margin:0; }
-    .btn-back { display:inline-flex; align-items:center; gap:7px; background:#fff; color:#555; font-family:'Plus Jakarta Sans',sans-serif; font-size:13.5px; font-weight:600; border:1.5px solid #E8DFD2; border-radius:12px; padding:10px 18px; cursor:pointer; text-decoration:none; transition:border-color 0.16s,color 0.16s; }
-    .btn-back:hover { border-color:#D9582B; color:#D9582B; }
+    .btn-back { display:inline-flex; align-items:center; gap:7px; background:#fff; color:#555; font-family:'Poppins',sans-serif; font-size:13.5px; font-weight:600; border:1.5px solid #EBE5DE; border-radius:12px; padding:10px 18px; cursor:pointer; text-decoration:none; transition:border-color 0.16s,color 0.16s; }
+    .btn-back:hover { border-color:#C25A2A; color:#C25A2A; }
 
     .hyst-card { background:#fff; border-radius:20px; box-shadow:0 4px 30px rgba(194,90,42,0.09),0 1px 4px rgba(0,0,0,0.05); overflow:hidden; }
 
     .card-head { padding:1.4rem 1.75rem; border-bottom:1.5px solid #F0EAE2; display:flex; align-items:center; gap:12px; }
-    .card-head-icon { width:38px; height:38px; background:#FDF0E8; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#D9582B; flex-shrink:0; }
-    .card-head-title { font-size:15px; font-weight:700; color:#1A1411; margin:0; }
+    .card-head-icon { width:38px; height:38px; background:#FDF0E8; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#C25A2A; flex-shrink:0; }
+    .card-head-title { font-size:15px; font-weight:700; color:#0D0D0D; margin:0; }
     .card-head-sub { font-size:12px; color:#AAA; margin:2px 0 0; }
 
     .card-body { padding:1.75rem; }
@@ -27,19 +27,19 @@
     .field-label { font-size:11px; font-weight:700; color:#555; letter-spacing:0.07em; text-transform:uppercase; }
 
     .field-wrap { position:relative; }
-    .field-icon { position:absolute; left:13px; top:50%; transform:translateY(-50%); color:#D9582B; pointer-events:none; display:flex; align-items:center; }
-    .field-icon-top { position:absolute; left:13px; top:14px; color:#D9582B; pointer-events:none; display:flex; align-items:center; }
+    .field-icon { position:absolute; left:13px; top:50%; transform:translateY(-50%); color:#C25A2A; pointer-events:none; display:flex; align-items:center; }
+    .field-icon-top { position:absolute; left:13px; top:14px; color:#C25A2A; pointer-events:none; display:flex; align-items:center; }
 
     .field-input, .field-select {
-        width:100%; border:1.5px solid #E8DFD2;
+        width:100%; border:1.5px solid #EBE5DE;
         padding:12px 14px 12px 40px; border-radius:12px;
-        font-family:'Plus Jakarta Sans',sans-serif; font-size:14px;
-        color:#1A1411; background:#FAF6EF; outline:none;
+        font-family:'Poppins',sans-serif; font-size:14px;
+        color:#0D0D0D; background:#FDFAF7; outline:none;
         box-sizing:border-box; transition:border-color 0.18s,background 0.18s;
         -webkit-appearance:none; appearance:none;
     }
     .field-input::placeholder { color:#BFBAB3; }
-    .field-input:focus, .field-select:focus { border-color:#D9582B; background:#fff; }
+    .field-input:focus, .field-select:focus { border-color:#C25A2A; background:#fff; }
 
     .field-select {
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23C25A2A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
@@ -51,50 +51,50 @@
         background-image:none; padding:12px 14px 12px 40px; min-height:140px;
     }
     select.field-select[multiple] option { padding:7px 6px; border-radius:6px; }
-    select.field-select[multiple] option:checked { background:#FDF0E8; color:#D9582B; }
+    select.field-select[multiple] option:checked { background:#FDF0E8; color:#C25A2A; }
 
     .field-textarea {
-        width:100%; border:1.5px solid #E8DFD2;
+        width:100%; border:1.5px solid #EBE5DE;
         padding:12px 14px 12px 40px; border-radius:12px;
-        font-family:'Plus Jakarta Sans',sans-serif; font-size:14px;
-        color:#1A1411; background:#FAF6EF; outline:none;
+        font-family:'Poppins',sans-serif; font-size:14px;
+        color:#0D0D0D; background:#FDFAF7; outline:none;
         box-sizing:border-box; resize:vertical; min-height:110px;
         transition:border-color 0.18s,background 0.18s;
     }
     .field-textarea::placeholder { color:#BFBAB3; }
-    .field-textarea:focus { border-color:#D9582B; background:#fff; }
+    .field-textarea:focus { border-color:#C25A2A; background:#fff; }
 
     .file-zone {
         border:1.5px dashed #D8CECC; border-radius:12px;
-        padding:1.1rem 1.25rem; background:#FAF6EF;
+        padding:1.1rem 1.25rem; background:#FDFAF7;
         transition:border-color 0.18s,background 0.18s;
         display:flex; align-items:center; gap:10px; cursor:pointer;
         position:relative;
     }
-    .file-zone:hover { border-color:#D9582B; background:#FDF8F5; }
+    .file-zone:hover { border-color:#C25A2A; background:#FDF8F5; }
     .file-zone input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
-    .file-zone-icon { width:36px; height:36px; background:#F5F0E8; border-radius:9px; display:flex; align-items:center; justify-content:center; color:#D9582B; flex-shrink:0; }
+    .file-zone-icon { width:36px; height:36px; background:#F5F0E8; border-radius:9px; display:flex; align-items:center; justify-content:center; color:#C25A2A; flex-shrink:0; }
     .file-zone-text { font-size:13px; color:#AAA; font-weight:500; line-height:1.4; }
-    .file-zone-text span { color:#D9582B; font-weight:700; }
+    .file-zone-text span { color:#C25A2A; font-weight:700; }
     .file-zone-text small { display:block; font-size:11px; color:#CCC; }
 
     .form-divider { height:1.5px; background:#F0EAE2; grid-column:1/-1; margin:0.25rem 0; }
 
     .form-footer { padding:1.25rem 1.75rem; border-top:1.5px solid #F0EAE2; display:flex; align-items:center; justify-content:flex-end; gap:12px; }
 
-    .btn-submit { display:inline-flex; align-items:center; gap:8px; background:#D9582B; color:#fff; font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:700; border:none; border-radius:12px; padding:13px 28px; cursor:pointer; transition:background 0.16s,transform 0.12s; }
-    .btn-submit:hover { background:#B8431B; transform:scale(1.01); }
+    .btn-submit { display:inline-flex; align-items:center; gap:8px; background:#C25A2A; color:#fff; font-family:'Poppins',sans-serif; font-size:14px; font-weight:700; border:none; border-radius:12px; padding:13px 28px; cursor:pointer; transition:background 0.16s,transform 0.12s; }
+    .btn-submit:hover { background:#A84B22; transform:scale(1.01); }
 
-    .btn-cancel { display:inline-flex; align-items:center; gap:7px; background:#F5F0E8; color:#888; font-family:'Plus Jakarta Sans',sans-serif; font-size:13.5px; font-weight:600; border:1.5px solid #E8DFD2; border-radius:12px; padding:12px 20px; cursor:pointer; text-decoration:none; transition:border-color 0.16s,color 0.16s; }
-    .btn-cancel:hover { border-color:#D9582B; color:#D9582B; }
+    .btn-cancel { display:inline-flex; align-items:center; gap:7px; background:#F5F0E8; color:#888; font-family:'Poppins',sans-serif; font-size:13.5px; font-weight:600; border:1.5px solid #EBE5DE; border-radius:12px; padding:12px 20px; cursor:pointer; text-decoration:none; transition:border-color 0.16s,color 0.16s; }
+    .btn-cancel:hover { border-color:#C25A2A; color:#C25A2A; }
 
     .field-hint { font-size:11px; color:#BBB; margin-top:2px; }
 
     .current-preview { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-    .current-preview img { width:56px; height:56px; border-radius:10px; object-fit:cover; border:1.5px solid #E8DFD2; }
+    .current-preview img { width:56px; height:56px; border-radius:10px; object-fit:cover; border:1.5px solid #EBE5DE; }
     .current-preview-text { font-size:12px; color:#AAA; }
     .current-preview-text strong { display:block; font-size:12.5px; color:#555; font-weight:600; }
-    .current-link { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:#D9582B; text-decoration:none; background:#FDF0E8; padding:8px 12px; border-radius:9px; margin-bottom:10px; }
+    .current-link { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:#C25A2A; text-decoration:none; background:#FDF0E8; padding:8px 12px; border-radius:9px; margin-bottom:10px; }
     .current-link:hover { background:#FBE4D6; }
 </style>
 
@@ -319,17 +319,17 @@
                         @php
                             $savedDietary = old('dietary_categories', $restaurant->dietary_categories ?? []);
                         @endphp
-                        <div style="display:flex; flex-wrap:wrap; gap:16px; padding:14px 16px; border:1.5px solid #E8DFD2; border-radius:12px; background:#FAF6EF;">
-                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; font-weight:600; color:#1A1411;">
-                                <input type="checkbox" name="dietary_categories[]" value="halal" {{ in_array('halal', $savedDietary) ? 'checked' : '' }} style="width:16px; height:16px; accent-color:#D9582B;">
+                        <div style="display:flex; flex-wrap:wrap; gap:16px; padding:14px 16px; border:1.5px solid #EBE5DE; border-radius:12px; background:#FDFAF7;">
+                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; font-weight:600; color:#0D0D0D;">
+                                <input type="checkbox" name="dietary_categories[]" value="halal" {{ in_array('halal', $savedDietary) ? 'checked' : '' }} style="width:16px; height:16px; accent-color:#C25A2A;">
                                 <span>🌙 Halal</span>
                             </label>
-                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; font-weight:600; color:#1A1411;">
-                                <input type="checkbox" name="dietary_categories[]" value="vegan" {{ in_array('vegan', $savedDietary) ? 'checked' : '' }} style="width:16px; height:16px; accent-color:#D9582B;">
+                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; font-weight:600; color:#0D0D0D;">
+                                <input type="checkbox" name="dietary_categories[]" value="vegan" {{ in_array('vegan', $savedDietary) ? 'checked' : '' }} style="width:16px; height:16px; accent-color:#C25A2A;">
                                 <span>🌱 Vegan</span>
                             </label>
-                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; font-weight:600; color:#1A1411;">
-                                <input type="checkbox" name="dietary_categories[]" value="vegetarian" {{ (in_array('vegetarian', $savedDietary) || in_array('vegetable', $savedDietary)) ? 'checked' : '' }} style="width:16px; height:16px; accent-color:#D9582B;">
+                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; font-weight:600; color:#0D0D0D;">
+                                <input type="checkbox" name="dietary_categories[]" value="vegetarian" {{ (in_array('vegetarian', $savedDietary) || in_array('vegetable', $savedDietary)) ? 'checked' : '' }} style="width:16px; height:16px; accent-color:#C25A2A;">
                                 <span>🥗 Vegetarian</span>
                             </label>
                         </div>
@@ -385,7 +385,7 @@
                             <img id="img-preview-edit"
                                 src=""
                                 alt=""
-                                style="display:none;width:56px;height:56px;border-radius:10px;object-fit:cover;border:1.5px solid #E8DFD2;margin-left:auto;flex-shrink:0;">
+                                style="display:none;width:56px;height:56px;border-radius:10px;object-fit:cover;border:1.5px solid #EBE5DE;margin-left:auto;flex-shrink:0;">
                         </label>
 
                         <small id="image-edit-error" style="color: red;"></small>
@@ -427,7 +427,7 @@
                             <img id="img-preview-edit2"
                                 src=""
                                 alt=""
-                                style="display:none;width:56px;height:56px;border-radius:10px;object-fit:cover;border:1.5px solid #E8DFD2;margin-left:auto;flex-shrink:0;">
+                                style="display:none;width:56px;height:56px;border-radius:10px;object-fit:cover;border:1.5px solid #EBE5DE;margin-left:auto;flex-shrink:0;">
                         </label>
 
                         <small id="certificate-edit-error" style="color: red;"></small>

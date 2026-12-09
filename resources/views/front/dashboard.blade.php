@@ -3,10 +3,10 @@
 @section('content')
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
 
     .dash-page {
-        background: #FAF6EF;
+        background: #FAF7F2;
         min-height: 100vh;
         padding: 40px 16px 100px;
     }
@@ -29,7 +29,7 @@
     .stat-card {
         background: #fff;
         border-radius: 18px;
-        border: 1px solid #E8DFD2;
+        border: 1px solid #F0F0EC;
         box-shadow: 0 2px 10px rgba(13,13,13,0.03);
         padding: 22px 20px;
         transition: transform .2s, box-shadow .2s;
@@ -38,12 +38,12 @@
     .stat-icon {
         width: 38px; height: 38px;
         border-radius: 10px;
-        background: #FAF6EF;
+        background: #FAF7F2;
         border: 1px solid #F0E4D8;
         display: flex; align-items: center; justify-content: center;
         margin-bottom: 14px;
     }
-    .stat-icon svg { width: 18px; height: 18px; color: #D9582B; }
+    .stat-icon svg { width: 18px; height: 18px; color: #C25A2A; }
     .stat-label {
         font-size: 12.5px;
         color: #9CA3AF;
@@ -53,10 +53,10 @@
         letter-spacing: .03em;
     }
     .stat-value {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 34px;
         font-weight: 800;
-        color: #1A1411;
+        color: #0D0D0D;
         line-height: 1;
         letter-spacing: -.5px;
     }
@@ -71,7 +71,7 @@
         gap: 14px;
     }
     .dash-eyebrow {
-        color: #D9582B;
+        color: #C25A2A;
         font-weight: 700;
         font-size: 11px;
         letter-spacing: .1em;
@@ -79,10 +79,10 @@
         margin-bottom: 5px;
     }
     .dash-heading-row h1 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 24px;
         font-weight: 800;
-        color: #1A1411;
+        color: #0D0D0D;
         margin: 0;
         letter-spacing: -.3px;
     }
@@ -95,7 +95,7 @@
     /* notification bell */
     .bell-wrap { position: relative; flex-shrink: 0; }
     .bell-btn {
-        border: 1px solid #E8DFD2;
+        border: 1px solid #F0F0EC;
         background: #fff;
         width: 50px;
         height: 50px;
@@ -109,19 +109,19 @@
         transition: border-color .2s, transform .15s;
     }
     .bell-btn:hover { border-color: #F0E4D8; transform: translateY(-1px); }
-    .bell-btn svg { width: 21px; height: 21px; color: #4A403A; }
+    .bell-btn svg { width: 21px; height: 21px; color: #374151; }
     .bell-count {
         position: absolute;
         top: 3px;
         right: 3px;
-        background: #D9582B;
+        background: #C25A2A;
         color: #fff;
         width: 19px;
         height: 19px;
         border-radius: 50%;
         font-size: 10.5px;
         font-weight: 700;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -137,28 +137,28 @@
         max-width: calc(100vw - 32px);
         background: #fff;
         border-radius: 18px;
-        border: 1px solid #E8DFD2;
+        border: 1px solid #F0F0EC;
         box-shadow: 0 16px 50px rgba(13,13,13,0.12);
         z-index: 999;
         overflow: hidden;
     }
     .notif-dropdown-header {
         padding: 16px 18px;
-        border-bottom: 1px solid #E8DFD2;
+        border-bottom: 1px solid #F0F0EC;
         display: flex;
         justify-content: space-between;
         align-items: center;
     }
     .notif-dropdown-header strong {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 14.5px;
         font-weight: 700;
-        color: #1A1411;
+        color: #0D0D0D;
     }
     .notif-clear-btn {
         border: none;
         background: none;
-        color: #D9582B;
+        color: #C25A2A;
         font-size: 12.5px;
         font-weight: 700;
         cursor: pointer;
@@ -170,7 +170,7 @@
     .table-card {
         background: #fff;
         border-radius: 20px;
-        border: 1px solid #E8DFD2;
+        border: 1px solid #F0F0EC;
         box-shadow: 0 2px 10px rgba(13,13,13,0.03);
         overflow: hidden;
     }
@@ -179,13 +179,13 @@
         justify-content: space-between;
         align-items: center;
         padding: 22px 24px;
-        border-bottom: 1px solid #E8DFD2;
+        border-bottom: 1px solid #F0F0EC;
     }
     .table-header h2 {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 19px;
         font-weight: 700;
-        color: #1A1411;
+        color: #0D0D0D;
         margin: 0;
         letter-spacing: -.2px;
     }
@@ -193,7 +193,7 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        color: #D9582B;
+        color: #C25A2A;
         font-weight: 700;
         font-size: 13.5px;
         text-decoration: none;
@@ -210,27 +210,27 @@
         color: #9CA3AF;
         text-transform: uppercase;
         letter-spacing: .06em;
-        border-bottom: 1px solid #E8DFD2;
+        border-bottom: 1px solid #F0F0EC;
         background: #FAFAF8;
     }
     .orders-table td {
         padding: 16px 20px;
         font-size: 13.5px;
-        color: #4A403A;
+        color: #374151;
         font-weight: 500;
         border-bottom: 1px solid #F9F8F5;
     }
     .orders-table tr:last-child td { border-bottom: none; }
-    .orders-table tr:hover td { background: #FAF6EF; }
+    .orders-table tr:hover td { background: #FAF7F2; }
     .order-id-cell {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-weight: 700;
-        color: #1A1411;
+        color: #0D0D0D;
     }
     .order-amt-cell {
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-weight: 700;
-        color: #1A1411;
+        color: #0D0D0D;
     }
 
     .status-pill {
@@ -247,7 +247,7 @@
     .pill-accepted  { background: #DBEAFE; color: #1D4ED8; }
     .pill-completed { background: #ECFDF5; color: #065F46; }
     .pill-cancelled { background: #FEE2E2; color: #B91C1C; }
-    .pill-default   { background: #F3F4F6; color: #4A403A; }
+    .pill-default   { background: #F3F4F6; color: #374151; }
 
     /* mobile order cards */
     .mob-order-list { display: none; }
@@ -256,21 +256,21 @@
         justify-content: space-between;
         align-items: center;
         padding: 16px 0;
-        border-bottom: 1px solid #E8DFD2;
+        border-bottom: 1px solid #F0F0EC;
         gap: 12px;
     }
     .mob-order-card:last-child { border-bottom: none; }
-    .mob-oid { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px; color: #1A1411; }
+    .mob-oid { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #0D0D0D; }
     .mob-odate { font-size: 12px; color: #9CA3AF; margin-top: 2px; }
-    .mob-oamt { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px; color: #1A1411; }
+    .mob-oamt { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; color: #0D0D0D; }
 
     /* mobile page title */
     .mob-page-title {
         display: none;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Poppins', sans-serif;
         font-size: 24px;
         font-weight: 800;
-        color: #1A1411;
+        color: #0D0D0D;
         margin-bottom: 18px;
         letter-spacing: -.3px;
     }
@@ -344,7 +344,7 @@
                     <div style="display: inline-block; background: rgba(255,255,255,0.15); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #F87171; text-transform: uppercase; margin-bottom: 6px;">
                         ⚽ HYST FANTASY XI
                     </div>
-                    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800; color: #FFFFFF; margin: 0 0 4px;">
+                    <h2 style="font-family: 'Poppins', sans-serif; font-size: 19px; font-weight: 800; color: #FFFFFF; margin: 0 0 4px;">
                         Build Your England Football Team &amp; Challenge Friends
                     </h2>
                     <p style="font-size: 13px; color: #CBD5E1; margin: 0; line-height: 1.4;">
@@ -352,7 +352,7 @@
                     </p>
                 </div>
                 <div>
-                    <a href="{{ route('matchday.index') }}" style="background: #D9582B; color: #fff; padding: 11px 22px; border-radius: 12px; font-weight: 700; font-size: 13.5px; text-decoration: none; display: inline-block; transition: background .15s;">
+                    <a href="{{ route('matchday.index') }}" style="background: #C25A2A; color: #fff; padding: 11px 22px; border-radius: 12px; font-weight: 700; font-size: 13.5px; text-decoration: none; display: inline-block; transition: background .15s;">
                         Enter Matchday &rarr;
                     </a>
                 </div>
@@ -363,38 +363,38 @@
                 <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
                     <div>
                         <div class="dash-eyebrow" style="margin-bottom: 4px;">Earn Discount Rewards</div>
-                        <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; color: #1A1411; margin: 0;">
+                        <h2 style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; color: #0D0D0D; margin: 0;">
                             Refer Friends to Hyst
                         </h2>
-                        <p style="font-size: 13px; color: #8A7F77; margin-top: 4px;">
+                        <p style="font-size: 13px; color: #6B7280; margin-top: 4px;">
                             Share your referral code with friends. They get a discount on their first order, and you earn rewards!
                         </p>
                     </div>
 
-                    <div style="display: flex; align-items: center; gap: 12px; background: #FAF6EF; border: 1px dashed #D9582B; padding: 10px 16px; border-radius: 12px;">
+                    <div style="display: flex; align-items: center; gap: 12px; background: #FAF7F2; border: 1px dashed #C25A2A; padding: 10px 16px; border-radius: 12px;">
                         <div>
                             <span style="font-size: 10.5px; font-weight: 700; color: #9CA3AF; text-transform: uppercase;">Your Code</span>
-                            <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: #D9582B; letter-spacing: 0.05em;">
+                            <div style="font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 800; color: #C25A2A; letter-spacing: 0.05em;">
                                 {{ $referralCode->code ?? 'N/A' }}
                             </div>
                         </div>
                         <button onclick="navigator.clipboard.writeText('{{ $referralCode->code ?? '' }}'); alert('Referral code copied!');" 
-                                style="background: #D9582B; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                                style="background: #C25A2A; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;">
                             Copy Code
                         </button>
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #E8DFD2;">
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #F0F0EC;">
                     <div style="background: #F9FAFB; padding: 12px 16px; border-radius: 12px;">
-                        <span style="font-size: 11px; color: #8A7F77; font-weight: 600; text-transform: uppercase;">Successful Referrals</span>
-                        <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #111827; margin-top: 2px;">
+                        <span style="font-size: 11px; color: #6B7280; font-weight: 600; text-transform: uppercase;">Successful Referrals</span>
+                        <div style="font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 800; color: #111827; margin-top: 2px;">
                             {{ $referralStats['total_referrals'] ?? 0 }}
                         </div>
                     </div>
                     <div style="background: #ECFDF5; padding: 12px 16px; border-radius: 12px;">
                         <span style="font-size: 11px; color: #047857; font-weight: 600; text-transform: uppercase;">Total Rewards Earned</span>
-                        <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #047857; margin-top: 2px;">
+                        <div style="font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 800; color: #047857; margin-top: 2px;">
                             £{{ number_format($referralStats['total_earned'] ?? 0, 2) }}
                         </div>
                     </div>
@@ -539,7 +539,7 @@ function fetchNotifications()
             html += `
                 <div style="
                     padding:15px 18px;
-                    border-bottom:1px solid #E8DFD2;
+                    border-bottom:1px solid #F0F0EC;
                     transition: background .15s;
                 ">
 
@@ -553,10 +553,10 @@ function fetchNotifications()
                         <div style="flex:1;">
 
                             <div style="
-                                font-family:'Plus Jakarta Sans',sans-serif;
+                                font-family:'Poppins',sans-serif;
                                 font-weight:700;
                                 font-size:13.5px;
-                                color:#1A1411;
+                                color:#0D0D0D;
                                 margin-bottom:5px;
                             ">
                                 ${item.title}
@@ -564,7 +564,7 @@ function fetchNotifications()
 
                             <div style="
                                 font-size:12.5px;
-                                color:#8A7F77;
+                                color:#6B7280;
                                 line-height:1.4;
                             ">
                                 ${item.message}

@@ -35,12 +35,12 @@
          class="relative w-full max-w-[760px] max-h-[92vh] bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-stone-200/90 overflow-hidden transform scale-95 translate-y-2 opacity-0 transition-all duration-300 ease-out z-10 my-auto flex flex-col">
 
         <!-- Top Brand Accent Line -->
-        <div class="h-1.5 w-full bg-gradient-to-r from-[#D9582B] via-[#E06530] to-[#FBBF24] flex-shrink-0"></div>
+        <div class="h-1.5 w-full bg-gradient-to-r from-[#C25A2A] via-[#E06530] to-[#FBBF24] flex-shrink-0"></div>
 
         <!-- Solid White Cross (Close) Button - High Contrast on Mobile & Desktop -->
         <button type="button" 
                 onclick="closeHystWelcomeModal()" 
-                class="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-stone-100 active:scale-95 shadow-md border border-stone-200 flex items-center justify-center text-stone-700 hover:text-black transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#D9582B]/40"
+                class="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-stone-100 active:scale-95 shadow-md border border-stone-200 flex items-center justify-center text-stone-700 hover:text-black transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#C25A2A]/40"
                 aria-label="Close welcome message">
             <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 transition-transform duration-150 hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M6 18L18 6M6 6l12 12"></path>
@@ -57,27 +57,27 @@
                     <div>
                         <!-- Brand Header Pill -->
                         <div class="flex items-center gap-2.5 mb-3.5">
-                            <div class="w-7 h-7 rounded-lg bg-[#D9582B] flex items-center justify-center text-white shadow-sm flex-shrink-0">
+                            <div class="w-7 h-7 rounded-lg bg-[#C25A2A] flex items-center justify-center text-white shadow-sm flex-shrink-0">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
                                 </svg>
                             </div>
-                            <span class="font-extrabold tracking-wider text-sm text-stone-900 font-['Plus Jakarta Sans']">HYST</span>
+                            <span class="font-extrabold tracking-wider text-sm text-stone-900 font-['Poppins']">HYST</span>
                             <span class="text-stone-300">|</span>
                             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-[10.5px] font-bold text-amber-800 tracking-wide uppercase">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#D9582B] animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#C25A2A] animate-pulse"></span>
                                 Food Delivery & Dining
                             </div>
                         </div>
 
                         <!-- Compact Headline -->
-                        <h2 id="hyst-welcome-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight text-stone-900 leading-tight mb-2 font-['Plus Jakarta Sans']">
+                        <h2 id="hyst-welcome-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight text-stone-900 leading-tight mb-2 font-['Poppins']">
                             Your Next Craving <br class="hidden sm:inline">
-                            <span class="text-[#D9582B]">Deserves More.</span>
+                            <span class="text-[#C25A2A]">Deserves More.</span>
                         </h2>
 
                         <!-- Supporting Copy -->
-                        <p class="text-xs sm:text-[13px] text-stone-600 leading-relaxed mb-4 font-['Plus Jakarta Sans']">
+                        <p class="text-xs sm:text-[13px] text-stone-600 leading-relaxed mb-4 font-['Poppins']">
                             Welcome to <span class="text-stone-900 font-semibold">Hyst</span> — where bold flavours meet elevated dining. Discover local gems, explore signature dishes, and order directly at genuine menu prices.
                         </p>
 
@@ -135,7 +135,7 @@
                         <div class="flex items-center gap-2.5 mb-2">
                             <button type="button" 
                                     onclick="handleHystExploreMenu()"
-                                    class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#D9582B] to-[#D97040] hover:from-[#B04E20] hover:to-[#D9582B] active:scale-[0.98] text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-[#D9582B]/30 transition-all text-center cursor-pointer">
+                                    class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#C25A2A] to-[#D97040] hover:from-[#B04E20] hover:to-[#C25A2A] active:scale-[0.98] text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-[#C25A2A]/30 transition-all text-center cursor-pointer">
                                 <span>Explore the Menu</span>
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -166,7 +166,7 @@
                     <div class="absolute inset-0 pointer-events-none opacity-20"
                          style="background-image: radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px); background-size: 16px 16px;"></div>
                     <div class="absolute top-0 right-0 w-48 h-48 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
-                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-[#D9582B]/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-[#C25A2A]/20 rounded-full blur-3xl pointer-events-none"></div>
 
                     <!-- Top Header Badges -->
                     <div class="relative z-10">
@@ -180,7 +180,7 @@
                                 <span>TOP THE LEADERBOARD</span>
                             </div>
                         </div>
-                        <div class="text-[12px] font-bold text-stone-200 font-['Plus Jakarta Sans'] flex items-center gap-1.5">
+                        <div class="text-[12px] font-bold text-stone-200 font-['Poppins'] flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                             HYST FANTASY XI IS LIVE
                         </div>
@@ -246,7 +246,7 @@
                         <!-- Player Portrait Stage with Glow -->
                         <div class="relative mx-auto w-36 h-40 sm:w-40 sm:h-44 flex items-center justify-center">
                             <!-- Golden Halo Glow -->
-                            <div class="absolute inset-0 rounded-full bg-gradient-to-t from-amber-400/20 via-[#D9582B]/30 to-transparent blur-xl"></div>
+                            <div class="absolute inset-0 rounded-full bg-gradient-to-t from-amber-400/20 via-[#C25A2A]/30 to-transparent blur-xl"></div>
                             
                             @foreach($popStars as $psIdx => $ps)
                                 <img id="popup-player-img-{{ $ps->id }}" 
@@ -259,7 +259,7 @@
 
                         <!-- Player Name & Dynamic Stats -->
                         <div id="popup-player-meta" class="mt-1">
-                            <div id="popup-player-name" class="font-['Plus Jakarta Sans'] font-extrabold text-base sm:text-lg text-white tracking-wide">
+                            <div id="popup-player-name" class="font-['Poppins'] font-extrabold text-base sm:text-lg text-white tracking-wide">
                                 {{ $firstPopStar->name }}
                             </div>
                             <div id="popup-player-sub" class="text-[11px] text-amber-300 font-semibold">
@@ -298,7 +298,7 @@
                             Order food on Hyst, choose real England stars, challenge your friends, and top the leaderboard!
                         </p>
                         <a href="{{ route('matchday.index') }}" 
-                           class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-[#D9582B] hover:brightness-110 active:scale-[0.98] text-stone-950 font-extrabold text-xs tracking-wide shadow-md transition-all text-center">
+                           class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-[#C25A2A] hover:brightness-110 active:scale-[0.98] text-stone-950 font-extrabold text-xs tracking-wide shadow-md transition-all text-center">
                             <span>Pick Your England XI &rarr;</span>
                         </a>
                     </div>

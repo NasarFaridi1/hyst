@@ -13,14 +13,14 @@
                 font-size:42px;
                 font-weight:800;
                 color:#111827;
-                font-family:'Plus Jakarta Sans',sans-serif;
+                font-family:'Syne',sans-serif;
                 margin-bottom:15px;
             ">
                 {{ $restaurant->name }} Restaurant Policy
             </h1>
 
             <p style="
-                color:#8A7F77;
+                color:#6B7280;
                 font-size:18px;
                 max-width:700px;
                 margin:auto;
@@ -57,12 +57,12 @@
         color: #111827;
         margin-top: 20px;
         margin-bottom: 15px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-family: 'Syne', sans-serif;
     }
 
     div p {
         line-height: 1.9;
-        color: #4A403A;
+        color: #4B5563;
     }
 
     div ul,

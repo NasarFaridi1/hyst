@@ -8,7 +8,7 @@
     $hystPct = \App\Models\ProductCharge::getActivePercentage();
 @endphp
 
-    <section style="background:#FAF6EF; padding:60px 0 80px;">
+    <section style="background:#F5F5F0; padding:60px 0 80px;">
         <div style="max-width:1280px; margin:0 auto; padding:0 24px;">
 
             <div class="product-detail-grid"
@@ -35,36 +35,36 @@
                     <!-- QUICK INFO CHIPS -->
                     {{-- <div style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;">
                         <div
-                            style="display:flex; align-items:center; gap:8px; background:#fff; padding:10px 16px; border-radius:12px; border:1px solid #E8DFD2; flex:1; min-width:120px;">
-                            <i data-lucide="clock" style="width:16px; height:16px; color:#D9582B; flex-shrink:0;"></i>
+                            style="display:flex; align-items:center; gap:8px; background:#fff; padding:10px 16px; border-radius:12px; border:1px solid #F0F0EC; flex:1; min-width:120px;">
+                            <i data-lucide="clock" style="width:16px; height:16px; color:#C25A2A; flex-shrink:0;"></i>
                             <div>
                                 <p
                                     style="font-size:10px; color:#9CA3AF; margin:0; font-weight:500; text-transform:uppercase; letter-spacing:.05em;">
                                     Delivery</p>
-                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Plus Jakarta Sans',sans-serif;">30
+                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Poppins',sans-serif;">30
                                     min</p>
                             </div>
                         </div>
                         <div
-                            style="display:flex; align-items:center; gap:8px; background:#fff; padding:10px 16px; border-radius:12px; border:1px solid #E8DFD2; flex:1; min-width:120px;">
+                            style="display:flex; align-items:center; gap:8px; background:#fff; padding:10px 16px; border-radius:12px; border:1px solid #F0F0EC; flex:1; min-width:120px;">
                             <i data-lucide="star"
                                 style="width:16px; height:16px; color:#FBBF24; fill:#FBBF24; flex-shrink:0;"></i>
                             <div>
                                 <p
                                     style="font-size:10px; color:#9CA3AF; margin:0; font-weight:500; text-transform:uppercase; letter-spacing:.05em;">
                                     Rating</p>
-                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Plus Jakarta Sans',sans-serif;">4.9
+                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Poppins',sans-serif;">4.9
                                     / 5</p>
                             </div>
                         </div>
                         <div
-                            style="display:flex; align-items:center; gap:8px; background:#fff; padding:10px 16px; border-radius:12px; border:1px solid #E8DFD2; flex:1; min-width:120px;">
+                            style="display:flex; align-items:center; gap:8px; background:#fff; padding:10px 16px; border-radius:12px; border:1px solid #F0F0EC; flex:1; min-width:120px;">
                             <i data-lucide="leaf" style="width:16px; height:16px; color:#16A34A; flex-shrink:0;"></i>
                             <div>
                                 <p
                                     style="font-size:10px; color:#9CA3AF; margin:0; font-weight:500; text-transform:uppercase; letter-spacing:.05em;">
                                     Quality</p>
-                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Plus Jakarta Sans',sans-serif;">
+                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Poppins',sans-serif;">
                                     Fresh</p>
                             </div>
                         </div>
@@ -77,28 +77,28 @@
                     <div style="display:flex; align-items:center; gap:8px; margin-bottom:18px; flex-wrap:wrap;">
                         @if($product->category)
                             <div
-                                style="display:inline-flex; align-items:center; gap:6px; background:#FBE9E1; border:1px solid rgba(232,55,14,0.2); padding:6px 14px; border-radius:999px;">
-                                <i data-lucide="tag" style="width:12px; height:12px; color:#D9582B;"></i>
+                                style="display:inline-flex; align-items:center; gap:6px; background:#FFF0EC; border:1px solid rgba(232,55,14,0.2); padding:6px 14px; border-radius:999px;">
+                                <i data-lucide="tag" style="width:12px; height:12px; color:#C25A2A;"></i>
                                 <span
-                                    style="font-size:12px; font-weight:600; color:#D9582B; font-family:'Plus Jakarta Sans',sans-serif;">{{ $product->category->name }}</span>
+                                    style="font-size:12px; font-weight:600; color:#C25A2A; font-family:'Poppins',sans-serif;">{{ $product->category->name }}</span>
                             </div>
                         @endif
 
                         @if(($product->product_type ?? 'veg') === 'veg')
                             <div style="display:inline-flex; align-items:center; gap:6px; background:#ECFDF5; border:1px solid #A7F3D0; padding:6px 14px; border-radius:999px;">
                                 <span style="width:8px; height:8px; border-radius:50%; background:#059669; display:inline-block;"></span>
-                                <span style="font-size:12px; font-weight:700; color:#047857; font-family:'Plus Jakarta Sans',sans-serif;">Vegetarian (Veg)</span>
+                                <span style="font-size:12px; font-weight:700; color:#047857; font-family:'Poppins',sans-serif;">Vegetarian (Veg)</span>
                             </div>
                         @else
                             <div style="display:inline-flex; align-items:center; gap:6px; background:#FFF1F2; border:1px solid #FECDD3; padding:6px 14px; border-radius:999px;">
                                 <span style="width:8px; height:8px; border-radius:50%; background:#DC2626; display:inline-block;"></span>
-                                <span style="font-size:12px; font-weight:700; color:#B91C1C; font-family:'Plus Jakarta Sans',sans-serif;">Non-Vegetarian (Non-Veg)</span>
+                                <span style="font-size:12px; font-weight:700; color:#B91C1C; font-family:'Poppins',sans-serif;">Non-Vegetarian (Non-Veg)</span>
                             </div>
                         @endif
                     </div>
 
                     <h1
-                        style="font-family:'Plus Jakarta Sans',sans-serif; font-size:36px; font-weight:800; color:#1A1411; margin:0 0 14px; line-height:1.2; letter-spacing:-.5px;">
+                        style="font-family:'Poppins',sans-serif; font-size:36px; font-weight:800; color:#0D0D0D; margin:0 0 14px; line-height:1.2; letter-spacing:-.5px;">
                         {{ $product->name }}
                     </h1>
 
@@ -254,7 +254,7 @@
                     <!-- PRICE -->
                     <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:24px;">
                         <span
-                            style="font-family:'Plus Jakarta Sans',sans-serif; font-size:42px; font-weight:800; color:#D9582B; line-height:1;">
+                            style="font-family:'Poppins',sans-serif; font-size:42px; font-weight:800; color:#C25A2A; line-height:1;">
                             £{{ number_format($product->frontend_price, 2) }}
                         </span>
                         <span style="font-size:14px; color:#9CA3AF; font-weight:500;">per serving</span>
@@ -263,14 +263,14 @@
                     
 
                     <!-- DIVIDER -->
-                    <div style="height:1px; background:#E8DFD2; margin-bottom:24px;"></div>
+                    <div style="height:1px; background:#F0F0EC; margin-bottom:24px;"></div>
 
                     <!-- DESCRIPTION -->
                     <div style="margin-bottom:32px;">
                         <h3
-                            style="font-family:'Plus Jakarta Sans',sans-serif; font-size:15px; font-weight:700; color:#1A1411; margin:0 0 12px;">
+                            style="font-family:'Poppins',sans-serif; font-size:15px; font-weight:700; color:#0D0D0D; margin:0 0 12px;">
                             About this dish</h3>
-                        <p style="color:#8A7F77; font-size:15px; line-height:1.85; margin:0;">
+                        <p style="color:#6B7280; font-size:15px; line-height:1.85; margin:0;">
                             <!-- {{ $product->description }} -->
                             {!! nl2br(e($product->description)) !!}
                         </p>
@@ -281,7 +281,7 @@
 
                         {{-- Allergy Information --}}
                         {{-- <div
-                            style="display:flex; align-items:center; gap:12px; background:#F9FAFB; padding:12px 16px; border-radius:12px; border:1px solid #E8DFD2;">
+                            style="display:flex; align-items:center; gap:12px; background:#F9FAFB; padding:12px 16px; border-radius:12px; border:1px solid #F0F0EC;">
 
                             <div
                                 style="width:34px; height:34px; background:#FEF3C7; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
@@ -290,11 +290,11 @@
                             </div>
 
                             <div>
-                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Plus Jakarta Sans',sans-serif;">
+                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Poppins',sans-serif;">
                                     Allergy Information
                                 </p>
 
-                                <p style="font-size:12px; color:#8A7F77; margin:2px 0 0;">
+                                <p style="font-size:12px; color:#6B7280; margin:2px 0 0;">
                                     {{ $product->allergy ?: 'No allergy information available.' }}
                                 </p>
                             </div>
@@ -302,7 +302,7 @@
 
                         {{-- Dietary Information --}}
                         {{-- <div
-                            style="display:flex; align-items:center; gap:12px; background:#F9FAFB; padding:12px 16px; border-radius:12px; border:1px solid #E8DFD2;">
+                            style="display:flex; align-items:center; gap:12px; background:#F9FAFB; padding:12px 16px; border-radius:12px; border:1px solid #F0F0EC;">
 
                             <div
                                 style="width:34px; height:34px; background:#DCFCE7; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
@@ -311,38 +311,38 @@
                             </div>
 
                             <div>
-                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Plus Jakarta Sans',sans-serif;">
+                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Poppins',sans-serif;">
                                     Dietary Information
                                 </p>
 
-                                <p style="font-size:12px; color:#8A7F77; margin:2px 0 0;">
+                                <p style="font-size:12px; color:#6B7280; margin:2px 0 0;">
                                     {{ $product->dietary ?: 'No dietary information available.' }}
                                 </p>
                             </div>
                         </div> --}}
 
                         {{-- Allergy Information --}}
-                        <div style="display:flex; align-items:flex-start; gap:12px; background:#F9FAFB; padding:12px 16px; border-radius:12px; border:1px solid #E8DFD2;">
+                        <div style="display:flex; align-items:flex-start; gap:12px; background:#F9FAFB; padding:12px 16px; border-radius:12px; border:1px solid #F0F0EC;">
 
                             <div style="width:34px; height:34px; background:#FEF3C7; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                                 <i data-lucide="alert-triangle" style="width:16px; height:16px; color:#D97706;"></i>
                             </div>
 
                             <div>
-                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Plus Jakarta Sans',sans-serif;">
+                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Poppins',sans-serif;">
                                     Allergy Information
                                 </p>
 
                                 @if($product->allergies->count())
                                     <ul style="margin:6px 0 0; padding-left:18px; list-style-type:disc;">
                                         @foreach($product->allergies as $allergy)
-                                            <li style="font-size:12px; color:#8A7F77; line-height:1.5;">
+                                            <li style="font-size:12px; color:#6B7280; line-height:1.5;">
                                                 {{ $allergy->allergy }}
                                             </li>
                                         @endforeach
                                     </ul>
                                 @else
-                                    <p style="font-size:12px; color:#8A7F77; margin:4px 0 0;">
+                                    <p style="font-size:12px; color:#6B7280; margin:4px 0 0;">
                                         No allergy information available.
                                     </p>
                                 @endif
@@ -350,27 +350,27 @@
                         </div>
 
                         {{-- Dietary Information --}}
-                        <div style="display:flex; align-items:flex-start; gap:12px; background:#F9FAFB; padding:12px 16px; border-radius:12px; border:1px solid #E8DFD2;">
+                        <div style="display:flex; align-items:flex-start; gap:12px; background:#F9FAFB; padding:12px 16px; border-radius:12px; border:1px solid #F0F0EC;">
 
                             <div style="width:34px; height:34px; background:#DCFCE7; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                                 <i data-lucide="leaf" style="width:16px; height:16px; color:#16A34A;"></i>
                             </div>
 
                             <div>
-                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Plus Jakarta Sans',sans-serif;">
+                                <p style="font-size:13px; font-weight:700; margin:0; font-family:'Poppins',sans-serif;">
                                     Dietary Information
                                 </p>
 
                                 @if($product->dietaries->count())
                                     <ul style="margin:6px 0 0; padding-left:18px; list-style-type:disc;">
                                         @foreach($product->dietaries as $dietary)
-                                            <li style="font-size:12px; color:#8A7F77; line-height:1.5;">
+                                            <li style="font-size:12px; color:#6B7280; line-height:1.5;">
                                                 {{ $dietary->dietary }}
                                             </li>
                                         @endforeach
                                     </ul>
                                 @else
-                                    <p style="font-size:12px; color:#8A7F77; margin:4px 0 0;">
+                                    <p style="font-size:12px; color:#6B7280; margin:4px 0 0;">
                                         @if($product->product_type == 'veg')
                                             🟢 Vegetarian
                                         @elseif($product->product_type == 'non_veg')
@@ -398,9 +398,9 @@
                                 Add To Cart
                             </button>
                             <a href="javascript:history.back()"
-                                style="flex:1; padding:16px 20px; font-size:15px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; border:2px solid #E5E7EB; border-radius:12px; color:#4A403A; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; transition:all .18s; min-width:100px;"
-                                onmouseover="this.style.borderColor='#1A1411'; this.style.background='#1A1411'; this.style.color='#fff';"
-                                onmouseout="this.style.borderColor='#E5E7EB'; this.style.background='transparent'; this.style.color='#4A403A';">
+                                style="flex:1; padding:16px 20px; font-size:15px; font-family:'Poppins',sans-serif; font-weight:600; border:2px solid #E5E7EB; border-radius:12px; color:#374151; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; transition:all .18s; min-width:100px;"
+                                onmouseover="this.style.borderColor='#0D0D0D'; this.style.background='#0D0D0D'; this.style.color='#fff';"
+                                onmouseout="this.style.borderColor='#E5E7EB'; this.style.background='transparent'; this.style.color='#374151';">
                                 <i data-lucide="arrow-left" style="width:16px; height:16px;"></i> Back
                             </a>
                         </div>
@@ -455,7 +455,7 @@
                                             width:54px;
                                             height:54px;
                                             border:none;
-                                            background:#FAF6EF;
+                                            background:#F5F5F0;
                                             font-size:24px;
                                             cursor:pointer;
                                         ">
@@ -478,7 +478,7 @@
                                             width:54px;
                                             height:54px;
                                             border:none;
-                                            background:#D9582B;
+                                            background:#E63946;
                                             color:#fff;
                                             font-size:24px;
                                             cursor:pointer;
@@ -605,7 +605,7 @@
                                                             </div>
 
                                                             <p style="
-                                                                color:#4A403A;
+                                                                color:#4B5563;
                                                                 line-height:1.8;
                                                                 margin:0;
                                                                 font-size:15px;
@@ -686,7 +686,7 @@
         }
 
         .btn-black:hover {
-            background: #4A403A;
+            background: #374151;
         }
 
         .btn-primary {
@@ -694,7 +694,7 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            background: #D9582B;
+            background: #C25A2A;
             color: #fff;
             padding: 16px 24px;
             border-radius: 12px;

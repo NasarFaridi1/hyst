@@ -6,7 +6,7 @@
     :root {
         --cream: #F6F1E8;
         --cream2: #EDE5D4;
-        --terra: #D9582B;
+        --terra: #C25A2A;
         --terra-light: #D97040;
         --terra-dark: #8C3D1A;
         --ink: #1A1208;
@@ -607,10 +607,10 @@
 
                         @empty
 
-                            <div class="lr-empty" style="text-align:center; padding:24px 12px; color:#8A7F77;">
+                            <div class="lr-empty" style="text-align:center; padding:24px 12px; color:#6B7280;">
 
                                 <div>No Coupons Found</div>
-                                <a href="{{ route('restaurant.coupons.create') }}" style="display:inline-block; margin-top:8px; color:#D9582B; font-weight:600; font-size:13px; text-decoration:underline;">
+                                <a href="{{ route('restaurant.coupons.create') }}" style="display:inline-block; margin-top:8px; color:#C25A2A; font-weight:600; font-size:13px; text-decoration:underline;">
                                     + Create Loyalty Reward Coupon
                                 </a>
 
