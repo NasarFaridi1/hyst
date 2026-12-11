@@ -51,8 +51,8 @@
         <div class="overflow-y-auto flex-1">
             <div class="grid grid-cols-1 md:grid-cols-12 items-stretch min-h-0">
                 
-                <!-- Left Column: Storytelling & Actions (7 cols) -->
-                <div class="md:col-span-7 p-5 sm:p-6 lg:p-7 flex flex-col justify-between relative z-10">
+                <!-- Left Column: Storytelling & Actions (Full width while Football Showcase is commented out) -->
+                <div class="md:col-span-12 p-5 sm:p-6 lg:p-7 flex flex-col justify-between relative z-10">
                     
                     <div>
                         <!-- Brand Header Pill -->
@@ -158,7 +158,7 @@
                     </div>
                 </div>
 
-                <!-- Right Column: England Football Festival & Player Showcase (5 cols, hidden on very small mobile) -->
+                {{-- Temporarily commented out: Right Column: England Football Festival & Player Showcase
                 <div class="md:col-span-5 relative min-h-[340px] sm:min-h-[380px] md:min-h-full overflow-hidden flex flex-col justify-between p-4 sm:p-5 text-white" 
                      style="background: linear-gradient(165deg, #061224 0%, #0F2746 50%, #16365C 100%);">
                     
@@ -329,6 +329,7 @@
                         }
                     }
                 </script>
+                --}}
 
             </div>
         </div>

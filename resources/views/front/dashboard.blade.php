@@ -338,7 +338,7 @@
                 </div>
             </div>
 
-            {{-- HYST FANTASY XI PROMO CARD --}}
+            {{-- Temporarily commented out: HYST FANTASY XI PROMO CARD
             <div class="table-card mb-6" style="margin-bottom: 24px; padding: 22px 26px; background: linear-gradient(135deg, #0A192F 0%, #172A45 100%); border-radius: 18px; color: #fff; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
                 <div style="max-width: 600px;">
                     <div style="display: inline-block; background: rgba(255,255,255,0.15); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #F87171; text-transform: uppercase; margin-bottom: 6px;">
@@ -357,6 +357,7 @@
                     </a>
                 </div>
             </div>
+            --}}
 
             {{-- REFERRAL CODE & REWARDS CARD --}}
             <div class="table-card mb-6" style="margin-bottom: 24px; padding: 20px 24px;">

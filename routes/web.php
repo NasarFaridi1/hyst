@@ -25,7 +25,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Front\CuisineController;
 use App\Http\Controllers\Front\LocationController;
 use App\Http\Controllers\Front\InfoPageController;
-use App\Http\Controllers\Front\MatchdayController;
+// use App\Http\Controllers\Front\MatchdayController;
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
@@ -495,7 +495,8 @@ Route::middleware(['auth'])->group(function () {
         [OrderController::class, 'uploadCustomerEvidence']
     )->name('user.orders.evidence');
 
-    // HYST Fantasy XI / Matchday Routes
+    // HYST Fantasy XI / Matchday Routes (Temporarily commented out)
+    /*
     Route::prefix('matchday')->name('matchday.')->group(function () {
         Route::get('/', [MatchdayController::class, 'index'])->name('index');
         Route::get('/unlock', [MatchdayController::class, 'unlock'])->name('unlock');
@@ -511,6 +512,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/match-result/{id}', [MatchdayController::class, 'matchResult'])->name('match-result');
         Route::get('/leaderboard', [MatchdayController::class, 'leaderboard'])->name('leaderboard');
     });
+    */
 
     
 
@@ -721,7 +723,8 @@ Route::middleware(['auth', 'super_admin'])
         Route::get('/order-reports', [\App\Http\Controllers\Admin\OrderReportController::class, 'index'])->name('order_reports.index');
         Route::get('/order-reports/export-pdf', [\App\Http\Controllers\Admin\OrderReportController::class, 'exportPdf'])->name('order_reports.export_pdf');
 
-        // England Fantasy XI / Matchday Administration
+        // England Fantasy XI / Matchday Administration (Temporarily commented out)
+        /*
         Route::prefix('matchday')->name('matchday.')->group(function () {
             // Players CRUD & Actions
             Route::post('players/seed-defaults', [\App\Http\Controllers\Admin\MatchdayPlayerController::class, 'seedDefaults'])->name('players.seed-defaults');
@@ -732,6 +735,7 @@ Route::middleware(['auth', 'super_admin'])
             Route::post('campaigns/{id}/toggle-status', [\App\Http\Controllers\Admin\MatchdayCampaignController::class, 'toggleStatus'])->name('campaigns.toggle-status');
             Route::resource('campaigns', \App\Http\Controllers\Admin\MatchdayCampaignController::class);
         });
+        */
 
     });
 

@@ -806,9 +806,7 @@
         </div>
     </section>
 
-    {{-- ══════════════════════════════════════
-         NATIVE AD UNIT: UK FOOTBALL FESTIVAL & HYST FANTASY XI
-    ══════════════════════════════════════ --}}
+    {{-- Temporarily commented out: NATIVE AD UNIT: UK FOOTBALL FESTIVAL & HYST FANTASY XI
     @php
         try {
             $bannerPlayers = \App\Models\PlayerCatalogue::where('is_active', 1)
@@ -819,7 +817,7 @@
             $bannerPlayers = collect();
         }
     @endphp
-    <div id="hyst-matchday-native-ad" style="max-width:1280px; margin: 18px auto 6px; padding: 0 16px;">
+    <div id="hyst-matchday-native-ad" class="w" style="margin-top: 18px; margin-bottom: 6px;">
         <div style="
             position: relative;
             background: linear-gradient(90deg, #FFFFFF 0%, #FFFDF9 60%, #FFF7ED 100%);
@@ -948,6 +946,7 @@
             } catch(e){}
         })();
     </script>
+    --}}
 
     {{-- RESTAURANTS YOU'LL LOVE --}}
     <section id="restaurants">
@@ -1667,9 +1666,7 @@
 })();
 </script>
 
-    <!-- ══════════════════════════════════════════════════════════════
-         MINI RETRO TV AD POPUP (Bottom-Left England Matchday Showcase)
-    ══════════════════════════════════════════════════════════════ -->
+    {{-- Temporarily commented out: MINI RETRO TV AD POPUP (Bottom-Left England Matchday Showcase)
     @php
         try {
             $tvPlayers = \App\Models\PlayerCatalogue::where('is_active', 1)
@@ -2286,5 +2283,6 @@
             }, 450);
         }
     </script>
+    --}}
 
 @endsection

@@ -243,6 +243,7 @@
                 <span>Products</span>
             </a>
 
+            {{-- Temporarily commented out: Fantasy XI Admin Link
             <a href="{{ route('admin.matchday.players.index') }}"
             class="sidebar-item {{ str_contains($current,'admin/matchday') ? 'active' : '' }}">
                 <div class="sidebar-icon">
@@ -250,6 +251,7 @@
                 </div>
                 <span>Fantasy XI</span>
             </a>
+            --}}
 
             <a href="/admin/users"
             class="sidebar-item {{ str_contains($current,'admin/users') ? 'active' : '' }}">
