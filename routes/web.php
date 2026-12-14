@@ -647,6 +647,8 @@ Route::middleware(['auth', 'super_admin'])
 
         Route::resource('blogs', \App\Http\Controllers\Admin\BlogController::class);
 
+        Route::resource('campaigns', \App\Http\Controllers\Admin\CampaignController::class);
+
         Route::put('/restaurants/{restaurant}/display-order', [RestaurantController::class, 'updateOrder'])
             ->name('restaurants.updateOrder');
         Route::post('/restaurants/{id}/toggle-status', [RestaurantController::class, 'toggleStatus'])
@@ -800,6 +802,7 @@ Route::middleware(['auth', 'restaurant_admin'])
         Route::resource('offers', OfferController::class);
         Route::resource('banners', RestaurantBannerController::class)
         ->names('banners');
+        Route::resource('campaigns', \App\Http\Controllers\RestaurantAdmin\CampaignController::class);
         Route::get(
 
             '/reviews',

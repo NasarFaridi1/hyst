@@ -291,6 +291,14 @@
                 <span>Marketing Banners</span>
             </a>
 
+            <a href="{{ route('admin.campaigns.index') }}"
+            class="sidebar-item {{ str_contains($current,'admin/campaigns') ? 'active' : '' }}">
+                <div class="sidebar-icon">
+                    <i data-lucide="rocket"></i>
+                </div>
+                <span>Campaigns</span>
+            </a>
+
             <a href="{{ route('admin.blogs.index') }}"
             class="sidebar-item {{ str_contains($current,'admin/blogs') ? 'active' : '' }}">
                 <div class="sidebar-icon">
@@ -458,6 +466,15 @@
                     <i data-lucide="megaphone"></i>
                 </div>
                 <span>Banner</span>
+            </a>
+
+            {{-- 6.5 Campaigns --}}
+            <a href="{{ route('restaurant.campaigns.index') }}"
+            class="sidebar-item {{ str_contains($current,'restaurant/campaigns') ? 'active' : '' }}">
+                <div class="sidebar-icon">
+                    <i data-lucide="rocket"></i>
+                </div>
+                <span>Campaigns</span>
             </a>
 
             {{-- 7. Coupon --}}
