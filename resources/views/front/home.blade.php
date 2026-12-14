@@ -1386,6 +1386,15 @@
     let searchTerm = '';
     let showAll = false;
 
+    const normalizeSearch = (str) => (str || '').toLowerCase().replace(/\s+/g, '');
+
+    function matchesAnyField(fields, term, compactTerm) {
+        return fields.some(val => {
+            const lower = (val || '').toLowerCase();
+            return lower.includes(term) || (compactTerm && normalizeSearch(lower).includes(compactTerm));
+        });
+    }
+
     const catList = Array.from(catBtns).map(b => ({
         id: b.dataset.catId,
         name: b.querySelector('span')?.textContent.trim() || '',
@@ -1408,6 +1417,7 @@
     function applyHomeFilters() {
         let matched = 0;
         const hasFilter = (activeCatId !== 'all') || (searchTerm.length > 0);
+        const compactSearch = normalizeSearch(searchTerm);
 
         cards.forEach((card, idx) => {
             const name = card.dataset.name || '';
@@ -1422,10 +1432,10 @@
             }
             if (searchTerm) {
                 const matchingCatIds = catList
-                    .filter(c => c.lower.includes(searchTerm))
+                    .filter(c => matchesAnyField([c.lower], searchTerm, compactSearch))
                     .map(c => c.id);
                 const matchesCat = cats.some(cid => matchingCatIds.includes(cid));
-                const matchesText = name.includes(searchTerm) || loc.includes(searchTerm) || pc.includes(searchTerm) || dietary.includes(searchTerm);
+                const matchesText = matchesAnyField([name, loc, pc, dietary], searchTerm, compactSearch);
                 if (!matchesText && !matchesCat) {
                     ok = false;
                 }
@@ -1485,12 +1495,10 @@
             return;
         }
 
-        const matchedCats = catList.filter(c => c.lower.includes(term)).slice(0, 3);
+        const compactTerm = normalizeSearch(term);
+        const matchedCats = catList.filter(c => matchesAnyField([c.lower], term, compactTerm)).slice(0, 3);
         const matchedRests = restList.filter(r =>
-            r.lowerName.includes(term) ||
-            r.location.includes(term) ||
-            r.postcode.includes(term) ||
-            r.dietary.includes(term)
+            matchesAnyField([r.lowerName, r.location, r.postcode, r.dietary], term, compactTerm)
         ).slice(0, 6);
 
         if (matchedCats.length === 0 && matchedRests.length === 0) {
