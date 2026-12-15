@@ -377,15 +377,7 @@
             </a>
 
             {{-- 1.5 AI Analytics (New Tab) --}}
-            <a href="{{ route('restaurant.ai_analytics.index') }}" target="_blank"
-            class="sidebar-item {{ str_contains($current,'restaurant/ai-analytics') ? 'active' : '' }}" title="HYST AI Growth & Analytics">
-                <div class="sidebar-icon" style="border: 2px solid #4ADE80; box-shadow: 0 0 10px rgba(74, 222, 128, 0.4);">
-                    <i data-lucide="sparkles" style="color: #4ADE80;"></i>
-                </div>
-                <span style="font-weight: 700; color: #fff;">AI Analytics ↗</span>
-            </a>
 
-            {{-- 2. Orders --}}
             <a href="/restaurant/orders"
             class="sidebar-item {{ str_contains($current,'restaurant/orders') && !str_contains($current,'platform-orders') ? 'active' : '' }}">
                 <div class="sidebar-icon">
@@ -394,24 +386,44 @@
                 <span>Orders</span>
             </a>
 
-            
-
-            {{-- 2.6 Order Report --}}
-            <a href="{{ route('restaurant.order_reports.index') }}"
-            class="sidebar-item {{ str_contains($current,'order-reports') ? 'active' : '' }}">
-                <div class="sidebar-icon">
-                    <i data-lucide="bar-chart-3"></i>
-                </div>
-                <span>Order Report</span>
-            </a>
-
-            {{-- 3. Payment --}}
             <a href="/restaurant/payments"
             class="sidebar-item {{ str_contains($current,'restaurant/payments') ? 'active' : '' }}">
                 <div class="sidebar-icon">
                     <i data-lucide="credit-card"></i>
                 </div>
                 <span>Payment</span>
+            </a>
+            <a href="/restaurant/complaint"
+            class="sidebar-item {{ str_contains($current,'restaurant/complaint') ? 'active' : '' }}">
+                <div class="sidebar-icon">
+                    <i data-lucide="message-square"></i>
+                </div>
+                <span>Payment Complain</span>
+            </a>
+
+             <a href="{{ route('restaurant.campaigns.index') }}"
+            class="sidebar-item {{ str_contains($current,'restaurant/campaigns') ? 'active' : '' }}">
+                <div class="sidebar-icon">
+                    <i data-lucide="rocket"></i>
+                </div>
+                <span>Campaigns</span>
+            </a>
+            {{-- 5. Review --}}
+            <a href="/restaurant/reviews"
+            class="sidebar-item {{ str_contains($current,'restaurant/reviews') ? 'active' : '' }}">
+                <div class="sidebar-icon">
+                    <i data-lucide="star"></i>
+                </div>
+                <span>Review</span>
+            </a>
+
+            {{-- 6. Banner --}}
+            <a href="/restaurant/banners"
+            class="sidebar-item {{ str_contains($current,'restaurant/banners') ? 'active' : '' }}">
+                <div class="sidebar-icon">
+                    <i data-lucide="megaphone"></i>
+                </div>
+                <span>Banner</span>
             </a>
 
             {{-- 9. Category --}}
@@ -432,52 +444,7 @@
                 <span>Products</span>
             </a>
 
-            {{-- 2.5 All Platforms Orders --}}
-            <a href="{{ route('restaurant.platform_orders.index') }}"
-            class="sidebar-item {{ str_contains($current,'platform-orders') ? 'active' : '' }}">
-                <div class="sidebar-icon">
-                    <i data-lucide="layers"></i>
-                </div>
-                <span>All Platforms Orders</span>
-            </a>
-
-            {{-- 4. Payment Complain --}}
-            <a href="/restaurant/complaint"
-            class="sidebar-item {{ str_contains($current,'restaurant/complaint') ? 'active' : '' }}">
-                <div class="sidebar-icon">
-                    <i data-lucide="message-square"></i>
-                </div>
-                <span>Payment Complain</span>
-            </a>
-
-            {{-- 5. Review --}}
-            <a href="/restaurant/reviews"
-            class="sidebar-item {{ str_contains($current,'restaurant/reviews') ? 'active' : '' }}">
-                <div class="sidebar-icon">
-                    <i data-lucide="star"></i>
-                </div>
-                <span>Review</span>
-            </a>
-
-            {{-- 6. Banner --}}
-            <a href="/restaurant/banners"
-            class="sidebar-item {{ str_contains($current,'restaurant/banners') ? 'active' : '' }}">
-                <div class="sidebar-icon">
-                    <i data-lucide="megaphone"></i>
-                </div>
-                <span>Banner</span>
-            </a>
-
-            {{-- 6.5 Campaigns --}}
-            <a href="{{ route('restaurant.campaigns.index') }}"
-            class="sidebar-item {{ str_contains($current,'restaurant/campaigns') ? 'active' : '' }}">
-                <div class="sidebar-icon">
-                    <i data-lucide="rocket"></i>
-                </div>
-                <span>Campaigns</span>
-            </a>
-
-            {{-- 7. Coupon --}}
+             {{-- 7. Coupon --}}
             <a href="/restaurant/coupons"
             class="sidebar-item {{ str_contains($current,'restaurant/coupons') ? 'active' : '' }}">
                 <div class="sidebar-icon">
@@ -512,37 +479,15 @@
                 </div>
                 <span>Referral</span>
             </a>
-
-            
-
-            {{-- 11. Items --}}
-            <!-- <a href="/restaurant/items"
-            class="sidebar-item {{ str_contains($current,'restaurant/items') ? 'active' : '' }}">
+             <a href="{{ route('restaurant.platform_orders.index') }}"
+            class="sidebar-item {{ str_contains($current,'platform-orders') ? 'active' : '' }}">
                 <div class="sidebar-icon">
-                    <i data-lucide="utensils-crossed"></i>
+                    <i data-lucide="layers"></i>
                 </div>
-                <span>Items</span>
-            </a> -->
-
-            {{-- 12. Analytic --}}
-            <a href="{{ route('restaurant.page-visits.index') }}"
-            class="sidebar-item {{ str_contains($current,'restaurant/page-visits') ? 'active' : '' }}">
-                <div class="sidebar-icon">
-                    <i data-lucide="activity"></i>
-                </div>
-                <span>Analytic</span>
+                <span>All Platforms Orders</span>
             </a>
 
-            {{-- 13. Profile --}}
-            <a href="/restaurant/profile"
-            class="sidebar-item {{ str_contains($current,'restaurant/profile') ? 'active' : '' }}">
-                <div class="sidebar-icon">
-                    <i data-lucide="store"></i>
-                </div>
-                <span>Profile</span>
-            </a>
-
-            {{-- 14. Loyalty & Rewards --}}
+             {{-- 14. Loyalty & Rewards --}}
             <a href="{{ route('restaurant.loyalty.index') }}"
             class="sidebar-item {{ str_contains($current,'restaurant/loyalty-rewards') ? 'active' : '' }}">
                 <div class="sidebar-icon">
@@ -559,6 +504,78 @@
                 </div>
                 <span>Delivery Charges</span>
             </a>
+            <a href="{{ route('restaurant.page-visits.index') }}"
+            class="sidebar-item {{ str_contains($current,'restaurant/page-visits') ? 'active' : '' }}">
+                <div class="sidebar-icon">
+                    <i data-lucide="activity"></i>
+                </div>
+                <span>Analytic</span>
+            </a>
+
+            <a href="{{ route('restaurant.ai_analytics.index') }}" target="_blank"
+            class="sidebar-item {{ str_contains($current,'restaurant/ai-analytics') ? 'active' : '' }}" title="HYST AI Growth & Analytics">
+                <div class="sidebar-icon" style="border: 2px solid #4ADE80; box-shadow: 0 0 10px rgba(74, 222, 128, 0.4);">
+                    <i data-lucide="sparkles" style="color: #4ADE80;"></i>
+                </div>
+                <span style="font-weight: 700; color: #fff;">AI Analytics ↗</span>
+            </a>
+
+            {{-- 2. Orders --}}
+            
+
+            
+
+            {{-- 2.6 Order Report --}}
+            <a href="{{ route('restaurant.order_reports.index') }}"
+            class="sidebar-item {{ str_contains($current,'order-reports') ? 'active' : '' }}">
+                <div class="sidebar-icon">
+                    <i data-lucide="bar-chart-3"></i>
+                </div>
+                <span>Order Report</span>
+            </a>
+
+            {{-- 3. Payment --}}
+            
+
+            
+
+            {{-- 2.5 All Platforms Orders --}}
+           
+
+            {{-- 4. Payment Complain --}}
+            
+
+            
+
+            {{-- 6.5 Campaigns --}}
+           
+
+           
+
+            
+
+            {{-- 11. Items --}}
+            <!-- <a href="/restaurant/items"
+            class="sidebar-item {{ str_contains($current,'restaurant/items') ? 'active' : '' }}">
+                <div class="sidebar-icon">
+                    <i data-lucide="utensils-crossed"></i>
+                </div>
+                <span>Items</span>
+            </a> -->
+
+            {{-- 12. Analytic --}}
+            
+
+            {{-- 13. Profile --}}
+            <a href="/restaurant/profile"
+            class="sidebar-item {{ str_contains($current,'restaurant/profile') ? 'active' : '' }}">
+                <div class="sidebar-icon">
+                    <i data-lucide="store"></i>
+                </div>
+                <span>Profile</span>
+            </a>
+
+           
 
         @endif
 
