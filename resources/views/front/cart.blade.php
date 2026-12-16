@@ -734,6 +734,11 @@
                            class="guest-input">
                 </div>
 
+                {{-- Cloudflare Turnstile --}}
+                <div style="display:flex;justify-content:center;margin-top:4px;">
+                    <div class="cf-turnstile" data-sitekey="{{ env('TURNSTILE_SITE_KEY') }}"></div>
+                </div>
+
             </div>
 
             <div style="margin-top:24px;">
@@ -825,6 +830,7 @@
 
 </style>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     document.addEventListener('click', function(e) {
@@ -1021,6 +1027,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
+            const turnstileInput = form.querySelector('input[name="cf-turnstile-response"]');
+            const turnstileToken = turnstileInput ? turnstileInput.value.trim() : '';
+            if (!turnstileToken) {
+                if (alertEl) {
+                    alertEl.textContent = 'Please verify that you are human.';
+                    alertEl.style.display = 'block';
+                }
+                return;
+            }
+
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.style.opacity = '0.7';
@@ -1047,7 +1063,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     name: name,
                     email: email,
                     phone: phone,
-                    password: password
+                    password: password,
+                    'cf-turnstile-response': turnstileToken
                 })
             })
             .then(function(res) {
@@ -1068,6 +1085,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (result.ok && result.data && result.data.success) {
                     window.location.href = result.data.redirect || '/checkout';
                     return;
+                }
+
+                if (window.turnstile) {
+                    window.turnstile.reset();
                 }
 
                 if (submitBtn) {

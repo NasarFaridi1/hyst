@@ -44,21 +44,36 @@ class UserRegisterController extends Controller
         }
     }
 
+    /**
+     * Verify Cloudflare Turnstile token from the request.
+     */
+    protected function verifyTurnstile(Request $request): bool
+    {
+        $token = $request->input('cf-turnstile-response');
+        if (empty($token)) {
+            return false;
+        }
+
+        try {
+            $response = Http::asForm()->timeout(10)->post(
+                'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+                [
+                    'secret'   => env('TURNSTILE_SECRET_KEY'),
+                    'response' => $token,
+                    'remoteip' => $request->ip(),
+                ]
+            );
+
+            return (bool) ($response->json('success') ?? false);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Turnstile verification failed: ' . $e->getMessage());
+            return false;
+        }
+    }
+
     public function register(Request $request)
     {
-
-        $response = Http::asForm()->post(
-            'https://challenges.cloudflare.com/turnstile/v0/siteverify',
-            [
-                'secret'   => env('TURNSTILE_SECRET_KEY'),
-                'response' => $request->input('cf-turnstile-response'),
-                'remoteip' => $request->ip(),
-            ]
-        );
-
-        $result = $response->json();
-
-        if (!($result['success'] ?? false)) {
+        if (!$this->verifyTurnstile($request)) {
 
             return redirect('/register')
                 ->withInput()
@@ -299,6 +314,10 @@ class UserRegisterController extends Controller
         // Honeypot trap against automated bots
         if ($request->filled('website')) {
             return $this->quickCheckoutErrorResponse($request, 'Unable to process request.');
+        }
+
+        if (!$this->verifyTurnstile($request)) {
+            return $this->quickCheckoutErrorResponse($request, 'Please verify that you are human.');
         }
 
         // Quick checkout is only valid when the user actually has items in their cart
