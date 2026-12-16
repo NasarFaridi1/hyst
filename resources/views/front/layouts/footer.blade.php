@@ -80,18 +80,18 @@
                            onmouseover="this.style.color='var(--brand, #D9582B)'" onmouseout="this.style.color='var(--ink2, #4A403A)'">
                         <i data-lucide="chevron-right" style="width:13px; height:13px;"></i> Home
                     </a></li>
-                    <li><a href="/restaurants" style="color:var(--ink2, #4A403A); text-decoration:none; font-size:13px; font-weight:500; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                    <li><a href="/" style="color:var(--ink2, #4A403A); text-decoration:none; font-size:13px; font-weight:500; transition:color .15s; display:flex; align-items:center; gap:6px;"
                            onmouseover="this.style.color='var(--brand, #D9582B)'" onmouseout="this.style.color='var(--ink2, #4A403A)'">
                         <i data-lucide="utensils" style="width:13px; height:13px;"></i> Restaurants
                     </a></li>
-                    <li><a href="/cuisine" style="color:var(--ink2, #4A403A); text-decoration:none; font-size:13px; font-weight:500; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                    <!-- <li><a href="/cuisine" style="color:var(--ink2, #4A403A); text-decoration:none; font-size:13px; font-weight:500; transition:color .15s; display:flex; align-items:center; gap:6px;"
                            onmouseover="this.style.color='var(--brand, #D9582B)'" onmouseout="this.style.color='var(--ink2, #4A403A)'">
                         <i data-lucide="grid" style="width:13px; height:13px;"></i> Cuisines & Categories
-                    </a></li>
-                    <li><a href="/locations/hounslow" style="color:var(--ink2, #4A403A); text-decoration:none; font-size:13px; font-weight:500; transition:color .15s; display:flex; align-items:center; gap:6px;"
+                    </a></li> -->
+                    <!-- <li><a href="/locations/hounslow" style="color:var(--ink2, #4A403A); text-decoration:none; font-size:13px; font-weight:500; transition:color .15s; display:flex; align-items:center; gap:6px;"
                            onmouseover="this.style.color='var(--brand, #D9582B)'" onmouseout="this.style.color='var(--ink2, #4A403A)'">
                         <i data-lucide="map-pin" style="width:13px; height:13px;"></i> Hounslow Restaurants
-                    </a></li>
+                    </a></li> -->
                     <li><a href="/about" style="color:var(--ink2, #4A403A); text-decoration:none; font-size:13px; font-weight:500; transition:color .15s; display:flex; align-items:center; gap:6px;"
                            onmouseover="this.style.color='var(--brand, #D9582B)'" onmouseout="this.style.color='var(--ink2, #4A403A)'">
                         <i data-lucide="info" style="width:13px; height:13px;"></i> About HYST
