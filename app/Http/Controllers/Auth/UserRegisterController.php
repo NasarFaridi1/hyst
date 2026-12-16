@@ -87,7 +87,7 @@ class UserRegisterController extends Controller
         RateLimiter::hit($emailKey, 300);
         
         $validator = Validator::make($request->all(), [
-            'name'     => ['required', 'string', 'min:2', 'max:80', "regex:/^[\p{L}\p{M}\s.'-]+$/u"],
+            'name'     => ['required', 'string', 'min:2', 'max:25', "regex:/^[\p{L}\p{M}\s.'-]+$/u"],
             'email'    => 'required|email',
             'password' => ['required', new \App\Rules\PasswordComplexity()],
         ], [
