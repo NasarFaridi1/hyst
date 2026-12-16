@@ -678,6 +678,11 @@
         <form id="quickCheckoutForm" method="POST" action="{{ route('cart.quickRegister') }}">
             @csrf
 
+            <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+                <label for="quickCheckoutWebsite">Website</label>
+                <input type="text" id="quickCheckoutWebsite" name="website" value="" tabindex="-1" autocomplete="off">
+            </div>
+
             <div style="display:flex;flex-direction:column;gap:16px;">
 
                 <div>
@@ -1026,16 +1031,19 @@ document.addEventListener('DOMContentLoaded', function() {
             clearQuickCheckoutError();
 
             const csrfMeta = document.querySelector('meta[name="csrf-token"]');
-            const csrfToken = csrfMeta ? csrfMeta.getAttribute('content') : '{{ csrf_token() }}';
+            const formTokenInput = form.querySelector('input[name="_token"]');
+            const csrfToken = (formTokenInput && formTokenInput.value) || (csrfMeta && csrfMeta.getAttribute('content')) || '{{ csrf_token() }}';
 
             fetch(form.action, {
                 method: 'POST',
+                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json',
                     'X-CSRF-TOKEN': csrfToken
                 },
                 body: JSON.stringify({
+                    _token: csrfToken,
                     name: name,
                     email: email,
                     phone: phone,
@@ -1048,6 +1056,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
             })
             .then(function(result) {
+                if (result.status === 419) {
+                    if (alertEl) {
+                        alertEl.textContent = 'Your session expired. Refreshing page...';
+                        alertEl.style.display = 'block';
+                    }
+                    setTimeout(function() { window.location.reload(); }, 800);
+                    return;
+                }
+
                 if (result.ok && result.data && result.data.success) {
                     window.location.href = result.data.redirect || '/checkout';
                     return;

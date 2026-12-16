@@ -29,8 +29,12 @@
                     <tr>
                         <td style="padding:40px 35px;">
 
+                            @php
+                                $rawName = trim((string) ($user->name ?? ''));
+                                $safeName = preg_match("/^[\p{L}\p{M}\s.'-]{2,80}$/u", $rawName) ? $rawName : 'Customer';
+                            @endphp
                             <h2 style="margin:0 0 16px;color:#111;font-size:24px;">
-                                Hello {{ $user->name }},
+                                Hello {{ $safeName }},
                             </h2>
 
                             <p style="font-size:15px;line-height:26px;color:#555;margin:0 0 20px;">

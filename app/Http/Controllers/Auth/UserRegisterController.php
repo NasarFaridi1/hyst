@@ -87,9 +87,11 @@ class UserRegisterController extends Controller
         RateLimiter::hit($emailKey, 300);
         
         $validator = Validator::make($request->all(), [
-            'name'     => 'required',
+            'name'     => ['required', 'string', 'min:2', 'max:80', "regex:/^[\p{L}\p{M}\s.'-]+$/u"],
             'email'    => 'required|email',
             'password' => ['required', new \App\Rules\PasswordComplexity()],
+        ], [
+            'name.regex' => 'Please enter a valid full name (letters and spaces only, no links or special symbols).',
         ]);
 
         if ($validator->fails()) {
@@ -271,13 +273,59 @@ class UserRegisterController extends Controller
             ->with('type', 'success');
     }
 
+    private function quickCheckoutErrorResponse(Request $request, string $message, int $status = 422, bool $emailExists = false)
+    {
+        if ($request->ajax() || $request->wantsJson()) {
+            $payload = ['success' => false, 'message' => $message];
+            if ($emailExists) {
+                $payload['email_exists'] = true;
+            }
+            return response()->json($payload, $status);
+        }
+
+        $redirect = redirect()->back()
+            ->withInput()
+            ->with('quick_checkout_error', $message);
+
+        if ($emailExists) {
+            $redirect->with('quick_checkout_email_exists', true);
+        }
+
+        return $redirect;
+    }
+
     public function quickCheckoutRegister(Request $request)
     {
+        // Honeypot trap against automated bots
+        if ($request->filled('website')) {
+            return $this->quickCheckoutErrorResponse($request, 'Unable to process request.');
+        }
+
+        // Quick checkout is only valid when the user actually has items in their cart
+        $cart = session()->get('cart', []);
+        if (empty($cart) || !is_array($cart)) {
+            return $this->quickCheckoutErrorResponse($request, 'Your cart is empty. Please add items before checking out.');
+        }
+
+        // IP Rate Limit (5 attempts per 60 seconds)
+        $ipKey = 'quick-checkout-ip:' . $request->ip();
+        if (RateLimiter::tooManyAttempts($ipKey, 5)) {
+            $seconds = RateLimiter::availableIn($ipKey);
+            return $this->quickCheckoutErrorResponse(
+                $request,
+                "Too many attempts detected. Please wait {$seconds} seconds before trying again.",
+                429
+            );
+        }
+        RateLimiter::hit($ipKey, 60);
+
         $validator = Validator::make($request->all(), [
-            'name'     => 'required|string|max:255',
+            'name'     => ['required', 'string', 'min:2', 'max:80', "regex:/^[\p{L}\p{M}\s.'-]+$/u"],
             'email'    => 'required|email',
             'phone'    => 'required|string|max:50',
             'password' => 'nullable|string',
+        ], [
+            'name.regex' => 'Please enter a valid full name (letters and spaces only, no links or special symbols).',
         ]);
 
         if ($validator->fails()) {
@@ -295,6 +343,17 @@ class UserRegisterController extends Controller
         }
 
         $email = strtolower(trim($request->email));
+
+        // Email Rate Limit (2 attempts per 5 minutes)
+        $emailKey = 'quick-checkout-email:' . sha1($email);
+        if (RateLimiter::tooManyAttempts($emailKey, 2)) {
+            return $this->quickCheckoutErrorResponse(
+                $request,
+                'Too many attempts for this email. Please wait a few minutes before trying again.',
+                429
+            );
+        }
+        RateLimiter::hit($emailKey, 300);
 
         if (str_ends_with($email, 'hyst.uk')) {
             $msg = 'Registration with @hyst.uk email addresses is not allowed.';
