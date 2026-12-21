@@ -45,10 +45,10 @@
       content="@yield('meta_description', 'Order food directly from restaurants at genuine menu prices. Enjoy zero commission food ordering with HYST.')">
 
 <meta property="og:image"
-      content="@yield('og_image', asset('images/hyst-og-banner.png'))">
+      content="@yield('og_image', asset('images/oz.jpeg'))">
 
 <meta property="og:image:secure_url"
-      content="@yield('og_image', asset('images/hyst-og-banner.png'))">
+      content="@yield('og_image', asset('images/oz.jpeg'))">
 
 <meta property="og:image:width" content="1731">
 <meta property="og:image:height" content="908">
@@ -68,7 +68,7 @@
 <meta name="twitter:description"
       content="@yield('meta_description', 'Order food directly from restaurants with HYST.')">
 <meta name="twitter:image"
-      content="@yield('og_image', asset('images/hyst-og-banner.png'))">
+      content="@yield('og_image', asset('images/oz.jpeg'))">
 
     <script type="application/ld+json">
         {

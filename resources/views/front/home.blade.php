@@ -6,7 +6,7 @@
 
 @section('meta_description', 'Order food directly from restaurants at genuine menu prices. Discover takeaway, food delivery and dine-in restaurants with HYST.')
 
-@section('og_image', asset('images/hyst-og-banner.png'))
+@section('og_image', asset('images/oz.jpeg'))
 
 @section('canonical', 'https://hyst.uk/')
 @section('content')
