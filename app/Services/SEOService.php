@@ -13,7 +13,7 @@ class SEOService
     public function __construct()
     {
         $this->baseUrl = rtrim(config('app.url', 'https://hyst.uk'), '/');
-        $this->defaultImage = $this->baseUrl . '/twitter.jpeg';
+        $this->defaultImage = $this->baseUrl . '/images/oz.jpeg';
     }
 
     /**
