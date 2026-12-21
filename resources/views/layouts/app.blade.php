@@ -35,30 +35,40 @@
     <meta name="ICBM" content="51.4686,-0.3618">
 
     <!-- Open Graph -->
-    <meta property="og:type" content="@yield('og_type', 'website')">
-    <meta property="og:url" content="@yield('canonical', url()->current())">
-    <meta property="og:site_name" content="HYST">
-    <meta property="og:locale" content="en_GB">
+    <!-- Open Graph Meta Tags -->
+<meta property="og:type" content="website">
 
-    <meta property="og:title" content="@yield('title', 'HYST | Zero Commission Food Ordering Platform UK | Order Direct from Restaurants')">
+<meta property="og:title"
+      content="@yield('og_title', 'HYST | Order Food at Restaurant Price')">
 
-    <meta property="og:description" content="@yield('meta_description', 'HYST is the UK\'s zero commission food ordering platform. Order directly from local restaurants at genuine menu prices with no hidden markups.')">
+<meta property="og:description"
+      content="@yield('meta_description', 'Order food directly from restaurants at genuine menu prices. Enjoy zero commission food ordering with HYST.')">
 
-    <meta property="og:image" content="@yield('og_image', asset('twitter.jpeg'))">
-    <meta property="og:image:secure_url" content="@yield('og_image', asset('twitter.jpeg'))">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="HYST - Zero Commission Food Ordering Platform">
+<meta property="og:image"
+      content="@yield('og_image', asset('images/hyst-og-banner.png'))">
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:secure_url"
+      content="@yield('og_image', asset('images/hyst-og-banner.png'))">
 
-    <meta name="twitter:title" content="@yield('title', 'HYST | Zero Commission Food Ordering Platform UK | Order Direct from Restaurants')">
+<meta property="og:image:width" content="1731">
+<meta property="og:image:height" content="908">
 
-    <meta name="twitter:description" content="@yield('meta_description', 'HYST is the UK\'s zero commission food ordering platform. Order directly from local restaurants at genuine menu prices with no hidden markups.')">
+<meta property="og:image:alt"
+      content="HYST - Order Food at Restaurant Price">
 
-    <meta name="twitter:image" content="@yield('og_image', asset('twitter.jpeg'))">
-    <meta name="twitter:image:alt" content="HYST - Zero Commission Food Ordering Platform">
+<meta property="og:url" content="@yield('canonical', url()->current())">
+
+<meta property="og:site_name" content="HYST">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter Preview -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title"
+      content="@yield('og_title', 'HYST | Order Food at Restaurant Price')">
+<meta name="twitter:description"
+      content="@yield('meta_description', 'Order food directly from restaurants with HYST.')">
+<meta name="twitter:image"
+      content="@yield('og_image', asset('images/hyst-og-banner.png'))">
 
     <script type="application/ld+json">
         {

@@ -1,5 +1,14 @@
 @extends('front.layouts.app')
 
+@section('title', 'HYST | Order Food at Restaurant Price')
+
+@section('og_title', 'HYST | Order Food at Restaurant Price')
+
+@section('meta_description', 'Order food directly from restaurants at genuine menu prices. Discover takeaway, food delivery and dine-in restaurants with HYST.')
+
+@section('og_image', asset('images/hyst-og-banner.png'))
+
+@section('canonical', 'https://hyst.uk/')
 @section('content')
 <style>
 /* Homepage Layout & Reference Theme */
