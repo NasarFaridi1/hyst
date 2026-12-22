@@ -17,7 +17,7 @@
         <div class="card" style="padding: 40px; background: #ffffff;">
             <span class="badge-primary" style="margin-bottom: 12px; display: inline-block;">ABOUT HYST</span>
             <h1 style="font-size: 32px; font-weight: 800; color: #1A1411; margin-bottom: 16px;">
-                Supporting Local Restaurants in Hounslow & West London
+                Supporting Local Restaurants in London
             </h1>
 
             <p style="font-size: 16px; color: #374151; line-height: 1.7; margin-bottom: 24px;">
