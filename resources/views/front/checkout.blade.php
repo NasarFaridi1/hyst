@@ -1252,6 +1252,15 @@
                         </div>
                     @endif
 
+                    <div class="summary-row" id="promoDeliveryRow" style="display:none;">
+                        <span class="sr-label" style="color:#D9582B; font-weight:600;">
+                            🎉 Delivery Promo ({{ config('promo_popup.discount.currency', '£') }}{{ config('promo_popup.discount.discount_amount', 5) }} Off {{ config('promo_popup.discount.currency', '£') }}{{ config('promo_popup.discount.min_order', 20) }}+)
+                        </span>
+                        <span class="sr-value green" id="promoDeliveryDiscountText" style="color:#D9582B; font-weight:700;">
+                            -£0.00
+                        </span>
+                    </div>
+
                     @if(isset($loyaltyDiscount) && $loyaltyDiscount > 0)
                         <div class="summary-row">
                             <span class="sr-label" style="color:#059669; font-weight:600;">
@@ -1308,6 +1317,7 @@
                     <!-- Hidden Price State Inputs -->
                     <input type="hidden" id="raw_cart_subtotal" value="{{ $originalTotal }}">
                     <input type="hidden" id="offer_discount" value="{{ $discount }}">
+                    <input type="hidden" id="promo_discount" value="0">
                     <input type="hidden" id="loyalty_discount" value="{{ $loyaltyDiscount ?? 0 }}">
                     <input type="hidden" id="referralCodeHidden" name="referral_code">
                     <input type="hidden" id="referralDiscountHidden" name="referral_discount" value="0">
@@ -1899,11 +1909,12 @@
 
     function updateTotalSaving() {
         const offer = parseFloat(document.getElementById('offer_discount')?.value || 0);
+        const promo = parseFloat(document.getElementById('promo_discount')?.value || 0);
         const loyalty = parseFloat(document.getElementById('loyalty_discount')?.value || 0);
         const coupon = parseFloat(document.getElementById('couponDiscountHidden')?.value || 0);
         const gift = parseFloat(document.getElementById('giftCardAmountHidden')?.value || 0);
 
-        const total = offer + loyalty + coupon + gift;
+        const total = offer + promo + loyalty + coupon + gift;
 
         const totalSavingElem = document.getElementById('totalSavingText');
         if (totalSavingElem) {
@@ -2086,13 +2097,41 @@
 
         updateLoyaltyRuleMessage();
 
+        let orderType = document.querySelector('input[name="order_type"]:checked');
+        let currentOrderTypeVal = orderType ? orderType.value : '';
+
+        // Delivery-only Promo Discount (£5 Off Orders Over £20)
+        const promoEnabled = {{ config('promo_popup.discount.apply_in_checkout', false) ? 'true' : 'false' }};
+        const promoOrderTypes = @json(config('promo_popup.discount.order_types', ['delivery']));
+        const promoMinOrder = {{ (float) config('promo_popup.discount.min_order', 20) }};
+        const promoAmount = {{ (float) config('promo_popup.discount.discount_amount', 5) }};
+
         let subtotalAfterOffer = Math.max(rawSubtotal - offerDiscount, 0);
-        let subtotalAfterLoyalty = Math.max(subtotalAfterOffer - loyaltyDiscount, 0);
+        let promoDiscount = 0;
+        if (promoEnabled && promoOrderTypes.includes(currentOrderTypeVal) && subtotalAfterOffer >= promoMinOrder && subtotalAfterOffer > 0) {
+            promoDiscount = parseFloat(Math.min(promoAmount, subtotalAfterOffer).toFixed(2));
+        }
+
+        let promoInput = document.getElementById("promo_discount");
+        if (promoInput) promoInput.value = promoDiscount.toFixed(2);
+        let promoRow = document.getElementById("promoDeliveryRow");
+        let promoText = document.getElementById("promoDeliveryDiscountText");
+        if (promoRow && promoText) {
+            if (promoDiscount > 0) {
+                promoRow.style.display = "flex";
+                promoText.innerHTML = "-£" + promoDiscount.toFixed(2);
+            } else {
+                promoRow.style.display = "none";
+                promoText.innerHTML = "-£0.00";
+            }
+        }
+        updateTotalSaving();
+
+        let subtotalAfterPromo = Math.max(subtotalAfterOffer - promoDiscount, 0);
+        let subtotalAfterLoyalty = Math.max(subtotalAfterPromo - loyaltyDiscount, 0);
         let subtotalAfterReferral = Math.max(subtotalAfterLoyalty - referralDiscount, 0);
         let subtotalAfterCoupon = Math.max(subtotalAfterReferral - couponDiscount, 0);
         let finalSubtotal = Math.max(subtotalAfterCoupon - giftCardDiscount, 0);
-
-        let orderType = document.querySelector('input[name="order_type"]:checked');
         let isDelivery = false;
 
         if (orderType && orderType.value === 'delivery') {

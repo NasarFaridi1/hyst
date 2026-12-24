@@ -1198,8 +1198,21 @@
         @include('front.partials.chatbot')
     @endif
 
-    @if(!request()->is('checkout*') && !request()->is('admin*') && !request()->is('restaurant*'))
-        @include('front.partials.welcome_popup')
+    @php
+        $promoMode = config('promo_popup.mode', 'discount');
+        $promoOnlyHome = config('promo_popup.only_home', true);
+        $promoAllowedPage = $promoOnlyHome
+            ? (request()->is('/') || request()->is('home'))
+            : (!request()->is('checkout*') && !request()->is('admin*') && !request()->is('restaurant*'));
+    @endphp
+
+    @if($promoAllowedPage)
+        @if($promoMode === 'discount')
+            @include('front.partials.discount_popup')
+        @elseif($promoMode === 'welcome')
+            {{-- Temporarily replaced by discount_popup; set promo_popup.mode = 'welcome' to restore --}}
+            @include('front.partials.welcome_popup')
+        @endif
     @endif
 
     <script>

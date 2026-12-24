@@ -147,29 +147,32 @@ class PaymentController extends Controller
                 ? $restaurant->country
                 : ($user ? $user->country : 'GB');
 
+            $promoInfo = app(OrderController::class)->getCartPromoDetails($request->order_type);
+
             $hpp = $this->worldpay->generateHostedPayment(
                 $restaurant,
                 $token,
                 [
-                    'reference'       => $reference,
-                    'description'     => 'Online Order',
-                    'amount'          => $request->amount,
-                    'user_id'         => $userId,
-                    'name'            => $userName,
-                    'email'           => $userEmail,
-                    'phone'           => $userPhone,
-                    'address'         => $addressLine,
-                    'postcode'        => $postcode,
-                    'state'           => $state,
-                    'country'         => $country,
-                    'order_type'      => $request->order_type,
-                    'delivery_charge' => $request->delivery_charge ?? 0,
-                    'service_charge'  => $request->service_charge ?? 0,
-                    'hyst_charge'     => $request->hyst_charge ?? 0,
-                    'product_charge'  => $request->product_charge ?? 0,
-                    'platform_charge' => $request->platform_charge ?? 0,
-                    'extra_charge'    => $request->extra_charge ?? 0,
-                    'disbursements'   => $request->disbursements ?? null,
+                    'reference'                  => $reference,
+                    'description'                => 'Online Order',
+                    'amount'                     => $request->amount,
+                    'user_id'                    => $userId,
+                    'name'                       => $userName,
+                    'email'                      => $userEmail,
+                    'phone'                      => $userPhone,
+                    'address'                    => $addressLine,
+                    'postcode'                   => $postcode,
+                    'state'                      => $state,
+                    'country'                    => $country,
+                    'order_type'                 => $request->order_type,
+                    'delivery_charge'            => $request->delivery_charge ?? 0,
+                    'service_charge'             => $request->service_charge ?? 0,
+                    'hyst_charge'                => $request->hyst_charge ?? 0,
+                    'product_charge'             => $request->product_charge ?? 0,
+                    'platform_charge'            => $request->platform_charge ?? 0,
+                    'extra_charge'               => $request->extra_charge ?? 0,
+                    'promo_disbursement_deduction' => $promoInfo['disbursement_deduction'] ?? 0,
+                    'disbursements'              => $request->disbursements ?? null,
                 ]
             );
 

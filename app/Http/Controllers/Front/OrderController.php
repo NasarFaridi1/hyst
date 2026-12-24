@@ -38,6 +38,55 @@ class OrderController extends Controller
         $this->worldpay = $worldpay;
     }
 
+    /**
+     * Calculate Delivery-Only Promo Discount (£5 Off Orders Over £20) from config/promo_popup.php
+     */
+    public function calculatePromoDeliveryDiscount(float $subtotalAfterOffer, ?string $orderType): array
+    {
+        $promo = config('promo_popup.discount', []);
+        $enabled = !empty($promo['apply_in_checkout']);
+        $allowedTypes = $promo['order_types'] ?? ['delivery'];
+        $minOrder = (float) ($promo['min_order'] ?? 20);
+        $discountAmount = (float) ($promo['discount_amount'] ?? 5);
+        $disbursementDeduction = (float) ($promo['disbursement_deduction'] ?? 2.50);
+        $title = $promo['title'] ?? 'HYST £5 Off Delivery Promo';
+
+        if (!$enabled || !in_array($orderType, $allowedTypes, true) || $subtotalAfterOffer < $minOrder || $subtotalAfterOffer <= 0) {
+            return [
+                'promo_discount'         => 0.0,
+                'disbursement_deduction' => 0.0,
+                'title'                  => null,
+            ];
+        }
+
+        return [
+            'promo_discount'         => round(min($discountAmount, $subtotalAfterOffer), 2),
+            'disbursement_deduction' => round($disbursementDeduction, 2),
+            'title'                  => $title,
+        ];
+    }
+
+    /**
+     * Compute server-side promo eligibility & disbursement deduction for the active session cart.
+     */
+    public function getCartPromoDetails(?string $orderType): array
+    {
+        $cart = session()->get('cart', []);
+        if (empty($cart)) {
+            return ['promo_discount' => 0.0, 'disbursement_deduction' => 0.0, 'title' => null];
+        }
+
+        $originalTotal = 0.0;
+        foreach ($cart as $item) {
+            $itemPrice = ($item['base_price'] ?? 0)
+                + ($item['hyst_charge_per_unit'] ?? 0)
+                + ($item['addon_total'] ?? 0);
+            $originalTotal += $itemPrice * ($item['quantity'] ?? 1);
+        }
+
+        return $this->calculatePromoDeliveryDiscount($originalTotal, $orderType);
+    }
+
     public function storeGuestInfo(Request $request)
     {
         $request->validate([
@@ -604,6 +653,17 @@ class OrderController extends Controller
                 }
             }
 
+            // Delivery-only Promo Discount (£5 Off Orders Over £20)
+            $promoInfo = $this->calculatePromoDeliveryDiscount(
+                max($originalTotal - $discount, 0),
+                $request->order_type
+            );
+            $promoDiscount = $promoInfo['promo_discount'];
+            $promoTitle = $promoInfo['title'];
+            if ($promoDiscount > 0) {
+                $discount += $promoDiscount;
+            }
+
             if (($request->order_type === 'takeaway' || $request->order_type === 'delivery') && $originalTotal > 250) {
                 return back()->with('error', ucfirst($request->order_type) . ' orders cannot exceed £250. Please adjust your order amount.');
             }
@@ -913,7 +973,9 @@ class OrderController extends Controller
                 'coupon_id' => $coupon?->id,
                 'coupon_discount' => $couponDiscount,
                 'offer_discount' => $discount,
-                'offer_title' => $orderOffer?->title ?? ($discount > 0 ? 'Offer Discount' : null),
+                'offer_title' => $orderOffer?->title
+                    ? (!empty($promoTitle) ? $orderOffer->title . ' + ' . $promoTitle : $orderOffer->title)
+                    : ($promoTitle ?? ($discount > 0 ? 'Offer Discount' : null)),
                 'gift_card_id' => $giftCard?->id,
                 'gift_card_code' => $giftCard?->code,
                 'gift_card_amount' => $giftCardDiscount,

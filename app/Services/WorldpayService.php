@@ -231,11 +231,18 @@ class WorldpayService
             $productCharge  = (float) ($data['product_charge'] ?? 0);
             $extraCharge    = (float) ($data['extra_charge'] ?? 0);
             $miscFee        = ($isDineIn || $isTakeaway || $isDelivery) ? 0.20 : 0.0;
+            $promoDeduction = (float) ($data['promo_disbursement_deduction'] ?? 0);
 
             $calculatedExtraAmount = $deliveryCharge + $platformCharge + $serviceCharge + $hystCharge + $productCharge + $extraCharge + $miscFee;
 
+            if ($promoDeduction > 0) {
+                $calculatedExtraAmount = max(0.0, round($calculatedExtraAmount - $promoDeduction, 2));
+            }
+
             if (isset($data['disbursement_amount'])) {
                 $disbursementAmount = (float) $data['disbursement_amount'];
+            } elseif ($promoDeduction > 0) {
+                $disbursementAmount = $calculatedExtraAmount;
             } elseif ($calculatedExtraAmount > 0) {
                 $disbursementAmount = $calculatedExtraAmount;
             } else {
@@ -245,13 +252,17 @@ class WorldpayService
             $businessIdDisb = $data['disbursement_business_id'] ?? $data['business_id'] ?? config('services.worldpay.platform_business_id', 24785);
             $type = $data['disbursement_type'] ?? 'MISC_FEE';
 
-            $disbursements = [
-                [
-                    "BusinessId" => (int) $businessIdDisb,
-                    "Type"       => $type,
-                    "Amount"     => (float) $disbursementAmount,
-                ]
-            ];
+            if ($disbursementAmount > 0) {
+                $disbursements = [
+                    [
+                        "BusinessId" => (int) $businessIdDisb,
+                        "Type"       => $type,
+                        "Amount"     => (float) $disbursementAmount,
+                    ]
+                ];
+            } else {
+                $disbursements = [];
+            }
         }
         $addressLine1 = Str::limit($data['address'] ?? '1 Main Street', 100, '');
 
