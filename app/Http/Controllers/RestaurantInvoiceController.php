@@ -8,6 +8,9 @@ class RestaurantInvoiceController extends Controller
 {
     public function show($id)
     {
+        $restaurant = auth()->user()->restaurant;
+        $visibleIds = $restaurant ? $restaurant->getVisibleRestaurantIds() : [(int) auth()->user()->restaurant_id];
+
         $order = Order::with([
             'user',
             'restaurant',
@@ -15,13 +18,13 @@ class RestaurantInvoiceController extends Controller
             'payment',
             'invoice'
         ])
-        ->where(
+        ->whereIn(
             'restaurant_id',
-            auth()->user()->restaurant_id
+            $visibleIds
         )
         ->findOrFail($id);
 
-        if (auth()->user()->restaurant_id !== $order->restaurant_id) {
+        if (!in_array((int) $order->restaurant_id, $visibleIds, true)) {
             abort(403, 'Unauthorized');
         }
 

@@ -10,13 +10,15 @@ class RestaurantPaymentController extends Controller
     public function index()
     {
         $restaurant = auth()->user()->restaurant;
+        $visibleIds = $restaurant ? $restaurant->getVisibleRestaurantIds() : [(int) auth()->user()->restaurant_id];
         $payments = Payment::with([
             'order',
-            'order.user'
+            'order.user',
+            'restaurant'
         ])
-            ->where(
+            ->whereIn(
                 'restaurant_id',
-                auth()->user()->restaurant_id
+                $visibleIds
             )
             ->whereDate(
                 'created_at',
@@ -39,13 +41,16 @@ class RestaurantPaymentController extends Controller
 
 public function allPayments()
 {
+    $restaurant = auth()->user()->restaurant;
+    $visibleIds = $restaurant ? $restaurant->getVisibleRestaurantIds() : [(int) auth()->user()->restaurant_id];
     $payments = Payment::with([
         'order',
-        'order.user'
+        'order.user',
+        'restaurant'
     ])
-    ->where(
+    ->whereIn(
         'restaurant_id',
-        auth()->user()->restaurant_id
+        $visibleIds
     )
     ->latest()
     ->get();

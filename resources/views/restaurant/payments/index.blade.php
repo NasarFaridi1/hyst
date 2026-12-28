@@ -142,6 +142,11 @@
                 <td class="p-5">
 
                     #{{ $payment->order_id }}
+                    @if((int) $payment->restaurant_id !== (int) auth()->user()->restaurant_id)
+                        <span class="inline-block ml-1 bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full text-xs font-semibold">
+                            {{ $payment->restaurant->name ?? 'Habba' }} (View Only)
+                        </span>
+                    @endif
 
                 </td>
 

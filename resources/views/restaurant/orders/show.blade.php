@@ -443,7 +443,7 @@
                 </button>
             </form>
 
-            @if($order->payment && $order->payment->payment_status === 'paid')
+            @if(empty($isReadOnlyLinkedOrder) && $order->payment && $order->payment->payment_status === 'paid')
                 <form method="POST" action="{{ route('restaurant.orders.verifone_reversal', $order->id) }}" style="display:inline;" onsubmit="return confirm('Void/Reverse this transaction on Verifone terminal before settlement?');">
                     @csrf
                     <button type="submit" class="od-btn" style="background:#4B5563; color:#fff;" title="Pre-Settlement Void">
@@ -469,6 +469,22 @@
     </div>
   </div>
 
+  @if(!empty($isReadOnlyLinkedOrder))
+  <div style="background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%); border: 1.5px solid #6366F1; color: #312E81; padding: 14px 20px; border-radius: 14px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 22px;">👁️</span>
+          <div>
+              <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #3730A3;">
+                  LINKED HABBA ORDER — VIEW ONLY ({{ $order->restaurant->name ?? 'Habba' }})
+              </div>
+              <div style="font-size: 13px; color: #4338CA; margin-top: 2px;">
+                  You are viewing this order and its payment details via your linked Habba restaurant. Order status &amp; payment actions are managed by {{ $order->restaurant->name ?? 'Habba' }}.
+              </div>
+          </div>
+      </div>
+  </div>
+  @endif
+
   {{-- @if(session('success'))
   <div class="alert-success">
     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -493,6 +509,22 @@
           Prepare for {{ \Carbon\Carbon::parse($order->scheduled_for)->format('h:i A') }}
       </div>
   </div>
+
+  @if(!empty($isReadOnlyLinkedOrder))
+  <div style="background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%); border: 1.5px solid #6366F1; color: #312E81; padding: 14px 20px; border-radius: 14px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 22px;">👁️</span>
+          <div>
+              <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #3730A3;">
+                  LINKED HABBA ORDER — VIEW ONLY ({{ $order->restaurant->name ?? 'Habba' }})
+              </div>
+              <div style="font-size: 13px; color: #4338CA; margin-top: 2px;">
+                  You are viewing this order and its payment details via your linked Habba restaurant. Order status &amp; payment actions are managed by {{ $order->restaurant->name ?? 'Habba' }}.
+              </div>
+          </div>
+      </div>
+  </div>
+  @endif
   @endif
 
   {{-- ── Row 1: Customer · Order Info · Delivery ── --}}
@@ -634,6 +666,7 @@
       @if($order->status === 'pending')
 
         <p class="status-hint">New order received. Accept it to start preparing, or cancel if unable to fulfil.</p>
+        @if(empty($isReadOnlyLinkedOrder))
         <div class="btn-row">
           <form method="POST" action="{{ route('restaurant.orders.status', $order->id) }}">
             @csrf
@@ -653,11 +686,13 @@
           </form> --}}
           
         </div>
+        @endif
 
 
       @elseif($order->status === 'accepted')
 
         <p class="status-hint">Order accepted — being prepared. Mark as picked up once the driver collects it.</p>
+        @if(empty($isReadOnlyLinkedOrder))
         <div class="btn-row">
           <form method="POST" action="{{ route('restaurant.orders.status', $order->id) }}">
             @csrf
@@ -687,6 +722,7 @@
 
         </button>
         </div>
+        @endif
 
       {{-- @elseif($order->status === 'accepted')
 
@@ -775,6 +811,7 @@
                       £{{ number_format($remaining,2) }}
                   </p>
 
+                  @if(empty($isReadOnlyLinkedOrder))
                   <form method="POST"
                         action="{{ route('restaurant.orders.refund',$order->id) }}">
 
@@ -807,6 +844,7 @@
                       </button>
 
                   </form>
+                  @endif
 
               </div>
 
@@ -827,7 +865,7 @@
 
       @endif
 
-      @if(optional($order->payment)->payment_status !== 'paid' && $order->status !== 'cancelled')
+      @if(empty($isReadOnlyLinkedOrder) && optional($order->payment)->payment_status !== 'paid' && $order->status !== 'cancelled')
         <div style="margin-top:16px; padding:14px; background:rgba(61,140,90,0.06); border:1px solid rgba(61,140,90,0.2); border-radius:12px;">
           <div style="font-size:12px; font-weight:700; color:var(--green); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
             <span>💵</span> Settle / Confirm Payment
@@ -1584,6 +1622,22 @@
           </span>
       </div>
   </div>
+
+  @if(!empty($isReadOnlyLinkedOrder))
+  <div style="background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%); border: 1.5px solid #6366F1; color: #312E81; padding: 14px 20px; border-radius: 14px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 22px;">👁️</span>
+          <div>
+              <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #3730A3;">
+                  LINKED HABBA ORDER — VIEW ONLY ({{ $order->restaurant->name ?? 'Habba' }})
+              </div>
+              <div style="font-size: 13px; color: #4338CA; margin-top: 2px;">
+                  You are viewing this order and its payment details via your linked Habba restaurant. Order status &amp; payment actions are managed by {{ $order->restaurant->name ?? 'Habba' }}.
+              </div>
+          </div>
+      </div>
+  </div>
+  @endif
   @endif
 
   @if($order->earnedLoyaltyReward)
@@ -1608,6 +1662,22 @@
           </span>
       </div>
   </div>
+
+  @if(!empty($isReadOnlyLinkedOrder))
+  <div style="background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%); border: 1.5px solid #6366F1; color: #312E81; padding: 14px 20px; border-radius: 14px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 22px;">👁️</span>
+          <div>
+              <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #3730A3;">
+                  LINKED HABBA ORDER — VIEW ONLY ({{ $order->restaurant->name ?? 'Habba' }})
+              </div>
+              <div style="font-size: 13px; color: #4338CA; margin-top: 2px;">
+                  You are viewing this order and its payment details via your linked Habba restaurant. Order status &amp; payment actions are managed by {{ $order->restaurant->name ?? 'Habba' }}.
+              </div>
+          </div>
+      </div>
+  </div>
+  @endif
   @endif
 
   {{-- ── Order Items ── --}}
@@ -1754,8 +1824,25 @@
       </div>
   </div>
 
+  @if(!empty($isReadOnlyLinkedOrder))
+  <div style="background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%); border: 1.5px solid #6366F1; color: #312E81; padding: 14px 20px; border-radius: 14px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 22px;">👁️</span>
+          <div>
+              <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #3730A3;">
+                  LINKED HABBA ORDER — VIEW ONLY ({{ $order->restaurant->name ?? 'Habba' }})
+              </div>
+              <div style="font-size: 13px; color: #4338CA; margin-top: 2px;">
+                  You are viewing this order and its payment details via your linked Habba restaurant. Order status &amp; payment actions are managed by {{ $order->restaurant->name ?? 'Habba' }}.
+              </div>
+          </div>
+      </div>
+  </div>
+  @endif
+
 </div>
 
+@if(empty($isReadOnlyLinkedOrder))
 {{-- ── FAB ── --}}
 <button class="od-fab" onclick="document.getElementById('msgModal').classList.add('open')" aria-label="Send message">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
@@ -1777,6 +1864,7 @@
     </form>
   </div>
 </div>
+@endif
 
 
 <script>

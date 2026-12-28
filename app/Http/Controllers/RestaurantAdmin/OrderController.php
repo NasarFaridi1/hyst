@@ -41,12 +41,22 @@ class OrderController extends Controller
     |--------------------------------------------------------------------------
     */
 
+    protected function visibleRestaurantIds(): array
+    {
+        $restaurant = auth()->user()?->restaurant;
+        if ($restaurant) {
+            return $restaurant->getVisibleRestaurantIds();
+        }
+        return [(int) auth()->user()->restaurant_id];
+    }
+
     public function index()
     {
-        $orders = Order::where(
-            'restaurant_id',
-            auth()->user()->restaurant_id
-        )
+        $orders = Order::with('restaurant')
+            ->whereIn(
+                'restaurant_id',
+                $this->visibleRestaurantIds()
+            )
             ->whereDate(
                 'created_at',
                 today()
@@ -79,17 +89,17 @@ class OrderController extends Controller
     {
         $search = $request->search;
 
-        $orders = Order::with('user')
-            ->where('restaurant_id', auth()->user()->restaurant_id)
+        $orders = Order::with(['user', 'restaurant'])
+            ->whereIn('restaurant_id', $this->visibleRestaurantIds())
             ->when($search, function ($query) use ($search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('id', 'like', "%{$search}%")
-                    ->orWhere('status', 'like', "%{$search}%")
-                    ->orWhere('total_amount', 'like', "%{$search}%");
-                })
-                ->orWhereHas('user', function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
+                $query->where(function ($outer) use ($search) {
+                    $outer->where('id', 'like', "%{$search}%")
+                        ->orWhere('status', 'like', "%{$search}%")
+                        ->orWhere('total_amount', 'like', "%{$search}%")
+                        ->orWhereHas('user', function ($q) use ($search) {
+                            $q->where('name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%");
+                        });
                 });
             })
             ->latest()
@@ -203,9 +213,9 @@ class OrderController extends Controller
 
     public function show($id)
     {
-        $order = Order::where(
+        $order = Order::whereIn(
             'restaurant_id',
-            auth()->user()->restaurant_id
+            $this->visibleRestaurantIds()
         )
         ->with([
             'user',
@@ -219,6 +229,8 @@ class OrderController extends Controller
             'earnedLoyaltyReward'
         ])
         ->findOrFail($id);
+
+        $isReadOnlyLinkedOrder = (int) $order->restaurant_id !== (int) auth()->user()->restaurant_id;
 
         $complaints = Complaint::where('order_id', $order->id)
         ->latest()
@@ -242,7 +254,7 @@ class OrderController extends Controller
 
         return view(
             'restaurant.orders.show',
-            compact('order','complaints','restaurantEvidence' , 'customerEvidence')
+            compact('order','complaints','restaurantEvidence' , 'customerEvidence', 'isReadOnlyLinkedOrder')
         );
     }
 

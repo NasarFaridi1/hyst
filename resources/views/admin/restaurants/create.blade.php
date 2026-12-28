@@ -469,6 +469,32 @@
 
             </div>
 
+            <!-- Habba Restaurant Settings -->
+            <div class="mt-6 border-t pt-6">
+                <h3 class="text-lg font-bold mb-3">Habba Restaurant Linking</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                    <div class="flex items-center gap-3 p-4 border border-gray-200 rounded-xl bg-gray-50">
+                        <input type="checkbox" name="is_habba" id="is_habba" value="1" {{ old('is_habba') ? 'checked' : '' }} class="w-5 h-5">
+                        <label for="is_habba" class="font-semibold cursor-pointer">
+                            Mark as Habba Restaurant
+                            <span class="block text-xs font-normal text-gray-500">Enable this if this restaurant is a Habba restaurant that can be linked to partner restaurants.</span>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="font-semibold block mb-2">Link Habba Restaurant (View Only)</label>
+                        <select name="linked_restaurant_id" class="w-full border border-gray-300 rounded-xl p-4">
+                            <option value="">-- None --</option>
+                            @foreach($habbaRestaurants ?? [] as $habba)
+                                <option value="{{ $habba->id }}" {{ old('linked_restaurant_id') == $habba->id ? 'selected' : '' }}>
+                                    {{ $habba->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <span class="text-xs text-gray-500">Orders &amp; payments from the selected Habba restaurant will also be visible (read-only) in this restaurant's dashboard.</span>
+                    </div>
+                </div>
+            </div>
+
             <!-- Payment Gateway Settings -->
             <div class="mt-8 border-t pt-6">
                 <h3 class="text-xl font-bold mb-4">Payment Gateway Settings</h3>

@@ -53,7 +53,8 @@ class RestaurantController extends Controller
     public function create()
     {
          $categories = RestaurantCategory::where('status', 'active')->get();
-        return view('admin.restaurants.create' , compact('categories'));
+         $habbaRestaurants = Restaurant::where('is_habba', 1)->orderBy('name')->get();
+        return view('admin.restaurants.create' , compact('categories', 'habbaRestaurants'));
     }
 
     // public function store(Request $request)
@@ -138,6 +139,8 @@ class RestaurantController extends Controller
                 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp',
                 'hygiene_certificate' => 'required|image|mimes:jpeg,png,jpg,gif,svg,webp',
                 'hygiene_rating' => 'required|integer|between:1,5',
+                'is_habba' => 'nullable|boolean',
+                'linked_restaurant_id' => 'nullable|exists:restaurants,id',
             ]);
 
 
@@ -208,6 +211,8 @@ class RestaurantController extends Controller
                 'worldpay_business_id' => $request->worldpay_business_id,
                 'worldpay_username' => $request->worldpay_username,
                 'worldpay_password' => $request->worldpay_password,
+                'is_habba' => $request->boolean('is_habba'),
+                'linked_restaurant_id' => $request->boolean('is_habba') ? null : ($request->linked_restaurant_id ?: null),
             ]);
 
             User::create([
@@ -252,8 +257,12 @@ class RestaurantController extends Controller
     {
         $restaurant = Restaurant::findOrFail($id);
         $categories = RestaurantCategory::where('status', 'active')->get();
+        $habbaRestaurants = Restaurant::where('is_habba', 1)
+            ->where('id', '!=', $id)
+            ->orderBy('name')
+            ->get();
         return view('admin.restaurants.edit',
-            compact('restaurant', 'categories'));
+            compact('restaurant', 'categories', 'habbaRestaurants'));
     }
 
     public function update(Request $request, string $id)
@@ -278,6 +287,8 @@ class RestaurantController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp',
             'hygiene_certificate' => 'nullable|file|mimes:pdf,jpeg,png,jpg,gif,svg,webp',
             'hygiene_rating' => 'required|numeric|between:0,5',
+            'is_habba' => 'nullable|boolean',
+            'linked_restaurant_id' => 'nullable|exists:restaurants,id',
         ]);
 
         $user = User::where('restaurant_id', $restaurant->id)
@@ -347,6 +358,10 @@ class RestaurantController extends Controller
                 'worldpay_business_id' => $request->worldpay_business_id,
                 'worldpay_username' => $request->worldpay_username,
                 'worldpay_password' => $request->worldpay_password,
+                'is_habba' => $request->boolean('is_habba'),
+                'linked_restaurant_id' => ($request->boolean('is_habba') || (int) $request->linked_restaurant_id === (int) $restaurant->id)
+                    ? null
+                    : ($request->linked_restaurant_id ?: null),
             ]);
 
             if ($user) {

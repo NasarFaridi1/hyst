@@ -74,6 +74,8 @@ class Restaurant extends Model
         'allow_asap',
         'allow_schedule',
         'dietary_categories',
+        'is_habba',
+        'linked_restaurant_id',
     ];
 
     protected $casts = [
@@ -82,6 +84,7 @@ class Restaurant extends Model
         'allow_asap' => 'boolean',
         'allow_schedule' => 'boolean',
         'opening_hours' => 'array',
+        'is_habba' => 'boolean',
     ];
 
     protected $appends = [
@@ -270,5 +273,27 @@ class Restaurant extends Model
     public function addons()
     {
         return $this->hasMany(ProductAddon::class);
+    }
+
+    public function linkedRestaurant()
+    {
+        return $this->belongsTo(Restaurant::class, 'linked_restaurant_id');
+    }
+
+    public function linkedByRestaurants()
+    {
+        return $this->hasMany(Restaurant::class, 'linked_restaurant_id');
+    }
+
+    /**
+     * Returns this restaurant's ID plus any linked Habba restaurant ID (for read-only visibility).
+     */
+    public function getVisibleRestaurantIds(): array
+    {
+        $ids = [(int) $this->id];
+        if (!empty($this->linked_restaurant_id) && (int) $this->linked_restaurant_id !== (int) $this->id) {
+            $ids[] = (int) $this->linked_restaurant_id;
+        }
+        return array_values(array_unique($ids));
     }
 }

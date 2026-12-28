@@ -406,6 +406,31 @@
             </div>
         </div>
 
+        <div class="mt-5 border-t pt-5">
+            <h3 class="text-lg font-bold mb-3">Habba Restaurant Linking</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                <div class="flex items-center gap-3 p-3 border rounded bg-gray-50">
+                    <input type="checkbox" name="is_habba" id="is_habba" value="1" {{ old('is_habba', $restaurant->is_habba) ? 'checked' : '' }} class="w-5 h-5">
+                    <label for="is_habba" class="font-medium cursor-pointer">
+                        Mark as Habba Restaurant
+                        <span class="block text-xs text-gray-500">Enable if this is a Habba restaurant that can be linked to partner restaurants.</span>
+                    </label>
+                </div>
+                <div>
+                    <label class="block mb-2 font-medium">Link Habba Restaurant (View Only)</label>
+                    <select name="linked_restaurant_id" class="w-full border p-3 rounded">
+                        <option value="">-- None --</option>
+                        @foreach($habbaRestaurants ?? [] as $habba)
+                            <option value="{{ $habba->id }}" {{ old('linked_restaurant_id', $restaurant->linked_restaurant_id) == $habba->id ? 'selected' : '' }}>
+                                {{ $habba->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <span class="text-xs text-gray-500">Orders &amp; payments from the selected Habba restaurant will also appear (read-only) in this restaurant's panel.</span>
+                </div>
+            </div>
+        </div>
+
         
 <div class="mt-5">
 
