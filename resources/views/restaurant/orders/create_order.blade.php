@@ -33,7 +33,10 @@
 
 <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
-    <form id="directOrderForm" method="POST" action="{{ route('restaurant.orders.store_offline') }}">
+    @php
+        $isAddItemsMode = isset($existingOrder) && $existingOrder;
+    @endphp
+    <form id="directOrderForm" method="POST" action="{{ $isAddItemsMode ? route('restaurant.orders.add_items', $existingOrder->id) : route('restaurant.orders.store_offline') }}">
         @csrf
 
         {{-- Page Header --}}
@@ -41,28 +44,30 @@
             <div>
                 <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C25A2A] mb-1">
                     <span class="w-4 h-0.5 bg-[#C25A2A] inline-block rounded"></span>
-                    RESTAURANT DIRECT ORDERING • POS TERMINAL
+                    {{ $isAddItemsMode ? 'PAY LATER • ADD MORE ITEMS' : 'RESTAURANT DIRECT ORDERING • POS TERMINAL' }}
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
-                    Create Direct Menu Order
+                    {{ $isAddItemsMode ? 'Add Items to Order #' . $existingOrder->id : 'Create Direct Menu Order' }}
                 </h1>
                 <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
-                    Place orders directly for walk-in, phone, table, or offline customers.
+                    {{ $isAddItemsMode ? 'Select additional menu items to append to this pending Pay Later order.' : 'Place orders directly for walk-in, phone, table, or offline customers.' }}
                 </p>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end flex-wrap sm:flex-nowrap">
-                <a href="/restaurant/orders"
+                <a href="{{ $isAddItemsMode ? route('restaurant.orders.show', $existingOrder->id) : '/restaurant/orders' }}"
                    class="bg-black hover:bg-gray-800 text-white font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl transition duration-150 inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm shadow">
-                    ← Back to Orders
+                    {{ $isAddItemsMode ? '← Back to Order #' . $existingOrder->id : '← Back to Orders' }}
                 </a>
 
+                @if(!$isAddItemsMode)
                 {{-- Quick Miscellaneous / Custom Amount Button --}}
                 <button type="button"
                         onclick="openMiscModal()"
                         class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-3.5 sm:px-4 py-2.5 rounded-xl transition duration-150 inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm shadow">
                     ⚡ Misc Amount
                 </button>
+                @endif
                 
                 {{-- Quick Cart View Button in Header --}}
                 <button type="button" 
@@ -284,6 +289,23 @@
                     <div class="flex-1 overflow-y-auto p-5 space-y-5 bg-gray-50/50">
                         
                         {{-- Customer & Table Details Box --}}
+                        @if($isAddItemsMode)
+                        <div class="bg-amber-50/70 rounded-2xl border border-amber-200/80 p-4 shadow-xs space-y-2">
+                            <div class="flex items-center justify-between border-b border-amber-200/60 pb-2">
+                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                                    🧾 Existing Order #{{ $existingOrder->id }}
+                                </h4>
+                                <span class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-md text-[11px] font-bold">
+                                    ⏳ Pay Later
+                                </span>
+                            </div>
+                            <div class="text-xs text-gray-700 space-y-1">
+                                <div><strong>Customer:</strong> {{ $existingOrder->guest_name ?? $existingOrder->user->name ?? 'Walk-in Guest' }}</div>
+                                <div><strong>Table / Address:</strong> {{ $existingOrder->address ?? 'Counter / In-House' }}</div>
+                                <div><strong>Existing Items:</strong> {{ $existingOrder->items->sum('quantity') }} items • <strong>Current Total:</strong> £{{ number_format($existingOrder->total_amount, 2) }}</div>
+                            </div>
+                        </div>
+                        @else
                         <div class="bg-white rounded-2xl border border-gray-200/80 p-4 shadow-xs">
                             <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
                                 <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-800 flex items-center gap-1.5">
@@ -325,6 +347,7 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
 
                         {{-- Selected Items List (Cart) --}}
                         <div class="bg-white rounded-2xl border border-gray-200/80 p-4 shadow-xs flex flex-col">
@@ -361,6 +384,7 @@
                         </div>
 
                         {{-- Payment Method & Options Box --}}
+                        @if(!$isAddItemsMode)
                         <div class="bg-white rounded-2xl border border-gray-200/80 p-4 shadow-xs space-y-3.5">
                             <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-800 flex items-center gap-1.5 border-b border-gray-100 pb-2">
                                 💳 Payment & Notes
@@ -393,6 +417,9 @@
                                         </div>
                                     </label>
                                 </div>
+                                <p id="payLaterHint" class="hidden mt-2 text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200/70 rounded-lg px-2.5 py-1.5">
+                                    Order will be created as <strong>Pending</strong> without charging now. Settle payment later from Order Details.
+                                </p>
                             </div>
 
                             <div>
@@ -400,6 +427,7 @@
                                 <textarea name="notes" rows="2" placeholder="e.g. Allergy info, table instructions..." class="w-full border border-gray-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-[#C25A2A] focus:outline-none"></textarea>
                             </div>
                         </div>
+                        @endif
 
                     </div>
 
@@ -409,7 +437,8 @@
                                 id="btnSubmitOrder"
                                 disabled
                                 class="w-full bg-[#C25A2A] hover:bg-[#A3451E] disabled:bg-gray-300 text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition duration-150 text-sm sm:text-base flex items-center justify-center gap-2">
-                            <span>🚀</span> Place Direct Order
+                            <span id="btnSubmitOrderIcon">{{ $isAddItemsMode ? '➕' : '🚀' }}</span>
+                            <span id="btnSubmitOrderText">{{ $isAddItemsMode ? 'Add Items to Order #' . $existingOrder->id : 'Place Direct Order' }}</span>
                         </button>
                     </div>
 
@@ -1196,12 +1225,13 @@
     }
 
     // Intercept Direct Order Form submission for Verifone POS (ONLY when Paid Now)
+    const isAddItemsMode = {{ $isAddItemsMode ? 'true' : 'false' }};
     document.getElementById('directOrderForm')?.addEventListener('submit', function(e) {
         lastPaymentType = 'direct_order';
         const payMethod = document.getElementById('paymentMethodSelect')?.value;
         const payStatus = document.querySelector('input[name="payment_status"]:checked')?.value || 'paid';
 
-        if (payMethod === 'verifone_pos' && payStatus === 'paid') {
+        if (!isAddItemsMode && payMethod === 'verifone_pos' && payStatus === 'paid') {
             e.preventDefault();
             const modal = document.getElementById('verifoneModal');
             if (modal) {
@@ -1252,6 +1282,22 @@
                 btnSubmit.innerHTML = `<span>⏳</span> Creating Order...`;
             }
         }
+    });
+
+    function updatePayLaterUI() {
+        const payStatus = document.querySelector('input[name="payment_status"]:checked')?.value || 'paid';
+        const hint = document.getElementById('payLaterHint');
+        const icon = document.getElementById('btnSubmitOrderIcon');
+        const text = document.getElementById('btnSubmitOrderText');
+        const isPayLater = (payStatus === 'pending');
+
+        if (hint) hint.classList.toggle('hidden', !isPayLater);
+        if (icon) icon.textContent = isPayLater ? '⏳' : '🚀';
+        if (text) text.textContent = isPayLater ? 'Create Pay Later Order' : 'Place Direct Order';
+    }
+
+    document.querySelectorAll('input[name="payment_status"]').forEach(radio => {
+        radio.addEventListener('change', updatePayLaterUI);
     });
 
     function setVerifoneModalState(state, message) {

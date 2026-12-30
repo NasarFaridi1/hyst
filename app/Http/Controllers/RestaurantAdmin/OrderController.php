@@ -52,7 +52,7 @@ class OrderController extends Controller
 
     public function index()
     {
-        $orders = Order::with('restaurant')
+        $orders = Order::with(['restaurant', 'payment'])
             ->whereIn(
                 'restaurant_id',
                 $this->visibleRestaurantIds()
@@ -472,6 +472,10 @@ class OrderController extends Controller
 
             $payment = $order->payment;
 
+            if ($payment && $payment->payment_status === 'pending') {
+                $payment->update(['payment_status' => 'cancelled']);
+            }
+
             if (
                 $payment &&
                 !empty($payment->payment_transaction_id) &&
@@ -555,7 +559,19 @@ class OrderController extends Controller
         ->limit(20)
         ->get();
 
-        return view('restaurant.orders.create_order', compact('categories', 'products', 'customers'));
+        $existingOrder = null;
+        if ($request->filled('order_id')) {
+            $existingOrder = Order::with(['items.product', 'items.addons', 'payment'])
+                ->where('restaurant_id', $restaurantId)
+                ->where('order_from', 'restaurant_pos')
+                ->where('status', 'pending')
+                ->whereHas('payment', function ($q) {
+                    $q->where('payment_status', 'pending');
+                })
+                ->findOrFail($request->order_id);
+        }
+
+        return view('restaurant.orders.create_order', compact('categories', 'products', 'customers', 'existingOrder'));
     }
 
     public function storeOfflineOrder(Request $request)
@@ -772,6 +788,107 @@ class OrderController extends Controller
 
             return redirect()->route('restaurant.orders.show', $order->id)
                 ->with('success', 'Manual Direct Order #' . $order->id . ' created successfully.');
+        });
+    }
+
+    public function addItemsToOrder(Request $request, $id)
+    {
+        $restaurantId = auth()->user()->restaurant_id;
+
+        $request->validate([
+            'items' => 'required|array|min:1',
+            'items.*.product_id' => 'required|exists:products,id',
+            'items.*.quantity' => 'required|integer|min:1',
+            'items.*.variant_id' => 'nullable|integer',
+            'items.*.addons' => 'nullable|array',
+        ]);
+
+        return DB::transaction(function () use ($request, $restaurantId, $id) {
+            $order = Order::with('payment')
+                ->where('restaurant_id', $restaurantId)
+                ->lockForUpdate()
+                ->findOrFail($id);
+
+            if (
+                $order->order_from !== 'restaurant_pos' ||
+                $order->status !== 'pending' ||
+                !$order->payment ||
+                $order->payment->payment_status !== 'pending'
+            ) {
+                return redirect()->route('restaurant.orders.show', $order->id)
+                    ->with('error', 'Items can only be added to pending Pay Later POS orders before acceptance.');
+            }
+
+            $addedAmount = 0;
+
+            foreach ($request->items as $itemInput) {
+                $product = Product::where('restaurant_id', $restaurantId)->findOrFail($itemInput['product_id']);
+
+                $unitPrice = (float) $product->price;
+                $variantName = null;
+                $variantId = null;
+
+                if (!empty($itemInput['variant_id'])) {
+                    $variant = ProductVariant::where('product_id', $product->id)->find($itemInput['variant_id']);
+                    if ($variant) {
+                        $unitPrice = (float) $variant->price;
+                        $variantName = $variant->name;
+                        $variantId = $variant->id;
+                    }
+                }
+
+                $addonTotal = 0;
+                $addonsList = [];
+                if (!empty($itemInput['addons']) && is_array($itemInput['addons'])) {
+                    $addons = ProductAddon::where(function ($q) use ($product) {
+                            $q->where('restaurant_id', $product->restaurant_id)
+                              ->orWhere('product_id', $product->id);
+                        })
+                        ->whereIn('id', $itemInput['addons'])
+                        ->get();
+                    foreach ($addons as $ad) {
+                        $addonTotal += (float) $ad->price;
+                        $addonsList[] = [
+                            'addon_id' => $ad->id,
+                            'category_name' => $ad->category_name ?? 'Addon',
+                            'addon_name' => $ad->addon_name,
+                            'price' => (float) $ad->price,
+                        ];
+                    }
+                }
+
+                $itemUnitPrice = $unitPrice + $addonTotal;
+                $qty = (int) $itemInput['quantity'];
+                $itemSubtotal = $itemUnitPrice * $qty;
+                $addedAmount += $itemSubtotal;
+
+                $orderItem = OrderItem::create([
+                    'order_id' => $order->id,
+                    'product_id' => $product->id,
+                    'variant_id' => $variantId,
+                    'variant_name' => $variantName,
+                    'quantity' => $qty,
+                    'price' => $itemUnitPrice,
+                    'total' => $itemSubtotal,
+                ]);
+
+                foreach ($addonsList as $addonInfo) {
+                    OrderItemAddon::create([
+                        'order_item_id' => $orderItem->id,
+                        'addon_id' => $addonInfo['addon_id'],
+                        'category_name' => $addonInfo['category_name'],
+                        'addon_name' => $addonInfo['addon_name'],
+                        'price' => $addonInfo['price'],
+                    ]);
+                }
+            }
+
+            $newTotal = (float) $order->total_amount + $addedAmount;
+            $order->update(['total_amount' => $newTotal]);
+            $order->payment->update(['amount' => $newTotal]);
+
+            return redirect()->route('restaurant.orders.show', $order->id)
+                ->with('success', 'Added new items (£' . number_format($addedAmount, 2) . ') to Order #' . $order->id . '.');
         });
     }
 

@@ -676,6 +676,13 @@
               Accept Order
             </button>
           </form>
+          @if($order->order_from === 'restaurant_pos' && optional($order->payment)->payment_status === 'pending')
+            <a href="{{ route('restaurant.orders.create_order', ['order_id' => $order->id]) }}"
+               class="od-btn"
+               style="background:#FEF3C7; color:#92400E; border:1px solid #F59E0B;">
+              ➕ Add More Items
+            </a>
+          @endif
           {{-- <form method="POST" action="{{ route('restaurant.orders.status', $order->id) }}">
             @csrf
             <input type="hidden" name="status" value="cancelled">
@@ -787,7 +794,7 @@
       </div>
       @if(
           $order->status === 'cancelled' &&
-          optional($order->payment)
+          in_array(optional($order->payment)->payment_status, ['paid', 'refunded'])
       )
 
           @php
@@ -891,26 +898,35 @@
       @endif
 
       @if($order->payment)
+      @php
+          $isSettled = in_array($order->payment->payment_status, ['paid', 'refunded']);
+          $paidAmount = $isSettled ? $order->total_amount : 0;
+          $refundedAmount = $order->payment->refunded_amount ?? 0;
+      @endphp
 
       <div style="margin-top:8px;font-size:13px;">
+          @if($isSettled)
+              Paid:
+              £{{ number_format($paidAmount, 2) }}
 
-          Paid:
-          £{{ number_format($order->total_amount,2) }}
+              <br>
 
-          <br>
+              Refunded:
+              £{{ number_format($refundedAmount, 2) }}
 
-          Refunded:
-          £{{ number_format($order->payment->refunded_amount ?? 0,2) }}
+              <br>
 
-          <br>
+              Remaining:
+              £{{ number_format(max(0, $paidAmount - $refundedAmount), 2) }}
+          @else
+              Paid:
+              £0.00
 
-          Remaining:
-          £{{ number_format(
-              $order->total_amount -
-              ($order->payment->refunded_amount ?? 0),
-              2
-          ) }}
+              <br>
 
+              Amount Due:
+              £{{ number_format($order->total_amount, 2) }}
+          @endif
       </div>
 
       @endif
@@ -1449,6 +1465,13 @@
               Accept Order
             </button>
           </form>
+          @if($order->order_from === 'restaurant_pos' && optional($order->payment)->payment_status === 'pending')
+            <a href="{{ route('restaurant.orders.create_order', ['order_id' => $order->id]) }}"
+               class="od-btn"
+               style="background:#FEF3C7; color:#92400E; border:1px solid #F59E0B;">
+              ➕ Add More Items
+            </a>
+          @endif
           <form method="POST" action="{{ route('restaurant.orders.status', $order->id) }}">
             @csrf
             <input type="hidden" name="status" value="cancelled">

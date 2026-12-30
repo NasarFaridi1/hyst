@@ -118,6 +118,11 @@
                                     Pending
 
                                 </span>
+                                @if($order->order_from === 'restaurant_pos' && optional($order->payment)->payment_status === 'pending')
+                                    <span class="inline-block ml-1 bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full text-xs font-bold">
+                                        ⏳ Pay Later
+                                    </span>
+                                @endif
 
                             @elseif($order->status == 'completed')
 

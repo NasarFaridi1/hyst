@@ -887,6 +887,10 @@ Route::middleware(['auth', 'restaurant_admin'])
             '/orders/store-miscellaneous',
             [RestaurantOrderController::class, 'storeMiscellaneousOrder']
         )->name('orders.store_miscellaneous');
+        Route::post(
+            '/orders/{id}/add-items',
+            [RestaurantOrderController::class, 'addItemsToOrder']
+        )->name('orders.add_items');
 
         // Direct Delivery via Uber Direct with 20% Markup & Worldpay Payment
         Route::get(
